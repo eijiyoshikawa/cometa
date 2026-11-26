@@ -69,6 +69,11 @@ def cases():
         wb[BYFY][f"D{rc}"].value = 1.5
         wb[BYFY][f"D{rs}"].value = 150000
 
+    def simplified_off(wb, reg):
+        r = reg.row(BYFY, "ct_simplified")
+        for col in "CDEFGH":
+            wb[BYFY][f"{col}{r}"].value = 0
+
     def taxable(wb, reg):
         r = reg.row(BYFY, "ct_taxable")
         for col in "CDEFGH":
@@ -101,11 +106,12 @@ def cases():
          _a(lambda ws, reg: (_set(ws, reg, "cost_stress", value=0.05), _set(ws, reg, "rate_stress", value=0.02)))),
         ("入金遅延（売上の全額が翌月入金）", _a(lambda ws, reg: _set(ws, reg, "collection_lag", value=1.0))),
         ("参考：消費税の納付なし（免税だった場合）", taxable),
+        ("参考：本則課税のまま（2年目以降も簡易課税を選ばない）", simplified_off),
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
-        ("運用：移動時間を半減（曜日ごとの拠点運用）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.25))),
+        ("参考：移動を半減しない（7エリアを巡回・移動0.5h）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.5))),
         ("運用：業務委託カウンセラーを2年目から前倒し", contractor_early),
-        ("運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）",
-         _a(lambda ws, reg: (_set(ws, reg, "travel_ratio", value=0.25), _set(ws, reg, "f2f_hours_matsu", value=0.5)))),
+        ("運用：松の対面を月1回→オンライン併用（対面0.5h）",
+         _a(lambda ws, reg: _set(ws, reg, "f2f_hours_matsu", value=0.5))),
     ]
 
 

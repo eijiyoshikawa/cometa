@@ -120,7 +120,7 @@ def build_sections(b, sens):
 |------|------|
 | 作成 | Finance（統括）／Data Analyst（数値の妥当性）／Devil's Advocate（ストレス耐性）— `/financial-analysis` スキル |
 | モデル | `finance/orbits_financial_model.xlsx`（数式で再計算） |
-| 基準ケース | 価格ケース{'ABC'[param('price_case') - 1]}（B案＝登録料＋明細化した初期パッケージ・成婚料一律{man(price_value('seikon_take'))}万円・税込）× 標準シナリオ。**2026-12-16 リリース**（HP・SNS・事前相談）→ **2027-02-01 本格オープン**。役員報酬は **2027-11 から**。公庫 **{man(loan)}万円**・年{pct(param('loan1_rate'))}・{param('loan1_term') // 12}年・据置{param('loan1_grace') // 12}年（{param('loan1_date'):%Y-%m}実行と仮定）。IBJ加盟金は分割払い（{param('loan2_term')}回・年{pct(param('loan2_rate'), 0)}【仮】）。自己資金{man(param('own_funds'))}万円（{param('own_funds_date'):%Y-%m}）。消費税は課税事業者（本則）。松の定員{param('matsu_cap')}名 |
+| 基準ケース | 価格ケース{'ABC'[param('price_case') - 1]}（B案＝登録料＋明細化した初期パッケージ・成婚料一律{man(price_value('seikon_take'))}万円・税込）× 標準シナリオ。**2026-12-16 リリース**（HP・SNS・事前相談）→ **2027-02-01 本格オープン**。役員報酬は **2027-11 から**。公庫 **{man(loan)}万円**・年{pct(param('loan1_rate'))}・{param('loan1_term') // 12}年・据置{param('loan1_grace') // 12}年（{param('loan1_date'):%Y-%m}実行と仮定）。IBJ加盟金は分割払い（{param('loan2_term')}回・年{pct(param('loan2_rate'), 0)}【仮】）。自己資金{man(param('own_funds'))}万円（{param('own_funds_date'):%Y-%m}）。消費税は課税事業者（1年目は本則課税、2年目から簡易課税・第5種）。松の定員{param('matsu_cap')}名 |
 | 期の表記 | 1年目＝第6期（2026/11〜2027/10）… 5年目＝第10期（2030/11〜2031/10） |
 | 単位 | 税込経理（売上・費用は消費税込み）。表の金額は万円 |
 """
@@ -131,7 +131,7 @@ def build_sections(b, sens):
 3. **資金**：借入{man(loan)}万円で、2年目以降の現預金の最低は約{man(cash_min_after1)}万円。{'追加調達は不要' if topup <= 0 else f'追加調達が約{man(topup)}万円必要'}。
 4. **会社全体の純資産**（既存の純資産{man(param('existing_net_assets'))}万円【仮】＋Orbitsの累計損益）は{('、'.join(neg_comp) + 'がマイナス（債務超過）') if neg_comp else '期間中プラス'}。{(f'{recover}に解消する見込み。融資審査では立上り期と役員報酬開始（2年目）による一時的な債務超過として説明が必要' if recover else '5年以内に解消しない') if neg_comp else ''}。
 5. **最大のリスクは新規入会数**。新規入会全体が3割下振れすると5年累計{man(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）']['op_sum'], sign=True)}万円・{_cash_phrase(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）'])}。次に中途退会率と価格。金利・コストのストレスより需要の影響がはるかに大きい。
-6. **代表の稼働**：松の定員{param('matsu_cap')}名を入れても、稼働率は2年目{pct(util[1], 0)}・5年目{pct(util[4], 0)}で100%を超える。対策（移動の半減・業務委託の前倒し）の効果は第10章「代表の稼働の対策比較」。どの対策を採るかは代表の判断事項。
+6. **代表の稼働**：松の定員{param('matsu_cap')}名を入れても、稼働率は2年目{pct(util[1], 0)}・5年目{pct(util[4], 0)}で100%を超える（曜日ごとの拠点運用で移動を半減した後の値）。Gate 1（2027-07末）で110%超が見込まれたら業務委託を前倒しする（代表決定。効果は第10章「代表の稼働の対策比較」）。
 """
     cfs = {k: an(k) for k in ("cf_op", "cf_inv", "cf_loan_in", "cf_repay", "cf_capital", "cf_own", "cf_topup")}
     fin = [cfs["cf_loan_in"][i] + cfs["cf_repay"][i] + cfs["cf_capital"][i] + cfs["cf_own"][i] + cfs["cf_topup"][i]
@@ -344,10 +344,10 @@ def _sensitivity_section(sens, loan):
     for label, v in sens.get("conservative", []):
         cons.append(f"| {label} | {man(v['op_sum'], sign=True)} | {man(v['cash_min'])} | {man(v['topup'])} |")
     util = ["| 運用 | 代表の稼働率 2年目 | 代表の稼働率 5年目 | 5年累計営業利益 |", "|------|------:|------:|------:|"]
-    for label, key in (("現在の計画（移動0.5h/対面1h）", "基準（採用シナリオ・採用価格）"),
-                       ("移動時間を半減（曜日ごとの拠点運用）", "運用：移動時間を半減（曜日ごとの拠点運用）"),
-                       ("移動半減＋松の対面を一部オンライン化", "運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）"),
-                       ("業務委託カウンセラーを2年目から前倒し", "運用：業務委託カウンセラーを2年目から前倒し")):
+    for label, key in (("参考：7エリアを巡回（移動0.5h）", "参考：移動を半減しない（7エリアを巡回・移動0.5h）"),
+                       ("**現在の計画**（曜日ごとの拠点運用・移動0.25h、代表決定）", "基準（採用シナリオ・採用価格）"),
+                       ("＋松の対面を一部オンライン化", "運用：松の対面を月1回→オンライン併用（対面0.5h）"),
+                       ("＋業務委託カウンセラーを2年目から前倒し（Gate 1 の判定で実施）", "運用：業務委託カウンセラーを2年目から前倒し")):
         if key in res and "util2" in res[key]:
             v = res[key]
             util.append(f"| {label} | {pct(v['util2'], 0)} | {pct(v['util5'], 0)} | {man(v['op_sum'], sign=True)} |")
@@ -383,7 +383,7 @@ def _sensitivity_section(sens, loan):
   2. 公庫は本格オープン直後に申込み、下振れへの備えとして確保する
   3. 広告は成果連動。CPAが12万円を超える月は止めてSNS・紹介に振り替える
   4. 2年目（役員報酬開始）の前に、Gate 1（2027-07末）で入会ペースを判定する
-  5. 代表の稼働上限への対応（移動の削減・松の定員・業務委託の前倒し）
+  5. 代表の稼働上限への対応（松の定員・曜日ごとの拠点運用・Gate 1 の判定による業務委託の前倒し）
   6. 撤退基準（最大許容損失900万円・方針転換の判断2028-01末・撤退の判断2029-01末）を守る
 """
 
@@ -504,8 +504,8 @@ def _tokens(b, sens):
         "comp_min": man(min(comp), sign=True),
         "recover": (YEARS[max(neg) + 1] if neg and max(neg) + 1 < 5 else "5年以内") if neg else "—",
         "cash_min": man(min(an("cash_min")[1:5])), "util2": pct(an("util_peak")[1], 0), "util5": pct(an("util_peak")[4], 0),
-        "util_travel2": pct(util_case("運用：移動時間を半減（曜日ごとの拠点運用）", "util2"), 0),
-        "util_travel5": pct(util_case("運用：移動時間を半減（曜日ごとの拠点運用）", "util5"), 0),
+        "util_nohalf2": pct(util_case("参考：移動を半減しない（7エリアを巡回・移動0.5h）", "util2"), 0),
+        "util_nohalf5": pct(util_case("参考：移動を半減しない（7エリアを巡回・移動0.5h）", "util5"), 0),
         "util_contract2": pct(util_case("運用：業務委託カウンセラーを2年目から前倒し", "util2"), 0),
         "op_contract": man(util_case("運用：業務委託カウンセラーを2年目から前倒し", "op_sum"), sign=True),
         "jfc_fixed_m2": man(fixed_m2, digits=1), "jfc_fixed6": man(jfc_fixed6), "jfc_ads": man(jfc_ads),

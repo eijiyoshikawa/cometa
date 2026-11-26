@@ -128,8 +128,8 @@ PARAMS = [
     dict(key="f2f_consult_share", label="無料相談のうち対面の割合", unit="%", fmt="pct", value=0.3,
          src="原案『話を聞くだけならオンライン』【仮】"),
     dict(key="transport_per_hour", label="交通費（対面1時間あたり）", unit="円", value=1000, src="【仮】関西7エリア巡回（代表回答：開業時から7エリア）"),
-    dict(key="travel_ratio", label="移動時間（対面1時間あたり）", unit="時間", fmt="num2", value=0.5,
-         src="【仮】7エリア巡回の移動時間。稼働時間の計算に加算（Devil's Advocate 指摘）"),
+    dict(key="travel_ratio", label="移動時間（対面1時間あたり）", unit="時間", fmt="num2", value=0.25,
+         src="代表決定 2026-11-26（D1）：曜日ごとにエリアを決める拠点運用で移動を半減（0.5→0.25時間）。稼働時間の計算に加算【仮】"),
     dict(key="payment_fee_rate", label="決済手数料率（売上に対して）", unit="%", fmt="pct", value=0.02,
          src="カード3.25%×利用率約6割（残りは振込・口座振替）【仮】"),
     dict(key="cost_stress", label="ストレス：変動費の上乗せ（売上に対する%）", unit="%", fmt="pct", value=0.0,
@@ -155,6 +155,8 @@ PARAMS = [
          src="標準税率 道府県2万＋市町村5万（既存法人のため事業増分は0の可能性。保守的に計上）"),
     dict(key="ct_rate", label="消費税率（税込価格に含まれる割合 10/110）", unit="%", fmt="pct",
          value=10 / 110, src="消費税法（標準税率10%）"),
+    dict(key="ct_deemed_rate", label="簡易課税のみなし仕入率（第5種：サービス業）", unit="%", fmt="pct",
+         value=0.5, src="消費税法施行令57条（第5種事業 50%）。結婚相手紹介業はサービス業として第5種【税理士確認】"),
 
     ("section", "9. 資金調達"),
     dict(key="opening_cash", label="期首手元資金（2026/11/1）", unit="円", value=0, src=SRC_PREMISE,
@@ -238,7 +240,10 @@ BY_FY = [
          src="代表回答 2026-11-26：IBJ加盟金の頭金11万円【仮】と2026年11〜12月の立替約34万円を会社の預金で賄う"),
     dict(key="ct_taxable", label="消費税 課税事業者フラグ（1=課税）", unit="0/1", fmt="int",
          values=[1, 1, 1, 1, 1, 1],
-         src="代表回答 2026-11-26：課税事業者（インボイス登録済み）。本則課税で計算（簡易課税の選択は税理士と検討）"),
+         src="代表回答 2026-11-26：課税事業者（インボイス登録済み）"),
+    dict(key="ct_simplified", label="消費税 簡易課税フラグ（1=簡易課税・0=本則課税）", unit="0/1", fmt="int",
+         values=[0, 1, 1, 1, 1, 1],
+         src="代表決定 2026-11-26（D10）：1年目は本則課税、2年目（2027-11〜）から簡易課税。2027-10-31までに選択届出（2年間継続適用）【税理士確認】"),
 ]
 
 # 初期投資・一時項目: (名称, 年月, 金額(税込), 区分, 根拠)

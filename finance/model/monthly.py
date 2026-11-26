@@ -215,9 +215,10 @@ def _build_sga(s, ctx):
                      f"{nxt.format(d=s.date(i))},{ctx.ot('E')},\">\"&{s.date(i)})/60")
     taxable = ["cogs", "s_ads", "s_onetime"] + [f"s_{k}" for k in TAXABLE_FIXED]
     s.line("s_ct", "租税公課（消費税納付額・税込経理）", "円",
-           lambda i: f"={ctx.fy('ct_taxable', s.fy(i))}*({s.ref('revenue', i)}-("
-                     + "+".join(s.ref(k, i) for k in taxable) + f"))*{a('ct_rate')}",
-           note="課税事業者の年度のみ。簡易計算（売上の消費税−課税仕入の消費税）。")
+           lambda i: f"={ctx.fy('ct_taxable', s.fy(i))}*IF({ctx.fy('ct_simplified', s.fy(i))}=1,"
+                     f"{s.ref('revenue', i)}*{a('ct_rate')}*(1-{a('ct_deemed_rate')}),"
+                     f"({s.ref('revenue', i)}-(" + "+".join(s.ref(k, i) for k in taxable) + f"))*{a('ct_rate')})",
+           note="課税事業者の年度のみ。本則＝売上の消費税−課税仕入の消費税／簡易課税＝売上の消費税×(1−みなし仕入率)。")
     sga = ["s_officer", "s_welfare", "s_staff", "s_ads"] + [f"s_{k}" for k, _ in FIXED_ITEMS] + [
         "s_onetime", "s_amort", "s_ct"]
     s.line("sga", "販管費 合計", "円", lambda i: _sum_rows(s, i, sga), total=True)
