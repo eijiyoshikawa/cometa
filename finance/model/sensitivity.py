@@ -112,10 +112,10 @@ def matrix_cases():
 def financing_cases():
     out = []
     structures = [
-        ("800万・10年・据置24ヶ月", {"loan1_amount": 8000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,000万・7年・据置12ヶ月", {"loan1_amount": 10000000, "loan1_term": 84, "loan1_grace": 12}, 0),
+        ("300万・10年・据置24ヶ月", {"loan1_amount": 3000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("500万・10年・据置24ヶ月", {"loan1_amount": 5000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("700万・10年・据置24ヶ月", {"loan1_amount": 7000000, "loan1_term": 120, "loan1_grace": 24}, 0),
         ("1,000万・10年・据置24ヶ月（基準・代表回答）", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,200万・10年・据置24ヶ月", {"loan1_amount": 12000000, "loan1_term": 120, "loan1_grace": 24}, 0),
     ]
     for pc, pname in ((2, "B"),):
         for sname, params, own in structures:
@@ -141,7 +141,7 @@ def conservative_cases():
                     _set(ws, reg, "refund_rate", value=v, col="D")
                 elif k == "organic":
                     r = reg.row(BYFY, "organic_new")
-                    for c in "DEFGH":
+                    for c in "CDEFGH":
                         wb[BYFY][f"{c}{r}"].value = wb[BYFY][f"{c}{r}"].value * v
                 elif k == "matsu_flat":
                     _set(ws, reg, "seikon_h_matsu", value=0.033)
@@ -211,20 +211,22 @@ def _read(path, reg):
         return [sheet[f"{c}{reg.row(sheet.title, key)}"].value or 0 for c in FY_COLS]
 
     rev, op, cmin, cash = (row(an, k) for k in ("revenue", "op_profit", "cash_min", "cash_end"))
+    # 年度インデックス: 0=1年目(2026/11-2027/10) … 4=5年目 / 5=6年目(参考)
     return {
-        "rev1": rev[1], "rev3": rev[3], "rev5": rev[5], "op1": op[1], "op3": op[3], "op5": op[5],
-        "op_sum": sum(op[1:]), "cash_min": min(cmin), "cash5": cash[5],
-        "topup": row(an, "bs_topup")[5], "need_new2": row(bep, "need_new")[2], "end5": row(an, "end_total")[5],
+        "rev1": rev[0], "rev3": rev[2], "rev5": rev[4], "op1": op[0], "op2": op[1], "op3": op[2], "op5": op[4],
+        "op_sum": sum(op[0:5]), "cash_min": min(cmin[1:]), "cash5": cash[4],
+        "topup": row(an, "bs_topup")[4], "need_new2": row(bep, "need_new")[1], "end5": row(an, "end_total")[4],
         "npv": row(kpi, "npv_tv")[0], "payback": row(kpi, "payback")[0],
     }
 
 
 COLUMNS = [("rev1", "売上 1年目", "yen"), ("rev3", "売上 3年目", "yen"), ("rev5", "売上 5年目", "yen"),
-           ("op1", "営業利益 1年目", "yen"), ("op3", "営業利益 3年目", "yen"), ("op5", "営業利益 5年目", "yen"),
-           ("op_sum", "営業利益 5年累計", "yen"), ("topup", "追加調達必要額（借入1,000万円に上乗せ）", "yen"),
-           ("cash5", "5年目末 現預金", "yen"), ("end5", "5年目末 在籍会員", "num1"),
-           ("need_new2", "損益分岐 必要新規/月（2年目）", "num1"), ("npv", "NPV（残存価値込）", "yen"),
-           ("payback", "投資回収年（0=5年内未回収）", "num2")]
+           ("op1", "営業利益 1年目", "yen"), ("op2", "営業利益 2年目（役員報酬開始）", "yen"),
+           ("op3", "営業利益 3年目", "yen"), ("op5", "営業利益 5年目", "yen"),
+           ("op_sum", "営業利益 5年累計", "yen"), ("topup", "追加調達必要額（計画借入に上乗せ）", "yen"),
+           ("cash_min", "2年目以降の最低現預金", "yen"), ("cash5", "5年目末 現預金", "yen"),
+           ("end5", "5年目末 在籍会員", "num1"), ("need_new2", "損益分岐 必要新規/月（2年目）", "num1"),
+           ("npv", "NPV（残存価値込）", "yen"), ("payback", "投資回収年（0=期間内未回収）", "num2")]
 
 
 def run(model_path):

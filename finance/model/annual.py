@@ -59,8 +59,8 @@ class AnnualSheet(TimeSheet):
         ws.column_dimensions[col_letter(tc)].width = 13
         style_header_cell(ws.cell(row=2, column=tc, value="5年計\n(1〜5年目)"))
         for r in self.sum_rows:
-            cell = ws.cell(row=r, column=tc, value=f"=SUM({col_letter(self.fc + 1)}{r}:"
-                                                   f"{col_letter(self.fc + self.n - 1)}{r})")
+            cell = ws.cell(row=r, column=tc, value=f"=SUM({col_letter(self.fc)}{r}:"
+                                                   f"{col_letter(self.fc + self.n - 2)}{r})")
             cell.number_format = ws.cell(row=r, column=self.fc).number_format
             cell.font = font(bold=True)
             cell.fill = TOTAL_FILL
@@ -238,7 +238,7 @@ def _build_investment(s, ctx, y):
     r = ctx.a("discount_rate")
     first = lambda f: (lambda i: f if i == 0 else None)  # noqa: E731
     c0, c5 = s.col(0), s.col(5)
-    s.section("⑥ 投資採算性（準備期首=0年。FCFは支払利息・税金控除後）")
+    s.section("⑥ 投資採算性（2026-11＝0年。FCFは支払利息・税金控除後）")
     s.line("inv_fcf", "フリーCF", "円", lambda i: f"={y('fcf', i)}")
     s.line("inv_df", "割引係数 1/(1+r)^t", "倍", lambda i: f"=1/(1+{r})^{s.idx(i)}", fmt="num2")
     s.line("inv_pv", "FCFの現在価値", "円", lambda i: f"={s.ref('inv_fcf', i)}*{s.ref('inv_df', i)}")
@@ -254,10 +254,10 @@ def _build_investment(s, ctx, y):
     s.line("irr5", "IRR（5年・残存価値なし）", "%", first("=IFERROR(IRR({c0}{f}:{c5}{f}),0)"), fmt="pct",
            note="0表示＝IRRが計算できない（期間内に回収できない等）")
     s.line("irr_tv", "IRR（残存価値込み）", "%", first("=IFERROR(IRR({c0}{ft}:{c5}{ft}),0)"), fmt="pct")
-    s.line("payback", "投資回収期間（準備期首からの年数。0=5年以内に未回収）", "年",
+    s.line("payback", "投資回収期間（2026-11からの年数。0=期間内に未回収）", "年",
            first("=SUM({c0}{h}:{c5}{h})"), fmt="num2", total=True)
-    s.line("payback_open", "　同（開業 2027-12-16 からの年数）", "年",
-           first("=IF({c0}{pbr}=0,0,{c0}{pbr}-1.13)"), fmt="num2")
+    s.line("payback_open", "　同（本格オープン 2027-02 からの年数）", "年",
+           first("=IF({c0}{pbr}=0,0,{c0}{pbr}-0.25)"), fmt="num2")
     s.line("discount", "割引率（前提条件）", "%", first(f"={r}"), fmt="pct")
     _fill_investment_refs(s)
 

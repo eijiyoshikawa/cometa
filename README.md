@@ -4,17 +4,18 @@
 |------|------|
 | 事業 | 結婚相談所（IBJ 加盟）＋イメージコンサルティング |
 | ブランド | 女性限定 婚活サロン Orbits |
-| 開業 | 2027年12月16日 |
+| 開業 | 2026年12月16日 リリース（HP・SNS・事前相談）／2027年2月1日ごろ 本格オープン |
 | 対面拠点 | 大阪（梅田・心斎橋・天王寺）／京都（河原町・烏丸）／兵庫（西宮・三宮） |
 | オンライン | 全国対応 |
 | 対象 | 25歳以上の女性 |
 | 会計期間 | 11/1〜10/31 |
 
 ## まず読むもの
-1. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（期限あり：Q1 役員報酬 2027-01-31、Q2 持続化補助金 2026-12-15）
-2. **財務分析10（結論・数値）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
-3. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
-4. **独立した批判的レビュー** → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)
+1. **開業アクションプラン（12/16 リリース〜本格オープン〜判定ゲート）** → [plan/launch_plan.md](plan/launch_plan.md)
+2. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（回答済み多数。残り：Q14・Q30〜Q34・Q37）
+3. **財務分析10（結論・数値・第2版）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
+4. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
+5. **独立した批判的レビュー** → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)
 
 ## スプレッドシート（別の Google アカウントへ取り込む用）
 連携中の Google アカウントには書き込んでいません。以下の `.xlsx` を、置きたいアカウントの Google ドライブにアップロード →「Google スプレッドシートで開く」で取り込めます。
@@ -32,7 +33,7 @@
 | 0 | 原資料・前提条件の保存 | COO | 完了 |
 | 1 | 市場調査（マクロ／競合・価格／法規制・IBJ規約／コスト・資金調達／顧客・アナロジー） | Market Researcher / Marketing Analyst / Legal / Finance+Subsidy Scout / Analogy Finder | 完了（一次資料の追加照合は継続） |
 | 2 | 分析（フレームワーク17・財務分析10・原案レビュー） | Strategist / Finance / Data Analyst / Devil's Advocate | 第1版完了（DA判定：大幅修正が必要・堅牢性30/100 → 保守ケース・需要実証ゲートを反映） |
-| 3 | 代表への確認事項 → 料金帯の再判断 | CEO / COO | **回答待ち** |
+| 3 | 代表への確認事項 → 料金帯の再判断 | CEO / COO | 主要事項は回答済み（料金B案・融資・役員報酬・リリース日）。残りは Q14・Q30〜Q34・Q37 |
 | 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 回答後に着手 |
 | 5 | 財務書類の確定版（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | モデル完成・回答反映待ち |
 | 6 | 想定問答集（経営者団体・金融機関向け） | Devil's Advocate / Finance | 回答後に着手 |

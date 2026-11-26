@@ -51,7 +51,7 @@ def build_budget(wb, reg):
     ws["A4"] = "対象月（入力）"
     ws["A4"].font = font(bold=True)
     c = ws[TARGET.replace("$", "")]
-    c.value = date(2027, 12, 1)
+    c.value = date(2027, 2, 1)
     c.font = font(color=BLUE, bold=True)
     c.fill = YELLOW_FILL
     c.number_format = FMT["date"]
