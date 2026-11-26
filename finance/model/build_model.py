@@ -9,6 +9,7 @@ from openpyxl import Workbook
 
 import inputs
 from annual import build_annual, build_kpi, build_loan
+from budget import build_budget
 from inputs import ASSUMP, BYFY, ONETIME, Ctx
 from monthly import build_cf, build_members, build_pl, build_tb
 from unit import build_bep, build_unit
@@ -23,15 +24,16 @@ README_LINES = [
     ("1. 『前提条件』F列の採用シナリオ（1悲観/2標準/3楽観）と採用価格ケース（1代表原案/2推奨案/3自由入力）を切り替えると全シートが再計算されます。", False),
     ("2. 青字＝入力値、黒字＝計算式、緑字＝他シート参照、黄色セル＝重要前提。入力は青字セルのみ変更してください。", False),
     ("3. 赤字の出典『【仮】』は調査結果または代表の回答で確定する予定の仮置き値です。", False),
-    ("4. 会計期間は11月1日〜翌10月31日。『準備期』=2026/11-2027/10、開業は2027/12/16（1年目）。", False),
-    ("5. 役員報酬は月30万円＋法定福利費5万円＝月35万円で固定（代表指示）。期首手元資金は0円で借入により調達。", False),
+    ("4. 会計期間は11月1日〜翌10月31日。1年目=2026/11-2027/10（2026/12/16 リリース＝HP・SNS公開と事前相談、2027/2/1ごろ本格オープン＝入会受付・広告・対面開始）。", False),
+    ("5. 役員報酬は月30万円＋法定福利費5万円＝月35万円で固定（代表指示）。支給は2027/11（2年目）から。期首手元資金は0円、自己資金200万円（2027/1）と公庫借入で調達。", False),
     ("", False),
     ("■ シート構成", True),
     ("前提条件 / 年度別前提 / 初期投資・一時項目 … 入力シート", False),
     ("会員推移 … 新規入会・成婚退会・中途退会・在籍数・カウンセラー稼働率（月次）", False),
-    ("月次PL / 月次CF / 月次試算表 … 損益計画・資金繰り表・貸借対照表＋累計損益（月次）", False),
+    ("月次PL / 月次CF / 月次試算表 … 損益計画・CF計算書（間接法）＋資金繰り表（直接法）・バーンレート/ランウェイ・貸借対照表＋累計損益", False),
     ("年次計画 … 5ヵ年計画（PL・法人税・CF・BS）", False),
-    ("経営指標 … 収益性・損益分岐点・労働分配率・LTV/CAC・債務償還年数・自己資本比率 等", False),
+    ("経営指標 … 収益性（EBITDA・ROE・ROA）・損益分岐点・安全性（流動比率・D/E・債務償還年数）・回転期間/CCC・LTV/CAC・NPV/IRR/回収期間", False),
+    ("予実管理 … 実績（試算表）を入力すると予算との差異・達成率・数量/単価要因を自動計算", False),
     ("損益分岐 … 必要な新規入会数・在籍会員数（損益ベース／資金ベース）", False),
     ("ユニットエコノミクス … コース別に会員1人の期待売上・変動費・貢献利益・対応時間", False),
     ("借入返済表 … 借入①②の返済予定表（元金均等・据置対応）", False),
@@ -53,7 +55,7 @@ def build_readme(wb):
         ws.cell(row=r, column=1, value=text).font = font(bold=bold, size=12 if r == 1 else 10)
 
 
-def build(out_path=DEFAULT_OUT):
+def build(out_path=DEFAULT_OUT, return_registry=False):
     wb = Workbook()
     reg = Registry()
     ctx = Ctx(wb, reg)
@@ -67,11 +69,12 @@ def build(out_path=DEFAULT_OUT):
               build_bep(wb, reg, ctx)]
     build_unit(wb, reg, ctx)
     build_loan(wb, reg, ctx)
+    build_budget(wb, reg)
     inputs.build_by_fy(by_fy_ws, reg)
     for s in sheets:
         s.render()
     wb.save(out_path)
-    return out_path
+    return (out_path, reg) if return_registry else out_path
 
 
 if __name__ == "__main__":

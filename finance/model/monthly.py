@@ -65,9 +65,13 @@ def build_members(wb, reg, ctx):
            lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))}/{a('cpa')})", fmt="num1")
     s.line("new_total", "新規入会 合計", "人",
            lambda i: f"={s.ref('new_org', i)}+{s.ref('new_ads', i)}", fmt="num1", total=True)
-    for key, jp in COURSES:
-        s.line(f"new_{key}", f"　うち{jp}", "人",
-               lambda i, k=key: f"={s.ref('new_total', i)}*{a('mix_' + k)}", fmt="num1")
+    want_matsu = lambda i: f"{s.ref('new_total', i)}*{a('mix_matsu')}"  # noqa: E731
+    s.line("new_matsu", "　うち松（定員で頭打ち）", "人",
+           lambda i: f"=MIN({want_matsu(i)},MAX(0,{a('matsu_cap')}-{s.ref('begin_matsu', i)}))", fmt="num1",
+           note="松の同時在籍が定員に達している月は、松の希望者を竹で受け入れる（代表回答）")
+    s.line("new_take", "　うち竹（松の定員超過分を含む）", "人",
+           lambda i: f"={s.ref('new_total', i)}*{a('mix_take')}+({want_matsu(i)}-{s.ref('new_matsu', i)})", fmt="num1")
+    s.line("new_ume", "　うち梅", "人", lambda i: f"={s.ref('new_total', i)}*{a('mix_ume')}", fmt="num1")
     for key, jp in COURSES:
         s.section(f"{jp}コース")
         s.line(f"begin_{key}", "月初在籍", "人",
@@ -95,7 +99,7 @@ def build_members(wb, reg, ctx):
                      f"+{s.ref('new_total', i)}*{a('f2f_onboard')}"
                      f"+{s.ref('consults', i)}*{a('consult_hours')}*{a('f2f_consult_share')}",
            fmt="num1")
-    s.line("hours_need", "必要対応時間", "時間", lambda i: _hours(s, a, i), fmt="num1")
+    s.line("hours_need", "必要対応時間（移動時間を含む）", "時間", lambda i: _hours(s, a, i), fmt="num1")
     s.line("capacity", "対応可能時間", "時間",
            lambda i: f"={ctx.fy('counselors', s.fy(i))}*{a('capacity_hours')}", fmt="num1")
     s.line("utilization", "稼働率（100%超は増員が必要）", "%",
@@ -122,7 +126,7 @@ def _hours(s, a, i):
     per = "+".join(f"{s.ref('billed_' + k, i)}*{a('hours_' + k)}" for k, _ in COURSES)
     return (f"={per}+{s.ref('new_total', i)}*{a('onboard_hours')}"
             f"+{s.ref('new_matsu', i)}*{a('onboard_extra_matsu')}"
-            f"+{s.ref('consults', i)}*{a('consult_hours')}")
+            f"+{s.ref('consults', i)}*{a('consult_hours')}+{s.ref('f2f_hours', i)}*{a('travel_ratio')}")
 
 
 FIXED_ITEMS = [("office", "地代家賃（事務所・バーチャルオフィス）"), ("ibj_agency_monthly", "IBJ 月会費"),
@@ -152,6 +156,9 @@ def build_pl(wb, reg, ctx):
     s.line("revenue", "売上高 合計", "円", lambda i: _sum_rows(s, i, [
         f"rev_{kd}_{k}" for kd in ("join", "monthly", "seikon") for k, _ in COURSES]
         + ["rev_omiai", "rev_other", "refund"]), total=True)
+    for kd, label in (("join", "（再掲）初期費用 計"), ("monthly", "（再掲）月会費 計"), ("seikon", "（再掲）成婚料 計")):
+        s.line(f"rev_{kd}_total", label, "円",
+               lambda i, k=kd: _sum_rows(s, i, [f"rev_{k}_{c}" for c, _ in COURSES]))
     s.section("売上原価（変動費）")
     s.line("c_ibj_reg", "IBJ 会員登録料", "円", lambda i: f"={m('new_total', i)}*{a('ibj_reg_fee')}")
     s.line("c_ibj_member", "IBJ 会員月額費用", "円",
@@ -168,8 +175,10 @@ def build_pl(wb, reg, ctx):
            lambda i: f"={m('f2f_hours', i)}*{a('transport_per_hour')}")
     s.line("c_payment", "決済手数料", "円",
            lambda i: f"=MAX(0,{s.ref('revenue', i)})*{a('payment_fee_rate')}")
+    s.line("c_stress", "ストレス：変動費上乗せ（基準0）", "円",
+           lambda i: f"=MAX(0,{s.ref('revenue', i)})*{a('cost_stress')}")
     cogs_keys = ["c_ibj_reg", "c_ibj_member", "c_ibj_seikon", "c_ibj_omiai", "c_photo", "c_diag",
-                 "c_room", "c_transport", "c_payment"]
+                 "c_room", "c_transport", "c_payment", "c_stress"]
     s.line("cogs", "売上原価 合計", "円", lambda i: _sum_rows(s, i, cogs_keys), total=True)
     s.line("gross", "売上総利益（粗利）", "円",
            lambda i: f"={s.ref('revenue', i)}-{s.ref('cogs', i)}", total=True)
@@ -194,8 +203,9 @@ def _build_sga(s, ctx):
     s.line("s_ads", "広告宣伝費（運用広告）", "円",
            lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))})")
     for key, label in FIXED_ITEMS:
+        start = "ibj_fee_start" if key == "ibj_agency_monthly" else "fixed_start"
         s.line(f"s_{key}", label, "円",
-               lambda i, k=key: f"=IF({s.date(i)}>={a('fixed_start')},{ctx.fy(k, s.fy(i))},0)")
+               lambda i, k=key, st=start: f"=IF({s.date(i)}>={a(st)},{ctx.fy(k, s.fy(i))},0)")
     nxt = "EDATE({d},1)"
     s.line("s_onetime", "開業準備費用（一時項目）", "円",
            lambda i: f"=SUMIFS({ctx.ot('C')},{ctx.ot('D')},\"費用\",{ctx.ot('B')},\">=\"&{s.date(i)},"
@@ -205,9 +215,10 @@ def _build_sga(s, ctx):
                      f"{nxt.format(d=s.date(i))},{ctx.ot('E')},\">\"&{s.date(i)})/60")
     taxable = ["cogs", "s_ads", "s_onetime"] + [f"s_{k}" for k in TAXABLE_FIXED]
     s.line("s_ct", "租税公課（消費税納付額・税込経理）", "円",
-           lambda i: f"={ctx.fy('ct_taxable', s.fy(i))}*({s.ref('revenue', i)}-("
-                     + "+".join(s.ref(k, i) for k in taxable) + f"))*{a('ct_rate')}",
-           note="課税事業者の年度のみ。簡易計算（売上の消費税−課税仕入の消費税）。")
+           lambda i: f"={ctx.fy('ct_taxable', s.fy(i))}*IF({ctx.fy('ct_simplified', s.fy(i))}=1,"
+                     f"{s.ref('revenue', i)}*{a('ct_rate')}*(1-{a('ct_deemed_rate')}),"
+                     f"({s.ref('revenue', i)}-(" + "+".join(s.ref(k, i) for k in taxable) + f"))*{a('ct_rate')})",
+           note="課税事業者の年度のみ。本則＝売上の消費税−課税仕入の消費税／簡易課税＝売上の消費税×(1−みなし仕入率)。")
     sga = ["s_officer", "s_welfare", "s_staff", "s_ads"] + [f"s_{k}" for k, _ in FIXED_ITEMS] + [
         "s_onetime", "s_amort", "s_ct"]
     s.line("sga", "販管費 合計", "円", lambda i: _sum_rows(s, i, sga), total=True)
@@ -222,7 +233,8 @@ def _build_below_op(s, ctx):
                      f"{ctx.ot('B')},\"<\"&EDATE({s.date(i)},1))")
     s.line("interest", "支払利息", "円",
            lambda i: "=" + "+".join(
-               f"SUMIFS({loan(c_int)},{loan(c_dt)},{s.date(i)})" for c_dt, c_int in (("B", "E"), ("J", "M"))))
+               f"SUMIFS({loan(c_int)},{loan(c_dt)},{s.date(i)})" for c_dt, c_int in (("B", "E"), ("J", "M")))
+           + ("" if i == 0 else f"+ROUND({s.ref('bs_topup', i - 1, TB)}*({ctx.a('loan1_rate')}+{ctx.a('rate_stress')})/12,0)"))
     s.line("ordinary", "経常利益（税引前）", "円",
            lambda i: f"={s.ref('op_profit', i)}+{s.ref('subsidy', i)}-{s.ref('interest', i)}", total=True)
     s.line("corp_tax", "法人税・住民税及び事業税（期末月に計上）", "円",
@@ -251,8 +263,12 @@ def build_cf(wb, reg, ctx):
     s.line("cf_ct_acc", "（加算）消費税 計上額", "円", lambda i: f"={p('s_ct', i)}")
     s.line("cf_ct_paid", "（減算）消費税 納付額（期末2ヶ月後）", "円",
            lambda i: "=-" + paid.format(d=s.date(i), fy=s.fy(i), rng=ann("ct_total")))
+    lag = a("collection_lag")
+    s.line("cf_ar", "（減算）売掛金の増加（翌月入金分）", "円",
+           lambda i: f"=-{p('revenue', i)}*{lag}" if i == 0
+           else f"=-({p('revenue', i)}-{p('revenue', i - 1)})*{lag}")
     s.line("cf_op", "営業CF 計", "円", lambda i: _sum_rows(s, i, [
-        "cf_ni", "cf_amort", "cf_tax_acc", "cf_tax_paid", "cf_ct_acc", "cf_ct_paid"]), total=True)
+        "cf_ni", "cf_amort", "cf_tax_acc", "cf_tax_paid", "cf_ct_acc", "cf_ct_paid", "cf_ar"]), total=True)
     s.section("投資キャッシュフロー")
     s.line("cf_capex", "繰延資産の支出（IBJ加盟金等）", "円",
            lambda i: f"=-SUMIFS({ctx.ot('C')},{ctx.ot('D')},\"繰延資産\",{ctx.ot('B')},\">=\"&{s.date(i)},"
@@ -264,10 +280,16 @@ def build_cf(wb, reg, ctx):
         draw.format(d=s.date(i), dt=a(f"loan{n}_date"), amt=a(f"loan{n}_amount")) for n in (1, 2)))
     s.line("cf_repay", "借入元金返済", "円", lambda i: "=-(" + "+".join(
         f"SUMIFS({loan(c_p)},{loan(c_d)},{s.date(i)})" for c_d, c_p in (("B", "D"), ("J", "L"))) + ")")
-    s.line("cf_capital", "増資・資本注入", "円",
+    s.line("cf_capital", "既存資金の充当（会社の預金）・増資", "円",
            lambda i: f"=IF(MONTH({s.date(i)})=11,{ctx.fy('capital_in', s.fy(i))},0)")
+    s.line("cf_own", "自己資金の充当（他社貸付金の回収）", "円",
+           lambda i: f"=IF(AND(YEAR({s.date(i)})=YEAR({a('own_funds_date')}),MONTH({s.date(i)})=MONTH({a('own_funds_date')})),{a('own_funds')},0)")
+    s.line("cf_topup", "追加調達（資金不足の自動補填）", "円",
+           lambda i: f"=IF({a('auto_topup')}=1,MAX(0,{a('cash_floor')}-({s.ref('cash_begin', i)}+{s.ref('cf_op', i)}"
+                     f"+{s.ref('cf_inv', i)}+{s.ref('cf_loan_in', i)}+{s.ref('cf_repay', i)}+{s.ref('cf_capital', i)}+{s.ref('cf_own', i)})),0)",
+           note="資金が最低現預金を下回る月に、不足額を追加借入として計上（利息は借入①の金利）")
     s.line("cf_fin", "財務CF 計", "円",
-           lambda i: _sum_rows(s, i, ["cf_loan_in", "cf_repay", "cf_capital"]), total=True)
+           lambda i: _sum_rows(s, i, ["cf_loan_in", "cf_repay", "cf_capital", "cf_own", "cf_topup"]), total=True)
     s.section("現預金残高")
     s.line("cf_net", "当月収支", "円",
            lambda i: _sum_rows(s, i, ["cf_op", "cf_inv", "cf_fin"]), total=True)
@@ -275,12 +297,57 @@ def build_cf(wb, reg, ctx):
            lambda i: f"={a('opening_cash')}" if i == 0 else f"={s.ref('cash_end', i - 1)}")
     s.line("cash_end", "月末残高", "円",
            lambda i: f"={s.ref('cash_begin', i)}+{s.ref('cf_net', i)}", total=True)
-    s.line("cash_months", "月末残高 ÷ 当月固定費（月数）", "ヶ月",
-           lambda i: f"=IF({p('sga', i)}<=0,0,{s.ref('cash_end', i)}/{p('sga', i)})", fmt="months",
-           note="Finance Agent 基準: 2ヶ月を下回ると資金ショート警戒")
     s.line("cash_alert", "資金警告（1=残高マイナス）", "0/1",
            lambda i: f"=IF({s.ref('cash_end', i)}<0,1,0)", fmt="int")
+    _build_cash_plan(s, ctx, p)
     return s
+
+
+def _build_cash_plan(s, ctx, p):
+    """Direct-method cash plan (資金繰り表), burn rate, runway and minimum cash line."""
+    a = ctx.a
+    lag = a("collection_lag")
+    s.section("資金繰り表（直接法：入金・出金の内訳）")
+    s.line("in_sales", "入金：売上回収（当月分＋前月の翌月入金分）", "円",
+           lambda i: f"={p('revenue', i)}*(1-{lag})" + ("" if i == 0 else f"+{p('revenue', i - 1)}*{lag}"))
+    s.line("in_loan", "入金：融資着金（追加調達を含む）", "円",
+           lambda i: f"={s.ref('cf_loan_in', i)}+{s.ref('cf_topup', i)}")
+    s.line("in_other", "入金：補助金・増資・自己資金の充当", "円",
+           lambda i: f"={p('subsidy', i)}+{s.ref('cf_capital', i)}+{s.ref('cf_own', i)}")
+    s.line("in_total", "入金 合計", "円",
+           lambda i: _sum_rows(s, i, ["in_sales", "in_loan", "in_other"]), total=True)
+    s.line("out_var", "出金：変動費（IBJ会員費・撮影・会場・決済手数料等）", "円", lambda i: f"={p('cogs', i)}")
+    s.line("out_people", "出金：人件費（役員報酬・法定福利・スタッフ）", "円",
+           lambda i: f"={p('s_officer', i)}+{p('s_welfare', i)}+{p('s_staff', i)}")
+    s.line("out_mkt", "出金：広告・開業準備（一時）", "円", lambda i: f"={p('s_ads', i)}+{p('s_onetime', i)}")
+    s.line("out_fixed", "出金：その他固定費（IBJ月会費・家賃・ツール等）", "円",
+           lambda i: "=" + "+".join(p(f"s_{k}", i) for k, _ in FIXED_ITEMS))
+    s.line("out_debt", "出金：借入返済（元金＋利息）", "円", lambda i: f"=-{s.ref('cf_repay', i)}+{p('interest', i)}")
+    s.line("out_tax", "出金：法人税・消費税の納付", "円",
+           lambda i: f"=-{s.ref('cf_tax_paid', i)}-{s.ref('cf_ct_paid', i)}")
+    s.line("out_capex", "出金：投資（IBJ加盟金等）", "円", lambda i: f"=-{s.ref('cf_capex', i)}")
+    s.line("out_total", "出金 合計", "円", lambda i: _sum_rows(s, i, [
+        "out_var", "out_people", "out_mkt", "out_fixed", "out_debt", "out_tax", "out_capex"]), total=True)
+    s.line("net_direct", "月次収支（入金−出金）", "円",
+           lambda i: f"={s.ref('in_total', i)}-{s.ref('out_total', i)}", total=True)
+    s.line("direct_check", "検算（直接法と間接法の差。0であること）", "円",
+           lambda i: f"=ROUND({s.ref('net_direct', i)}-{s.ref('cf_net', i)},0)")
+    s.section("バーンレート・ランウェイ・最低維持ライン")
+    s.line("burn", "バーンレート（新規調達を除く月次純資金減少額）", "円",
+           lambda i: f"=MAX(0,-({s.ref('cf_net', i)}-{s.ref('cf_loan_in', i)}-{s.ref('cf_capital', i)}"
+                     f"-{s.ref('cf_own', i)}-{s.ref('cf_topup', i)}))")
+    s.line("runway", "ランウェイ（月末残高÷バーンレート。0=資金減少なし）", "ヶ月",
+           lambda i: f"=IF({s.ref('burn', i)}=0,0,MAX(0,{s.ref('cash_end', i)})/{s.ref('burn', i)})", fmt="months")
+    s.line("fixed_out", "月間固定支出（固定費＋利息＋元金返済）", "円",
+           lambda i: f"={p('sga', i)}-{p('s_amort', i)}-{p('s_ct', i)}-{p('s_onetime', i)}"
+                     f"+{p('interest', i)}-{s.ref('cf_repay', i)}")
+    s.line("min_line", "最低維持現預金ライン（固定支出×基準月数）", "円",
+           lambda i: f"={s.ref('fixed_out', i)}*{a('min_cash_months')}")
+    s.line("below_line", "警告（1=月末残高が最低維持ライン未満）", "0/1",
+           lambda i: f"=IF({s.ref('cash_end', i)}<{s.ref('min_line', i)},1,0)", fmt="int", total=True)
+    s.line("cum_fcf", "累計フリーCF（営業CF＋投資CF）", "円",
+           lambda i: f"={s.ref('cf_op', i)}+{s.ref('cf_inv', i)}" if i == 0
+           else f"={s.ref('cum_fcf', i - 1)}+{s.ref('cf_op', i)}+{s.ref('cf_inv', i)}")
 
 
 def build_tb(wb, reg, ctx):
@@ -290,22 +357,25 @@ def build_tb(wb, reg, ctx):
     run = lambda key, i, expr: (f"={expr}" if i == 0 else f"={s.ref(key, i - 1)}+{expr}")  # noqa: E731
     s.section("貸借対照表（資産）")
     s.line("bs_cash", "現金預金", "円", lambda i: f"={c('cash_end', i)}")
+    s.line("bs_ar", "売掛金（カード等の翌月入金分）", "円", lambda i: f"={p('revenue', i)}*{a('collection_lag')}")
     s.line("bs_deferred", "繰延資産（IBJ加盟金等・償却後）", "円",
            lambda i: run("bs_deferred", i, f"-{c('cf_capex', i)}-{p('s_amort', i)}"))
     s.line("bs_assets", "資産合計", "円",
-           lambda i: f"={s.ref('bs_cash', i)}+{s.ref('bs_deferred', i)}", total=True)
+           lambda i: f"={s.ref('bs_cash', i)}+{s.ref('bs_ar', i)}+{s.ref('bs_deferred', i)}", total=True)
     s.section("貸借対照表（負債・純資産）")
     s.line("bs_loan", "借入金", "円",
            lambda i: run("bs_loan", i, f"{c('cf_loan_in', i)}+{c('cf_repay', i)}"))
+    s.line("bs_topup", "追加調達（短期借入金・要調達額）", "円",
+           lambda i: run("bs_topup", i, c("cf_topup", i)))
     s.line("bs_tax", "未払法人税等", "円",
            lambda i: run("bs_tax", i, f"{c('cf_tax_acc', i)}+{c('cf_tax_paid', i)}"))
     s.line("bs_ct", "未払消費税等", "円",
            lambda i: run("bs_ct", i, f"{c('cf_ct_acc', i)}+{c('cf_ct_paid', i)}"))
     s.line("bs_liab", "負債合計", "円",
-           lambda i: _sum_rows(s, i, ["bs_loan", "bs_tax", "bs_ct"]), total=True)
-    s.line("bs_capital", "資本金等（期首資金＋増資）", "円",
-           lambda i: (f"={a('opening_cash')}+{c('cf_capital', i)}" if i == 0
-                      else f"={s.ref('bs_capital', i - 1)}+{c('cf_capital', i)}"))
+           lambda i: _sum_rows(s, i, ["bs_loan", "bs_topup", "bs_tax", "bs_ct"]), total=True)
+    s.line("bs_capital", "資本金等（期首資金＋増資＋自己資金の充当）", "円",
+           lambda i: (f"={a('opening_cash')}+{c('cf_capital', i)}+{c('cf_own', i)}" if i == 0
+                      else f"={s.ref('bs_capital', i - 1)}+{c('cf_capital', i)}+{c('cf_own', i)}"))
     s.line("bs_retained", "繰越利益剰余金", "円", lambda i: run("bs_retained", i, p("net_income", i)))
     s.line("bs_equity", "純資産合計", "円",
            lambda i: f"={s.ref('bs_capital', i)}+{s.ref('bs_retained', i)}", total=True)
