@@ -73,9 +73,9 @@ def cases():
         ("基準（採用シナリオ・採用価格）", lambda wb, reg: None),
         ("シナリオ：悲観（アップサイド/ダウンサイドの総合）", _a(lambda ws, reg: _set(ws, reg, "scenario", value=1))),
         ("シナリオ：楽観", _a(lambda ws, reg: _set(ws, reg, "scenario", value=3))),
-        ("価格ケースB（推奨たたき台）", _a(lambda ws, reg: _set(ws, reg, "price_case", value=2))),
+        ("価格ケースA（代表原案）", _a(lambda ws, reg: _set(ws, reg, "price_case", value=1))),
         ("価格ケースC（関西中央値準拠）", _a(lambda ws, reg: _set(ws, reg, "price_case", value=3))),
-        ("採用価格のまま契約を明細化（返金率10%）",
+        ("返金率10%（初期パッケージが提供済み役務と認められた場合の上振れ）",
          _a(lambda ws, reg: _set(ws, reg, "refund_rate", value=0.10, col=_price_col(ws, reg)))),
         ("価格 −20%（初期費用・月会費・成婚料）", price(0.8)),
         ("価格 +20%", price(1.2)),
@@ -112,12 +112,12 @@ def matrix_cases():
 def financing_cases():
     out = []
     structures = [
+        ("800万・10年・据置24ヶ月", {"loan1_amount": 8000000, "loan1_term": 120, "loan1_grace": 24}, 0),
         ("1,000万・7年・据置12ヶ月（基準）", {"loan1_amount": 10000000, "loan1_term": 84, "loan1_grace": 12}, 0),
+        ("1,000万・10年・据置24ヶ月", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
         ("1,200万・10年・据置24ヶ月", {"loan1_amount": 12000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,500万・10年・据置24ヶ月", {"loan1_amount": 15000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,000万・10年・据置24ヶ月＋自己資金200万", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 2000000),
     ]
-    for pc, pname in ((1, "A"), (2, "B")):
+    for pc, pname in ((2, "B"),):
         for sname, params, own in structures:
             def fn(wb, reg, pc=pc, params=params, own=own):
                 ws = wb[ASSUMP]
@@ -126,7 +126,7 @@ def financing_cases():
                     _set(ws, reg, k, value=v)
                 if own:
                     r = reg.row(BYFY, "capital_in")
-                    wb[BYFY][f"C{r}"].value = own
+                    wb[BYFY][f"C{r}"].value += own
             out.append((f"価格{pname} × {sname}", fn))
     return out
 
@@ -149,16 +149,13 @@ def conservative_cases():
                 else:
                     _set(ws, reg, k, value=v)
         return fn
-    loan = dict(loan1_amount=15000000, loan1_term=120, loan1_grace=24)
+    loan = dict(loan1_amount=12000000, loan1_term=120, loan1_grace=24)
     return [
-        ("B × 返金率25%", setp(price_case=2, refund_b=0.25)),
         ("B × 松の成婚上振れなし（竹と同率）", setp(price_case=2, matsu_flat=True)),
-        ("A × 自然流入−50%", setp(price_case=1, organic=0.5)),
+        ("B × 自然流入−30%", setp(price_case=2, organic=0.7)),
         ("B × 自然流入−50%", setp(price_case=2, organic=0.5)),
-        ("保守ケース：B × 返金25% × 松上振れなし × 自然流入−30%",
-         setp(price_case=2, refund_b=0.25, matsu_flat=True, organic=0.7)),
-        ("保守ケース ＋ 借入1,500万・10年・据置24ヶ月",
-         setp(price_case=2, refund_b=0.25, matsu_flat=True, organic=0.7, **loan)),
+        ("保守ケース：B × 松上振れなし × 自然流入−30%", setp(price_case=2, matsu_flat=True, organic=0.7)),
+        ("保守ケース ＋ 借入1,200万・10年・据置24ヶ月", setp(price_case=2, matsu_flat=True, organic=0.7, **loan)),
     ]
 
 
@@ -325,6 +322,11 @@ if __name__ == "__main__":
         run_financing(target)
     elif "--conservative-only" in sys.argv:
         run_conservative(target)
+    elif "--write-only" in sys.argv:
+        build_model.build(target)
+        c = json.loads(CACHE.read_text())
+        _write_sheet(target, c["results"], c["matrix"], c.get("financing"), c.get("conservative"))
+        _recalc(target)
     else:
         run(target)
         run_financing(target)

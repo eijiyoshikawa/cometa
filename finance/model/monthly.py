@@ -199,8 +199,9 @@ def _build_sga(s, ctx):
     s.line("s_ads", "広告宣伝費（運用広告）", "円",
            lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))})")
     for key, label in FIXED_ITEMS:
+        start = "ibj_fee_start" if key == "ibj_agency_monthly" else "fixed_start"
         s.line(f"s_{key}", label, "円",
-               lambda i, k=key: f"=IF({s.date(i)}>={a('fixed_start')},{ctx.fy(k, s.fy(i))},0)")
+               lambda i, k=key, st=start: f"=IF({s.date(i)}>={a(st)},{ctx.fy(k, s.fy(i))},0)")
     nxt = "EDATE({d},1)"
     s.line("s_onetime", "開業準備費用（一時項目）", "円",
            lambda i: f"=SUMIFS({ctx.ot('C')},{ctx.ot('D')},\"費用\",{ctx.ot('B')},\">=\"&{s.date(i)},"
