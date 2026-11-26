@@ -5,6 +5,7 @@ export const NAV = [
   { label: "はじめに", items: [
     { href: "/", label: "ホーム（全体のまとめ）" },
     { href: "/guide/", label: "経営計画書の読み方・用語集" },
+    { href: "/changes/", label: "原案からの変更点" },
   ] },
   { label: "数字を見る", items: [
     { href: "/finance/", label: "財務ダッシュボード（グラフ）" },

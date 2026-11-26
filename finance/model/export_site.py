@@ -57,6 +57,20 @@ def _series(ws, rows, label, first_col, n):
     return [_num(ws.cell(r, c).value) for c in range(first_col, first_col + n)]
 
 
+def _prices():
+    """Course prices of the representative's draft (case A) and of the adopted case, from assumptions.py."""
+    import assumptions as A
+    params = {p["key"]: p for p in A.PARAMS if isinstance(p, dict)}
+    adopted = params["price_case"]["value"] - 1
+    keys = ["join_matsu", "join_take", "join_ume", "monthly_matsu", "monthly_take", "monthly_ume",
+            "seikon_matsu", "seikon_take", "seikon_ume", "omiai_excess_fee", "refund_rate"]
+    return {
+        "draft": {k: params[k]["values"][0] for k in keys},
+        "adopted": {k: params[k]["values"][adopted] for k in keys},
+        "adopted_case": "ABC"[adopted],
+    }
+
+
 def export():
     wb = openpyxl.load_workbook(WORKBOOK, data_only=True)
     an, kp = wb["年次計画"], wb["経営指標"]
@@ -77,6 +91,7 @@ def export():
             monthly[key] = _series(ws, rows, lab, 3, n)
 
     sens = json.loads(SENS.read_text()) if SENS.exists() else {}
+    prices = _prices()
     pick = ("op_sum", "cash_min", "topup", "op2", "util2", "util5")
     cases = [{"label": k, **{f: _num(v.get(f, 0)) for f in pick}} for k, v in sens.get("results", [])]
     financing = [{"label": k, **{f: _num(v.get(f, 0)) for f in pick}} for k, v in sens.get("financing", [])]
@@ -87,7 +102,7 @@ def export():
         "year_ranges": ["2026/11〜2027/10", "2027/11〜2028/10", "2028/11〜2029/10", "2029/11〜2030/10",
                         "2030/11〜2031/10", "2031/11〜2032/10"],
         "annual": annual, "kpi": kpi, "months": months, "monthly": monthly,
-        "sensitivity": cases, "financing": financing,
+        "sensitivity": cases, "financing": financing, "prices": prices,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
