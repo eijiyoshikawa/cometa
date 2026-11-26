@@ -1,0 +1,61 @@
+item,category,unit,low,mid,high,area,source_url,source_type,retrieved_date,confidence,note
+IBJ加盟金（小規模法人・従業員30名未満）,initial,円・税抜・一括,2500000.0,2500000.0,3000000.0,全国,https://www.ibjapan.com/kaisetu/reason/capital/ | https://soudanjo-kaigyo.com/guide/ibj-kamei/,公式（IBJ開業ページ）＋二次,2026-11-26,高,税込275万円。high=改定+20%【推計：250万×1.2】。小規模区分が不適用なら法人400万円〜（WebSearch抜粋経由・本文未精読） ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み
+IBJ加盟金（法人契約プラン）,initial,円・税抜・一括,4000000.0,4000000.0,4000000.0,全国,https://www.ibjapan.com/kaisetu/reason/capital/ | https://messe.nikkei.co.jp/files/FS8752/4-202605141941370600.pdf,公式（開業ページ・2026-05出展チラシ）,2026-11-26,高,「400万円〜」表記。Cometaが小規模法人区分に当たらない場合（WebSearch抜粋経由・本文未精読） ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み
+IBJ加盟金（個人契約プラン）参考,initial,円・税抜・一括,2000000.0,2000000.0,2000000.0,全国,https://www.ibjapan.com/kaisetu/reason/capital/ | https://messe.nikkei.co.jp/files/FS8752/4-202605141941370600.pdf,公式,2026-11-26,高,法人のCometaは原則対象外。分割は頭金11万円〜・3〜84回（個人プランで明記）（WebSearch抜粋経由・本文未精読） ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み
+IBJ加盟金 過去値（2022〜2024 小規模法人）,initial,円・税抜・一括,1900000.0,1900000.0,1900000.0,全国,https://www2.jpx.co.jp/disc/60710/140120221110562524.pdf,公式IR（決算説明資料）,2026-11-26,中,改定トレンドの参考（190万→250万で約+32%）。2019年は個人150万・法人300万（https://www2.jpx.co.jp/disc/60710/140120190510421362.pdf）
+IBJ加盟金 分割（個人プラン）月額,initial,円・税抜・月,34100.0,34100.0,34100.0,全国,https://www.ibjapan.com/kaisetu/reason/capital/ | https://shozaiman.com/2026%E5%B9%B4%E6%9C%80%E6%96%B0ibj%E9%96%8B%E6%A5%AD%E8%B3%87%E9%87%91%E3%81%84%E3%81%8F%E3%82%89%E3%81%8B%E3%81%8B%E3%82%8B%E5%8A%A0%E7%9B%9F%E9%87%91%E5%88%86%E5%89%B2%E6%89%95%E3%81%84%E6%9C%80/,公式抜粋＋ブログ,2026-11-26,低,"初回39,061円〜、2回目以降34,100円〜。法人で使えるか・信販金利は未確認"
+IBJ研修費・保証金・ロイヤリティ,initial,円,0.0,0.0,0.0,全国,https://soudanjo-kaigyo.com/guide/ibj-kamei/,二次（複数一致）,2026-11-26,高,立上支援研修6か月は加盟金に含むとの記載。成婚時・お見合い時の本部費用は未確認 ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み
+IBJネットワーク月会費,fixed,円・税抜・月,15000.0,15000.0,15000.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/ | https://soudanjo-kaigyo.com/guide/ibj-kamei/,公式（モデルケース）,2026-11-26,高,"税込16,500円 ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み"
+IBJカウンセラーアカウント利用料,fixed,円・税抜・カウンセラー1名・月,3800.0,3800.0,3800.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/ | https://soudanjo-kaigyo.com/guide/ibj-kamei/,公式（モデルケース）,2026-11-26,高,"代表1名なら月会費と合わせて18,800円（税込20,680円）。2026チラシの「1.88万円〜/月」と一致 ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み"
+IBJ新規会員データ登録料,variable,円・税抜・新規会員1件,2000.0,2000.0,2000.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/ | https://messe.nikkei.co.jp/files/FS8752/4-202605141941370600.pdf | https://soudanjo-kaigyo.com/guide/ibj-kamei/,公式,2026-11-26,高,"税込2,200円 ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み"
+IBJ会員活動費,variable,円・税抜・在籍会員1名・月,750.0,750.0,750.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/ | https://messe.nikkei.co.jp/files/FS8752/4-202605141941370600.pdf | https://soudanjo-kaigyo.com/guide/ibj-kamei/,公式,2026-11-26,高,税込825円。2022年は500円（https://www.businessinsider.jp/post-254205・低） ／2026-11-26 IBJ公式（https://www.ibjapan.com/kaisetu/kaisetu_faq/ ・/kaisetu/reason/capital/ ・/kaisetu/reason/proceeds/）で直接確認済み
+IBJ会員1人あたり年間費用（12か月在籍）,variable,円・税込・会員1名・年,12100.0,12100.0,12100.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/,【推計】,2026-11-26,中,"(2,000+750×12)×1.1"
+IBJ成婚時・お見合い時の本部費用,variable,円・件,,,,全国,未確認,未確認,2026-11-26,未確認,IBJに書面で確認
+IBJ開業前の月会費合計（加盟月〜2027-12）,initial,円・税込,82720.0,124080.0,165440.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/,【推計】,2026-11-26,中,"20,680×4/6/8か月（加盟2027-09/07/05）。課金開始月は未確認"
+役員報酬,fixed,円・月,300000.0,300000.0,300000.0,—,docs/00_inputs/premises.md P5,前提（確定）,2026-11-26,確定,変更禁止
+会社負担 健康保険（協会けんぽ大阪10.13%の1/2）,fixed,円・月（標準報酬30万）,15195.0,15195.0,15195.0,大阪,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,中,2026年3月分〜
+会社負担 介護保険（1.62%の1/2・40〜64歳のみ）,fixed,円・月,0.0,2430.0,2430.0,全国,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,中,low=40歳未満または65歳以上。代表の年齢は未確認
+会社負担 子ども・子育て支援金（0.23%の1/2）,fixed,円・月,345.0,345.0,345.0,全国,https://catalog.monex.co.jp/article/?p=65331 | https://www.yayoi-kk.co.jp/lawinfo/detail.20260220-2/,二次,2026-11-26,中,2026年4月分〜新設。2027年度以降は引上げ予定（率は未公表）
+会社負担 厚生年金（18.3%の1/2）,fixed,円・月,27450.0,27450.0,27450.0,全国,法定（厚生年金保険法・本セッション未取得）,法定,2026-11-26,高,2017年9月以降固定
+会社負担 子ども・子育て拠出金（0.36%・事業主のみ）,fixed,円・月,1080.0,1080.0,1080.0,全国,https://stellarpartner.net/blog/hr/child-and-childcare-support-contribution-system/,二次（単一）,2026-11-26,中,
+役員報酬＋法定福利 実額,fixed,円・月,344070.0,346500.0,346500.0,大阪,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html,【推計】,2026-11-26,中,"前提の35万円に対し余裕は3,500〜5,930円。モデルは前提どおり350,000円で計上"
+定款の目的変更登記 登録免許税,initial,円,30000.0,30000.0,30000.0,—,登録免許税法 別表第一（本セッション未取得）,法定（既知値）,2026-11-26,中,司法書士に依頼する場合は報酬が別途（未確認）
+"法人住民税均等割（標準税率・資本金等1,000万以下・従業者50人以下）",fixed,円・年・自治体,0.0,70000.0,70000.0,本店所在地,地方税法（本セッション未取得）,法定（既知値）,2026-11-26,中,既存法人のため本店分の増分は0（low）。京都・兵庫に専用室を置くと拠点ごとに追加の可能性。大阪の超過課税は未確認
+開業費用 平均値（全業種・公庫2025年度調査）,initial,円・総額,6000000.0,9750000.0,,全国,https://www.jfc.go.jp/n/findings/pdf/topics_251205.pdf | https://biz.moneyforward.com/establish/basic/90692/,公式調査＋二次（中央値）,2026-11-26,中,"low=中央値600万（二次引用）、mid=平均975万。分布: 250万未満20.1%／250〜500万21.7%／500〜1,000万29.7%／1,000万以上28.5%"
+IBJ公式モデル お見合い料（会員→相談所の収入）参考,variable,円・回,5000.0,5000.0,5000.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/,公式,2026-11-26,中,収入側の参考。IBJ公式モデルは入会金3万・活動サポート費7万・月会費1万・成婚料20万
+Web・ブランド・予約決済の初期費用,initial,円,300000.0,800000.0,1500000.0,—,/home/user/agents/agents/finance/prompt.md（LP制作50-150万円/件）,社内単価表＋【仮】,2026-11-26,低,low=内製【仮】。外注相場は未確認
+開業前の集客費（広告・SNS・コンテンツ）,initial,円,300000.0,800000.0,1500000.0,—,N/A（【仮】方針値）,【仮】,2026-11-26,低,市場CPC/CPMは未確認。代表に予算上限を確認
+備品・診断ツール・撮影小物,initial,円,100000.0,300000.0,500000.0,—,N/A（【仮】方針値）,【仮】,2026-11-26,低,代表がイメコン道具を所有している前提
+特商法書面・契約書のレビュー,initial,円,0.0,100000.0,300000.0,—,N/A（【仮】方針値）,【仮】,2026-11-26,低,IBJテンプレートの有無で変動
+予備費（初期費用小計の10%）,initial,円,356272.0,490408.0,729544.0,—,N/A（【仮】方針値）,【仮】,2026-11-26,低,"小計3,562,720/4,904,080/7,295,440×10%"
+開業後のその他運営固定費（会場・ツール・通信・交通・継続広告・税理士）,fixed,円・月,100000.0,200000.0,350000.0,関西＋オンライン,N/A（【仮】方針値）,【仮】,2026-11-26,低,第2章の調査で置換予定
+最低現預金残高,fixed,円,941360.0,1141360.0,1441360.0,—,/home/user/agents/agents/finance/prompt.md,社内基準,2026-11-26,社内基準,月間固定費×2（Finance の資金ショート警告基準）
+個室レンタルスペース時間単価,variable,円・時間,,,,梅田,未確認,未確認,2026-11-26,未確認,時間貸しスペース予約サイトで「個室・2名・駅近」を5件抽出（Market Researcher）
+個室レンタルスペース時間単価,variable,円・時間,,,,心斎橋,未確認,未確認,2026-11-26,未確認,同上
+個室レンタルスペース時間単価,variable,円・時間,,,,天王寺,未確認,未確認,2026-11-26,未確認,同上
+個室レンタルスペース時間単価,variable,円・時間,,,,京都 河原町,未確認,未確認,2026-11-26,未確認,同上
+個室レンタルスペース時間単価,variable,円・時間,,,,京都 烏丸,未確認,未確認,2026-11-26,未確認,同上
+個室レンタルスペース時間単価,variable,円・時間,,,,西宮北口,未確認,未確認,2026-11-26,未確認,同上
+個室レンタルスペース時間単価,variable,円・時間,,,,三宮,未確認,未確認,2026-11-26,未確認,同上
+ホテルラウンジ利用（2名・1時間）,variable,円・回,,,,関西各エリア,未確認,未確認,2026-11-26,未確認,各ホテルのラウンジメニュー
+バーチャルオフィス（登記可）,fixed,円・月,,,,梅田,未確認,未確認,2026-11-26,未確認,事業者料金表＋IBJの可否
+小規模オフィス賃料,fixed,円・坪・月,,,,梅田,未確認,未確認,2026-11-26,未確認,仲介大手のオフィスマーケットレポート
+婚活写真撮影（スタジオ・ヘアメイク込み）,variable,円・回,,,,関西,未確認,未確認,2026-11-26,未確認,関西の婚活写真スタジオ料金表。松コース特典の原価
+婚活写真撮影（出張カメラマン）,variable,円・回,,,,関西,未確認,未確認,2026-11-26,未確認,出張撮影サービスの料金表
+顔タイプ診断の市場価格,variable,円・回,,,,関西,未確認,未確認,2026-11-26,未確認,認定アドバイザーの料金表＋代表の現行料金（現金原価はほぼ0）
+骨格診断の市場価格,variable,円・回,,,,関西,未確認,未確認,2026-11-26,未確認,同上
+買い物同行（2時間）の相場,variable,円・回,,,,関西,未確認,未確認,2026-11-26,未確認,パーソナルスタイリストの料金表＋代表の現行料金
+予約・決済・CRMツール月額,fixed,円・月,,,,—,未確認,未確認,2026-11-26,未確認,各SaaSの料金ページ。IBJシステムとの重複を確認
+決済手数料率,variable,%,,,,—,未確認,未確認,2026-11-26,未確認,決済サービスの料金ページ
+リスティング広告CPC（結婚相談所 大阪 等）,variable,円・クリック,,,,大阪・京都・兵庫,未確認,未確認,2026-11-26,未確認,Google広告キーワードプランナー（Ad Operations）
+比較サイト掲載料,fixed,円・月,,,,全国,未確認,未確認,2026-11-26,未確認,比較サイトの媒体資料
+一括資料請求1件単価,variable,円・件,,,,全国,未確認,未確認,2026-11-26,未確認,比較サイトの媒体資料
+Instagram広告CPM,variable,"円・1,000imp",,,,関西,未確認,未確認,2026-11-26,未確認,Meta広告マネージャーの推定
+Instagram広告CPL,variable,円・リード,,,,関西,未確認,未確認,2026-11-26,未確認,同上
+無料相談→入会の転換率,variable,%,,,,—,未確認,未確認,2026-11-26,未確認,IBJ説明会・加盟店資料、同業ヒアリング
+1入会あたり獲得コスト（CPA）,variable,円・入会,,,,—,未確認,未確認,2026-11-26,未確認,同上
+レンタル個室（梅田・カウンセリング用途）,variable,円/時間,1210.0,2000.0,2200.0,大阪・梅田,https://www.instabase.jp/space/684,企業サイト（予約プラットフォーム掲載）,2026-11-26,medium,"instabase掲載の梅田個室 1,210〜2,200円/h。西梅田オフィス型は4,212円/h（上振れ例）。Orbits モデルは2,000円/hを採用"
+婚活・プロフィール写真（出張撮影・メイクなし）,variable,円/人,12000.0,15000.0,15000.0,関西・全国,https://meetsmore.com/p/YYxnUuLE6wAbi9fw/matchmaking-photographers,企業サイト（マッチング掲載）,2026-11-26,low,"大阪市対応業者のスタジオ撮影14,400円、他地域12,000〜15,000円。ヘアメイク込み梅田の料金は未確認"
+顔タイプ・骨格・パーソナルカラー診断（3点セット）,benchmark,円/人,25000.0,25800.0,25800.0,大阪,https://aumo.jp/articles/2425265,メディア,2026-11-26,low,"大阪StyleLabo 3診断セット25,800円（2024-02時点情報）。単品価格・松コース特典の相当価格の根拠に使用"
+パーソナルスタイリスト（時間単価・買物同行）,benchmark,円,8500.0,15000.0,17000.0,全国,https://curama.jp/personal-styling/SER878027865/,企業サイト（マッチング掲載）,2026-11-26,low,"時間単価8,500円、買物同行オプション15,000円の掲載例。大阪2時間同行の相場は未確認"
+結婚相談所の広告獲得単価（CPA）,variable,円/入会,,,,全国,,—,2026-11-26,low,公開ベンチマークは検索で見つからず（未確認）。モデルは仮定値 悲観15万/標準10万/楽観7万

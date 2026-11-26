@@ -14,13 +14,15 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 import build_model
-from inputs import ANNUAL, ASSUMP
+from annual import KPI
+from inputs import ANNUAL, ASSUMP, BYFY
 from unit import BEP
 from xlsx_helpers import FMT, SECTION_FILL, font, style_header_cell
 
 RECALC = Path("/root/.claude/skills/synced/b71b4c1c-23bb-4a0c-a74e-474dd5cb8c08_"
               "e8e341eb-371f-408c-ab5d-11452ab7bb38/xlsx/scripts/recalc.py")
 SHEET = "感度分析"
+CACHE = Path(__file__).resolve().parent / "sensitivity_results.json"
 PRICE_KEYS = [f"{k}_{c}" for k in ("join", "monthly", "seikon") for c in ("matsu", "take", "ume")]
 FY_COLS = "CDEFGH"
 
@@ -40,40 +42,119 @@ def _scen_col(ws, reg):
     return "CDE"[int(ws[f"F{reg.row(ASSUMP, 'scenario')}"].value) - 1]
 
 
+def _a(fn):
+    """Adapt a (assumption_ws, reg) setter to the (workbook, reg) signature."""
+    return lambda wb, reg: fn(wb[ASSUMP], reg)
+
+
 def cases():
     def price(m):
-        return lambda ws, reg: [_set(ws, reg, k, mult=m, col=_price_col(ws, reg)) for k in PRICE_KEYS]
+        return _a(lambda ws, reg: [_set(ws, reg, k, mult=m, col=_price_col(ws, reg)) for k in PRICE_KEYS])
 
     def scen(key, m):
         return lambda ws, reg: _set(ws, reg, key, mult=m, col=_scen_col(ws, reg))
 
-    def plain(key, m):
-        return lambda ws, reg: [_set(ws, reg, f"{key}_{c}", mult=m) for c in ("matsu", "take", "ume")]
-
     def mix(d):
         def fn(ws, reg):
-            _set(ws, reg, "mix_matsu", value=ws[f"F{reg.row(ASSUMP, 'mix_matsu')}"].value + d)
-            _set(ws, reg, "mix_ume", value=ws[f"F{reg.row(ASSUMP, 'mix_ume')}"].value - d)
-        return fn
+            col = _price_col(ws, reg)
+            _set(ws, reg, "mix_matsu", value=ws[f"{col}{reg.row(ASSUMP, 'mix_matsu')}"].value + d, col=col)
+            _set(ws, reg, "mix_ume", value=ws[f"{col}{reg.row(ASSUMP, 'mix_ume')}"].value - d, col=col)
+        return _a(fn)
+
+    def combo(*fns):
+        return _a(lambda ws, reg: [f(ws, reg) for f in fns])
+
+    def taxable(wb, reg):
+        r = reg.row(BYFY, "ct_taxable")
+        wb[BYFY][f"C{r}"].value = 1
+        wb[BYFY][f"D{r}"].value = 1
 
     return [
-        ("基準（採用シナリオ・採用価格）", lambda ws, reg: None),
-        ("シナリオ：悲観", lambda ws, reg: _set(ws, reg, "scenario", value=1)),
-        ("シナリオ：楽観", lambda ws, reg: _set(ws, reg, "scenario", value=3)),
-        ("価格 −20%（入会金・月会費・成婚料）", price(0.8)),
+        ("基準（採用シナリオ・採用価格）", lambda wb, reg: None),
+        ("シナリオ：悲観（アップサイド/ダウンサイドの総合）", _a(lambda ws, reg: _set(ws, reg, "scenario", value=1))),
+        ("シナリオ：楽観", _a(lambda ws, reg: _set(ws, reg, "scenario", value=3))),
+        ("価格ケースB（推奨たたき台）", _a(lambda ws, reg: _set(ws, reg, "price_case", value=2))),
+        ("価格ケースC（関西中央値準拠）", _a(lambda ws, reg: _set(ws, reg, "price_case", value=3))),
+        ("採用価格のまま契約を明細化（返金率10%）",
+         _a(lambda ws, reg: _set(ws, reg, "refund_rate", value=0.10, col=_price_col(ws, reg)))),
+        ("価格 −20%（初期費用・月会費・成婚料）", price(0.8)),
         ("価格 +20%", price(1.2)),
-        ("新規入会数 −30%", scen("new_mult", 0.7)),
-        ("新規入会数 +30%", scen("new_mult", 1.3)),
-        ("成婚率 −20%", scen("seikon_mult", 0.8)),
-        ("成婚率 +20%", scen("seikon_mult", 1.2)),
-        ("中途退会率 +30%", scen("churn_mult", 1.3)),
-        ("中途退会率 −30%", scen("churn_mult", 0.7)),
-        ("広告CPA +50%", scen("cpa", 1.5)),
-        ("広告CPA −30%", scen("cpa", 0.7)),
+        ("新規入会数 −30%（売上ダウンサイド）", _a(scen("new_mult", 0.7))),
+        ("新規入会数 +30%", _a(scen("new_mult", 1.3))),
+        ("成婚率 −20%", _a(scen("seikon_mult", 0.8))),
+        ("成婚率 +20%", _a(scen("seikon_mult", 1.2))),
+        ("中途退会率 +30%", _a(scen("churn_mult", 1.3))),
+        ("中途退会率 −30%", _a(scen("churn_mult", 0.7))),
+        ("広告CPA +50%", _a(scen("cpa", 1.5))),
+        ("広告CPA −30%", _a(scen("cpa", 0.7))),
         ("構成比 松+10pt（梅−10pt）", mix(0.10)),
         ("構成比 松−10pt（梅+10pt）", mix(-0.10)),
-        ("参考：借入なし（必要資金の把握）", lambda ws, reg: _set(ws, reg, "loan1_amount", value=0)),
+        ("複合ダウンサイド（新規−30%・成婚−20%・CPA+50%）",
+         combo(scen("new_mult", 0.7), scen("seikon_mult", 0.8), scen("cpa", 1.5))),
+        ("コスト・金利ストレス（変動費＋売上の5%・金利＋2%）",
+         _a(lambda ws, reg: (_set(ws, reg, "cost_stress", value=0.05), _set(ws, reg, "rate_stress", value=0.02)))),
+        ("入金遅延（売上の全額が翌月入金）", _a(lambda ws, reg: _set(ws, reg, "collection_lag", value=1.0))),
+        ("消費税 課税事業者（準備期から）", taxable),
+        ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
     ]
+
+
+def matrix_cases():
+    out = []
+    for pc, pname in ((1, "A 代表原案"), (2, "B 推奨たたき台"), (3, "C 関西中央値")):
+        for sc, sname in ((1, "悲観"), (2, "標準"), (3, "楽観")):
+            fn = _a(lambda ws, reg, pc=pc, sc=sc: (_set(ws, reg, "price_case", value=pc),
+                                                    _set(ws, reg, "scenario", value=sc)))
+            out.append((f"{pname} × {sname}", fn))
+    return out
+
+
+def financing_cases():
+    out = []
+    structures = [
+        ("1,000万・7年・据置12ヶ月（基準）", {"loan1_amount": 10000000, "loan1_term": 84, "loan1_grace": 12}, 0),
+        ("1,200万・10年・据置24ヶ月", {"loan1_amount": 12000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("1,500万・10年・据置24ヶ月", {"loan1_amount": 15000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("1,000万・10年・据置24ヶ月＋自己資金200万", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 2000000),
+    ]
+    for pc, pname in ((1, "A"), (2, "B")):
+        for sname, params, own in structures:
+            def fn(wb, reg, pc=pc, params=params, own=own):
+                ws = wb[ASSUMP]
+                _set(ws, reg, "price_case", value=pc)
+                for k, v in params.items():
+                    _set(ws, reg, k, value=v)
+                if own:
+                    r = reg.row(BYFY, "capital_in")
+                    wb[BYFY][f"C{r}"].value = own
+            out.append((f"価格{pname} × {sname}", fn))
+    return out
+
+
+def _run_cases(model_path, reg, case_list, tmp):
+    rows = []
+    for label, fn in case_list:
+        path = Path(tmp) / "case.xlsx"
+        shutil.copy(model_path, path)
+        wb = load_workbook(path)
+        fn(wb, reg)
+        wb.save(path)
+        _recalc(path)
+        rows.append((label, _read(path, reg)))
+        print(f"done: {label}", flush=True)
+    return rows
+
+
+def run_financing(model_path):
+    """Run only the financing table and rewrite the sheet using cached results for the rest."""
+    _, reg = build_model.build(model_path, return_registry=True)
+    cache = json.loads(CACHE.read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        fin = _run_cases(model_path, reg, financing_cases(), tmp)
+    cache["financing"] = fin
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    _write_sheet(model_path, cache["results"], cache["matrix"], fin)
+    _recalc(model_path)
 
 
 def _recalc(path):
@@ -85,7 +166,7 @@ def _recalc(path):
 
 def _read(path, reg):
     wb = load_workbook(path, data_only=True)
-    an, bep = wb[ANNUAL], wb[BEP]
+    an, bep, kpi = wb[ANNUAL], wb[BEP], wb[KPI]
 
     def row(sheet, key):
         return [sheet[f"{c}{reg.row(sheet.title, key)}"].value or 0 for c in FY_COLS]
@@ -94,15 +175,17 @@ def _read(path, reg):
     return {
         "rev1": rev[1], "rev3": rev[3], "rev5": rev[5], "op1": op[1], "op3": op[3], "op5": op[5],
         "op_sum": sum(op[1:]), "cash_min": min(cmin), "cash5": cash[5],
-        "need_new2": row(bep, "need_new")[2], "end5": row(an, "end_total")[5],
+        "topup": row(an, "bs_topup")[5], "need_new2": row(bep, "need_new")[2], "end5": row(an, "end_total")[5],
+        "npv": row(kpi, "npv_tv")[0], "payback": row(kpi, "payback")[0],
     }
 
 
 COLUMNS = [("rev1", "売上 1年目", "yen"), ("rev3", "売上 3年目", "yen"), ("rev5", "売上 5年目", "yen"),
            ("op1", "営業利益 1年目", "yen"), ("op3", "営業利益 3年目", "yen"), ("op5", "営業利益 5年目", "yen"),
-           ("op_sum", "営業利益 5年累計", "yen"), ("cash_min", "期間中 最低現預金", "yen"),
+           ("op_sum", "営業利益 5年累計", "yen"), ("topup", "追加調達必要額（借入1,000万円に上乗せ）", "yen"),
            ("cash5", "5年目末 現預金", "yen"), ("end5", "5年目末 在籍会員", "num1"),
-           ("need_new2", "損益分岐 必要新規/月（2年目）", "num1")]
+           ("need_new2", "損益分岐 必要新規/月（2年目）", "num1"), ("npv", "NPV（残存価値込）", "yen"),
+           ("payback", "投資回収年（0=5年内未回収）", "num2")]
 
 
 def run(model_path):
@@ -113,17 +196,28 @@ def run(model_path):
             path = Path(tmp) / "case.xlsx"
             shutil.copy(model_path, path)
             wb = load_workbook(path)
-            fn(wb[ASSUMP], reg)
+            fn(wb, reg)
             wb.save(path)
             _recalc(path)
             results.append((label, _read(path, reg)))
             print(f"done: {label}", flush=True)
-    _write_sheet(model_path, results)
+        matrix = []
+        for label, fn in matrix_cases():
+            path = Path(tmp) / "case.xlsx"
+            shutil.copy(model_path, path)
+            wb = load_workbook(path)
+            fn(wb, reg)
+            wb.save(path)
+            _recalc(path)
+            matrix.append((label, _read(path, reg)))
+            print(f"done: {label}", flush=True)
+    CACHE.write_text(json.dumps({"results": results, "matrix": matrix}, ensure_ascii=False))
+    _write_sheet(model_path, results, matrix)
     _recalc(model_path)
     return results
 
 
-def _write_sheet(model_path, results):
+def _write_sheet(model_path, results, matrix, financing=None):
     wb = load_workbook(model_path)
     if SHEET in wb.sheetnames:
         del wb[SHEET]
@@ -145,11 +239,16 @@ def _write_sheet(model_path, results):
         for j, (key, _, fmt) in enumerate(COLUMNS, start=2):
             c = ws.cell(row=r, column=j, value=vals[key])
             c.number_format = FMT[fmt]
-            c.font = font(bold=(i == 0), color="C00000" if key == "cash_min" and vals[key] < 0 else "000000")
+            c.font = font(bold=(i == 0), color="C00000" if key == "topup" and vals[key] > 0 else "000000")
         if i == 0:
             for j in range(1, len(COLUMNS) + 2):
                 ws.cell(row=r, column=j).fill = SECTION_FILL
     r = 6 + len(results)
+    _table(ws, r, "価格ケース × シナリオ マトリクス（料金判断用）", matrix)
+    r = r + len(matrix) + 4
+    if financing:
+        _table(ws, r, "資金調達案の比較（標準シナリオ。追加調達必要額＝計画借入に上乗せが必要な額）", financing)
+        r = r + len(financing) + 4
     ws.cell(row=r, column=1, value="基準との差（5年累計営業利益）").font = font(bold=True)
     for i, (label, vals) in enumerate(results[1:], start=1):
         ws.cell(row=r + i, column=1, value=label).font = font(size=9)
@@ -159,6 +258,26 @@ def _write_sheet(model_path, results):
     wb.save(model_path)
 
 
+def _table(ws, top, title, rows):
+    ws.cell(row=top, column=1, value=title).font = font(bold=True)
+    style_header_cell(ws.cell(row=top + 1, column=1, value="ケース"))
+    for j, (_, lab, _) in enumerate(COLUMNS, start=2):
+        style_header_cell(ws.cell(row=top + 1, column=j, value=lab))
+    ws.row_dimensions[top + 1].height = 32
+    for i, (label, vals) in enumerate(rows):
+        r = top + 2 + i
+        ws.cell(row=r, column=1, value=label).font = font()
+        for j, (key, _, fmt) in enumerate(COLUMNS, start=2):
+            c = ws.cell(row=r, column=j, value=vals[key])
+            c.number_format = FMT[fmt]
+            c.font = font(color="C00000" if key == "topup" and vals[key] > 0 else "000000")
+
+
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else build_model.DEFAULT_OUT
-    run(target)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    target = Path(args[0]) if args else build_model.DEFAULT_OUT
+    if "--financing-only" in sys.argv:
+        run_financing(target)
+    else:
+        run(target)
+        run_financing(target)

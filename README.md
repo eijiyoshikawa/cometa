@@ -10,20 +10,45 @@
 | 対象 | 25歳以上の女性 |
 | 会計期間 | 11/1〜10/31 |
 
+## まず読むもの
+1. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（期限あり：Q1 役員報酬 2027-01-31、Q2 持続化補助金 2026-12-15）
+2. **財務分析10（結論・数値）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
+3. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
+4. **独立した批判的レビュー** → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)
+
+## スプレッドシート（別の Google アカウントへ取り込む用）
+連携中の Google アカウントには書き込んでいません。以下の `.xlsx` を、置きたいアカウントの Google ドライブにアップロード →「Google スプレッドシートで開く」で取り込めます。
+
+| ファイル | 内容 |
+|---------|------|
+| [finance/orbits_financial_model.xlsx](finance/orbits_financial_model.xlsx) | 財務モデル（前提条件・会員推移・月次PL/CF/試算表・5ヵ年計画・経営指標・損益分岐・ユニットエコノミクス・借入返済表・予実管理・感度分析）。前提を変えると全シートが再計算 |
+| [research/orbits_market_research.xlsx](research/orbits_market_research.xlsx) | 市場調査データ集（市場マクロ・関西競合112プラン・法務チェック・コスト・資金調達・顧客インサイト。全行に出典・確信度） |
+| `research/data/*.csv` | 上記の元データ（UTF-8） |
+
 ## 進め方（段階）
 
 | Phase | 内容 | 主担当エージェント | 状態 |
 |-------|------|------------------|------|
 | 0 | 原資料・前提条件の保存 | COO | 完了 |
-| 1 | 市場調査（マクロ／競合・価格／法規制・IBJ規約／コスト・資金調達／顧客・アナロジー） | Market Researcher / Marketing Analyst / Legal / Finance+Subsidy Scout / Analogy Finder | 進行中 |
-| 2 | 分析（PEST・5Forces・3C・SWOT/クロスSWOT・STP・VRIO・ユニットエコノミクス・原案レビュー） | Strategist / Data Analyst / Devil's Advocate | 未着手 |
-| 3 | 代表への確認事項（まとめて質問）→ 料金帯の再判断 | CEO / COO | 未着手 |
-| 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 未着手 |
-| 5 | 財務書類（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | 未着手 |
-| 6 | 想定問答集（経営者団体・金融機関向け） | Devil's Advocate / Finance | 未着手 |
-| 7 | スプレッドシート納品（xlsx/csv） | Finance / QA Reviewer | 未着手 |
+| 1 | 市場調査（マクロ／競合・価格／法規制・IBJ規約／コスト・資金調達／顧客・アナロジー） | Market Researcher / Marketing Analyst / Legal / Finance+Subsidy Scout / Analogy Finder | 完了（一次資料の追加照合は継続） |
+| 2 | 分析（フレームワーク17・財務分析10・原案レビュー） | Strategist / Finance / Data Analyst / Devil's Advocate | 第1版完了 |
+| 3 | 代表への確認事項 → 料金帯の再判断 | CEO / COO | **回答待ち** |
+| 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 回答後に着手 |
+| 5 | 財務書類の確定版（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | モデル完成・回答反映待ち |
+| 6 | 想定問答集（経営者団体・金融機関向け） | Devil's Advocate / Finance | 回答後に着手 |
+| 7 | スプレッドシート納品（xlsx/csv） | Finance / QA Reviewer | 第1版納品済み |
 
-## 主要ファイル
-- 前提条件: [docs/00_inputs/premises.md](docs/00_inputs/premises.md)
-- 代表原案: [docs/00_inputs/representative_draft_plan.md](docs/00_inputs/representative_draft_plan.md)
-- 代表挨拶草案: [docs/00_inputs/ceo_message_draft.md](docs/00_inputs/ceo_message_draft.md)
+## ディレクトリ
+| パス | 内容 |
+|------|------|
+| `docs/00_inputs/` | 代表からの原資料（原文ママ）と前提条件 |
+| `research/` | 市場調査レポート 01〜05（md）、`data/` に出典付き CSV、`build_research_workbook.py` |
+| `analysis/` | フレームワーク17・財務分析10・Devil's Advocate レビュー |
+| `finance/` | 財務モデル（xlsx）と生成コード `model/`（`python3 build_model.py` → `python3 sensitivity.py`） |
+| `questions/` | 代表への確認事項 |
+
+## 財務モデルの再生成
+```bash
+cd finance/model && python3 build_model.py && python3 sensitivity.py
+```
+前提値は `finance/model/assumptions.py`（出典つき）。xlsx の『前提条件』シートを直接書き換えても全シートが再計算されますが、感度分析シートは再生成が必要です。

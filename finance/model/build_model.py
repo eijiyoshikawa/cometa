@@ -9,6 +9,7 @@ from openpyxl import Workbook
 
 import inputs
 from annual import build_annual, build_kpi, build_loan
+from budget import build_budget
 from inputs import ASSUMP, BYFY, ONETIME, Ctx
 from monthly import build_cf, build_members, build_pl, build_tb
 from unit import build_bep, build_unit
@@ -29,9 +30,10 @@ README_LINES = [
     ("■ シート構成", True),
     ("前提条件 / 年度別前提 / 初期投資・一時項目 … 入力シート", False),
     ("会員推移 … 新規入会・成婚退会・中途退会・在籍数・カウンセラー稼働率（月次）", False),
-    ("月次PL / 月次CF / 月次試算表 … 損益計画・資金繰り表・貸借対照表＋累計損益（月次）", False),
+    ("月次PL / 月次CF / 月次試算表 … 損益計画・CF計算書（間接法）＋資金繰り表（直接法）・バーンレート/ランウェイ・貸借対照表＋累計損益", False),
     ("年次計画 … 5ヵ年計画（PL・法人税・CF・BS）", False),
-    ("経営指標 … 収益性・損益分岐点・労働分配率・LTV/CAC・債務償還年数・自己資本比率 等", False),
+    ("経営指標 … 収益性（EBITDA・ROE・ROA）・損益分岐点・安全性（流動比率・D/E・債務償還年数）・回転期間/CCC・LTV/CAC・NPV/IRR/回収期間", False),
+    ("予実管理 … 実績（試算表）を入力すると予算との差異・達成率・数量/単価要因を自動計算", False),
     ("損益分岐 … 必要な新規入会数・在籍会員数（損益ベース／資金ベース）", False),
     ("ユニットエコノミクス … コース別に会員1人の期待売上・変動費・貢献利益・対応時間", False),
     ("借入返済表 … 借入①②の返済予定表（元金均等・据置対応）", False),
@@ -67,6 +69,7 @@ def build(out_path=DEFAULT_OUT, return_registry=False):
               build_bep(wb, reg, ctx)]
     build_unit(wb, reg, ctx)
     build_loan(wb, reg, ctx)
+    build_budget(wb, reg)
     inputs.build_by_fy(by_fy_ws, reg)
     for s in sheets:
         s.render()
