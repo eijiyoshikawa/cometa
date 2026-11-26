@@ -3,6 +3,10 @@
 株式会社Cometa「女性限定 婚活サロン Orbits」の計画書・分析・財務書類を、代表が見やすいようにまとめた静的サイトです。
 経営の書類に慣れていない方向けに、各ページの先頭に「この書類は何か・何のためか・読み方」、各章の前に「この章でわかること」を入れています。
 
+## 公開URL
+- 本番：https://cometa-orbits-plan.vercel.app/
+- Vercel：チーム「eijiyoshikawa's projects」のプロジェクト `cometa-orbits-plan`（Root Directory `site`、GitHub `eijiyoshikawa/cometa` と連携）
+
 ## 仕組み
 - **Next.js（静的書き出し）**。ビルド時にリポジトリの `plan/` `analysis/` `research/` `questions/` の Markdown を読み込み、HTML にします。文書を直せばサイトも自動で直ります。
 - グラフの数値は `site/data/model.json`（`finance/model/export_site.py` が財務モデルから書き出す）を使います。
