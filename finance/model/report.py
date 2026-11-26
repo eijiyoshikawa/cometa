@@ -334,6 +334,13 @@ def _sensitivity_section(sens, loan):
     cons = ["| ケース | 5年累計営業利益 | 2年目以降の最低現預金 | 追加調達 |", "|-------|-------------:|----------------:|-------:|"]
     for label, v in sens.get("conservative", []):
         cons.append(f"| {label} | {man(v['op_sum'], sign=True)} | {man(v['cash_min'])} | {man(v['topup'])} |")
+    util = ["| 運用 | 代表の稼働率 2年目 | 代表の稼働率 5年目 | 5年累計営業利益 |", "|------|------:|------:|------:|"]
+    for label, key in (("現在の計画（移動0.5h/対面1h）", "基準（採用シナリオ・採用価格）"),
+                       ("移動時間を半減（曜日ごとの拠点運用）", "運用：移動時間を半減（曜日ごとの拠点運用）"),
+                       ("移動半減＋松の対面を一部オンライン化", "運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）")):
+        if key in res and "util2" in res[key]:
+            v = res[key]
+            util.append(f"| {label} | {pct(v['util2'], 0)} | {pct(v['util5'], 0)} | {man(v['op_sum'], sign=True)} |")
     base, down = res["基準（採用シナリオ・採用価格）"], res["シナリオ：悲観（アップサイド/ダウンサイドの総合）"]
     stress = res["コスト・金利ストレス（変動費＋売上の5%・金利＋2%）"]
     return f"""
@@ -349,6 +356,10 @@ def _sensitivity_section(sens, loan):
 **保守ケース（Devil's Advocate 指摘の反映）**
 
 {chr(10).join(cons)}
+
+**代表の稼働（時間）の対策比較**（稼働率100%＝カウンセラー1人が月120時間）
+
+{chr(10).join(util)}
 
 - **ベースケース（想定シナリオ）**: 売上：5年目 {man(base['rev5'])}万円／営業利益：5年目 {man(base['op5'], sign=True)}万円・5年累計 {man(base['op_sum'], sign=True)}万円／月末現預金：5年目末 {man(base['cash5'])}万円
 - **アップサイドケース（好調シナリオ）**: 5年累計 {man(res['シナリオ：楽観']['op_sum'], sign=True)}万円
@@ -493,7 +504,21 @@ def render_templates(b, sens):
         dest = ROOT / "plan" / tmpl.name.replace(".tmpl.md", ".md")
         dest.write_text(text)
         out.append(dest)
+        docx = _to_docx(dest)
+        if docx:
+            out.append(docx)
     return out
+
+
+def _to_docx(md_path):
+    """Printable Word version (for association meetings / the bank). Skipped if pandoc is missing."""
+    import shutil
+    import subprocess
+    if not shutil.which("pandoc"):
+        return None
+    dest = md_path.with_suffix(".docx")
+    subprocess.run(["pandoc", str(md_path), "-f", "gfm", "-o", str(dest)], check=True)
+    return dest
 
 
 def main():

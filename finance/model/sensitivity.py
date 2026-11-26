@@ -96,6 +96,9 @@ def cases():
         ("入金遅延（売上の全額が翌月入金）", _a(lambda ws, reg: _set(ws, reg, "collection_lag", value=1.0))),
         ("参考：消費税の納付なし（免税だった場合）", taxable),
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
+        ("運用：移動時間を半減（曜日ごとの拠点運用）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.25))),
+        ("運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）",
+         _a(lambda ws, reg: (_set(ws, reg, "travel_ratio", value=0.25), _set(ws, reg, "f2f_hours_matsu", value=0.5)))),
     ]
 
 
@@ -217,6 +220,7 @@ def _read(path, reg):
         "op_sum": sum(op[0:5]), "cash_min": min(cmin[1:]), "cash5": cash[4],
         "topup": row(an, "bs_topup")[4], "need_new2": row(bep, "need_new")[1], "end5": row(an, "end_total")[4],
         "npv": row(kpi, "npv_tv")[0], "payback": row(kpi, "payback")[0],
+        "util2": row(an, "util_peak")[1], "util5": row(an, "util_peak")[4],
     }
 
 
@@ -226,7 +230,8 @@ COLUMNS = [("rev1", "売上 1年目", "yen"), ("rev3", "売上 3年目", "yen"),
            ("op_sum", "営業利益 5年累計", "yen"), ("topup", "追加調達必要額（計画借入に上乗せ）", "yen"),
            ("cash_min", "2年目以降の最低現預金", "yen"), ("cash5", "5年目末 現預金", "yen"),
            ("end5", "5年目末 在籍会員", "num1"), ("need_new2", "損益分岐 必要新規/月（2年目）", "num1"),
-           ("npv", "NPV（残存価値込）", "yen"), ("payback", "投資回収年（0=期間内未回収）", "num2")]
+           ("npv", "NPV（残存価値込）", "yen"), ("payback", "投資回収年（0=期間内未回収）", "num2"),
+           ("util2", "代表の稼働率 2年目", "pct"), ("util5", "代表の稼働率 5年目", "pct")]
 
 
 def run(model_path):

@@ -11,11 +11,14 @@
 | 会計期間 | 11/1〜10/31 |
 
 ## まず読むもの
-1. **開業アクションプラン（12/16 リリース〜本格オープン〜判定ゲート）** → [plan/launch_plan.md](plan/launch_plan.md)
-2. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（主要事項は回答済み）
-3. **財務分析10（結論・数値・第2版）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
-4. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
-5. **独立した批判的レビュー** → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)
+1. **経営指針書（第6期・5ヵ年計画 第6〜10期）** → [plan/management_policy.md](plan/management_policy.md)（印刷用 [docx](plan/management_policy.docx)）
+2. **開業アクションプラン（12/16 リリース〜本格オープン〜判定ゲート）** → [plan/launch_plan.md](plan/launch_plan.md)
+3. **想定問答集（経営者団体・金融機関）** → [plan/qa_for_reviews.md](plan/qa_for_reviews.md)（[docx](plan/qa_for_reviews.docx)）
+4. **公庫 融資申込用 事業計画書（下書き）** → [plan/jfc_business_plan.md](plan/jfc_business_plan.md)（[docx](plan/jfc_business_plan.docx)）
+5. **財務分析10（自動生成）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
+6. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
+7. **代表への確認事項（回答記録）** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)
+8. 独立レビュー → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)・[analysis/review_2026-11-26_plan_docs.md](analysis/review_2026-11-26_plan_docs.md)
 
 ## スプレッドシート（別の Google アカウントへ取り込む用）
 連携中の Google アカウントには書き込んでいません。以下の `.xlsx` を、置きたいアカウントの Google ドライブにアップロード →「Google スプレッドシートで開く」で取り込めます。
@@ -25,6 +28,7 @@
 | [finance/orbits_financial_model.xlsx](finance/orbits_financial_model.xlsx) | 財務モデル（前提条件・会員推移・月次PL/CF/試算表・5ヵ年計画・経営指標・損益分岐・ユニットエコノミクス・借入返済表・予実管理・感度分析）。前提を変えると全シートが再計算 |
 | [research/orbits_market_research.xlsx](research/orbits_market_research.xlsx) | 市場調査データ集（市場マクロ・関西競合112プラン・法務チェック・コスト・資金調達・顧客インサイト。全行に出典・確信度） |
 | `research/data/*.csv` | 上記の元データ（UTF-8） |
+| `finance/exports/*.csv` | 財務モデルの各シート（5ヵ年計画・経営指標・損益分岐・月次PL・資金繰り表/CF計算書・試算表・会員推移・借入返済表・ユニットエコノミクス・感度分析・前提条件）を値でCSV化（UTF-8 BOM付き） |
 
 ## 進め方（段階）
 
@@ -34,9 +38,9 @@
 | 1 | 市場調査（マクロ／競合・価格／法規制・IBJ規約／コスト・資金調達／顧客・アナロジー） | Market Researcher / Marketing Analyst / Legal / Finance+Subsidy Scout / Analogy Finder | 完了（一次資料の追加照合は継続） |
 | 2 | 分析（フレームワーク17・財務分析10・原案レビュー） | Strategist / Finance / Data Analyst / Devil's Advocate | 第1版完了（DA判定：大幅修正が必要・堅牢性30/100 → 保守ケース・需要実証ゲートを反映） |
 | 3 | 代表への確認事項 → 料金帯の再判断 | CEO / COO | 主要事項は回答済み（料金B案・融資・役員報酬・リリース日）。残りは Q14・Q30〜Q34・Q37 |
-| 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 回答後に着手 |
-| 5 | 財務書類の確定版（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | モデル完成・回答反映待ち |
-| 6 | 想定問答集（経営者団体・金融機関向け） | Devil's Advocate / Finance | 回答後に着手 |
+| 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 草案完成（理念の文言・10年ビジョンは代表確認） |
+| 5 | 財務書類の確定版（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | 完成（xlsx＋CSV） |
+| 6 | 想定問答集（経営者団体・金融機関向け）・公庫計画書 | Devil's Advocate / Finance | 完成（★印は代表が自分の言葉で補う） |
 | 7 | スプレッドシート納品（xlsx/csv） | Finance / QA Reviewer | 第1版納品済み |
 
 ## ディレクトリ
@@ -50,6 +54,6 @@
 
 ## 財務モデルの再生成
 ```bash
-cd finance/model && python3 build_model.py && python3 sensitivity.py && python3 report.py
+cd finance/model && python3 build_model.py && python3 sensitivity.py && python3 report.py && python3 export_csv.py
 ```
-前提値は `finance/model/assumptions.py`（出典つき）。`report.py` は財務分析レポート（analysis/financial_analysis.md）をモデルの数値から自動生成します。xlsx の『前提条件』シートを直接書き換えても全シートが再計算されますが、感度分析シートは再生成が必要です。
+前提値は `finance/model/assumptions.py`（出典つき）。`report.py` は財務分析レポートと plan/ の経営指針書・想定問答集・公庫計画書（md と docx）を、テンプレート（plan/templates/）とモデルの数値から自動生成します。`export_csv.py` は各シートをCSVに出力します。xlsx の『前提条件』シートを直接書き換えても全シートが再計算されますが、感度分析シートは再生成が必要です。
