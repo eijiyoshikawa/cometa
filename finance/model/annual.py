@@ -122,6 +122,7 @@ def build_annual(wb, reg, ctx):
     s.flow("cf_loan_in", "借入実行", CF, ["cf_loan_in"])
     s.flow("cf_repay", "借入元金返済", CF, ["cf_repay"])
     s.flow("cf_capital", "増資", CF, ["cf_capital"])
+    s.flow("cf_own", "自己資金の充当（他社貸付金の回収）", CF, ["cf_own"])
     s.flow("cf_topup", "追加調達（資金不足の補填）", CF, ["cf_topup"])
     s.flow("cf_net", "年間収支", CF, ["cf_net"], total=True)
     s.line("fcf", "フリーCF（営業CF＋投資CF）", "円", lambda i: f"={s.ref('cf_op', i)}+{s.ref('cf_inv', i)}", total=True)

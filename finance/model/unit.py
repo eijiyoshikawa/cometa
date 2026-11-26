@@ -141,9 +141,11 @@ def _summary_rows(a, grid):
         ("section", "貢献利益と獲得効率"),
         ("ltv", "貢献利益LTV（売上LTV−変動費）", "円", "yen",
          lambda ck, ref: f"={ref('r_total')}-{ref('c_total')}", True),
-        ("hours", "カウンセラー対応時間（1人・在籍期間合計）", "時間", "num1",
+        ("hours", "カウンセラー対応時間（1人・在籍期間合計・移動含む）", "時間", "num1",
          lambda ck, ref: f"={ref('months')}*{a('hours_' + ck)}+{a('onboard_hours')}"
-                         + (f"+{a('onboard_extra_matsu')}" if ck == "matsu" else "") + f"+{consult}", False),
+                         + (f"+{a('onboard_extra_matsu')}" if ck == "matsu" else "") + f"+{consult}"
+                         + "+(" + (f"{ref('months')}*{a('f2f_hours_matsu')}+" if ck == "matsu" else "")
+                         + f"{a('f2f_onboard')}+{consult}*{a('f2f_consult_share')})*{a('travel_ratio')}", False),
         ("ltv_per_hour", "時間あたり貢献利益", "円", "yen",
          lambda ck, ref: f"=IF({ref('hours')}=0,0,{ref('ltv')}/{ref('hours')})", True),
         ("cpa", "獲得単価（CPA・採用値）", "円", "yen", lambda ck, ref: f"={a('cpa')}", False),

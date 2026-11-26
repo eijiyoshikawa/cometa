@@ -66,8 +66,8 @@ def cases():
 
     def taxable(wb, reg):
         r = reg.row(BYFY, "ct_taxable")
-        wb[BYFY][f"C{r}"].value = 1
-        wb[BYFY][f"D{r}"].value = 1
+        for col in "CDEFGH":
+            wb[BYFY][f"{col}{r}"].value = 0
 
     return [
         ("基準（採用シナリオ・採用価格）", lambda wb, reg: None),
@@ -94,7 +94,7 @@ def cases():
         ("コスト・金利ストレス（変動費＋売上の5%・金利＋2%）",
          _a(lambda ws, reg: (_set(ws, reg, "cost_stress", value=0.05), _set(ws, reg, "rate_stress", value=0.02)))),
         ("入金遅延（売上の全額が翌月入金）", _a(lambda ws, reg: _set(ws, reg, "collection_lag", value=1.0))),
-        ("消費税 課税事業者（準備期から）", taxable),
+        ("参考：消費税の納付なし（免税だった場合）", taxable),
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
     ]
 
@@ -113,8 +113,8 @@ def financing_cases():
     out = []
     structures = [
         ("800万・10年・据置24ヶ月", {"loan1_amount": 8000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,000万・7年・据置12ヶ月（基準）", {"loan1_amount": 10000000, "loan1_term": 84, "loan1_grace": 12}, 0),
-        ("1,000万・10年・据置24ヶ月", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("1,000万・7年・据置12ヶ月", {"loan1_amount": 10000000, "loan1_term": 84, "loan1_grace": 12}, 0),
+        ("1,000万・10年・据置24ヶ月（基準・代表回答）", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
         ("1,200万・10年・据置24ヶ月", {"loan1_amount": 12000000, "loan1_term": 120, "loan1_grace": 24}, 0),
     ]
     for pc, pname in ((2, "B"),):
