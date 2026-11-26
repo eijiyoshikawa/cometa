@@ -204,3 +204,31 @@ h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); line-height: 1.4; margin:
   .shell { display: block; padding: 0; }
   .doc-layout { display: block; }
 }
+
+/* ---------- changes page ---------- */
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; white-space: nowrap; }
+.tag--changed { background: var(--brand-tint); color: var(--brand-dark); }
+.tag--added { background: var(--navy-tint); color: var(--navy); }
+.tag--kept { background: var(--good-tint); color: var(--good); }
+.change-table td { font-size: .88rem; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.checklist li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 10px 40px; position: relative; }
+.checklist li::before { content: "✓"; position: absolute; left: 14px; top: 9px; color: var(--good); font-weight: 700; }
+.change-list { display: grid; gap: 12px; }
+.change-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.change-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; }
+.change-card__head h3 { font-size: 1.02rem; margin: 0; border: 0; padding: 0; }
+.change-card__head .tag { margin: 0; }
+.change-card__when { margin-left: auto; font-size: .8rem; color: var(--muted); }
+.change-card__cols { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 8px; align-items: start; }
+.change-card__cols p { margin: 0; font-size: .92rem; line-height: 1.7; }
+.change-card__label { font-size: .75rem !important; font-weight: 700; color: var(--muted); letter-spacing: .08em; margin-bottom: 2px !important; }
+.change-card__cols > div:last-child { background: #fdf6f8; border-radius: 8px; padding: 6px 10px; }
+.change-card__cols > div:first-child { padding: 6px 0; }
+.change-card__arrow { align-self: center; text-align: center; color: var(--brand); font-weight: 700; }
+.change-card__why { margin: 10px 0 0; font-size: .9rem; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .change-card__cols { grid-template-columns: minmax(0, 1fr); }
+  .change-card__arrow { transform: rotate(90deg); line-height: 1; }
+  .change-card__when { margin-left: 0; width: 100%; }
+}

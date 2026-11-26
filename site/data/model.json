@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26 22:52",
+ "generated": "2026-11-26 23:15",
  "years": [
   "1年目（第6期）",
   "2年目（第7期）",
@@ -1278,5 +1278,34 @@
    "util2": 1.0769,
    "util5": 1.1359
   }
- ]
+ ],
+ "prices": {
+  "draft": {
+   "join_matsu": 200000,
+   "join_take": 100000,
+   "join_ume": 50000,
+   "monthly_matsu": 15000,
+   "monthly_take": 10000,
+   "monthly_ume": 5000,
+   "seikon_matsu": 200000,
+   "seikon_take": 200000,
+   "seikon_ume": 200000,
+   "omiai_excess_fee": 5500,
+   "refund_rate": 0.55
+  },
+  "adopted": {
+   "join_matsu": 165000,
+   "join_take": 88000,
+   "join_ume": 55000,
+   "monthly_matsu": 16500,
+   "monthly_take": 12100,
+   "monthly_ume": 7700,
+   "seikon_matsu": 220000,
+   "seikon_take": 220000,
+   "seikon_ume": 220000,
+   "omiai_excess_fee": 0,
+   "refund_rate": 0.25
+  },
+  "adopted_case": "B"
+ }
 }
