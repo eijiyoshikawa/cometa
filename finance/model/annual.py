@@ -140,6 +140,9 @@ def build_annual(wb, reg, ctx):
                        ("bs_liab", "負債合計"), ("bs_capital", "資本金等"), ("bs_retained", "繰越利益剰余金"),
                        ("bs_equity", "純資産合計"), ("bs_check", "貸借一致チェック（0）")):
         s.line(key, label, "円", s.mend(TB, key), total=key in ("bs_assets", "bs_liab", "bs_equity"))
+    s.line("company_equity", "会社全体の純資産（既存純資産＋累計損益）", "円",
+           lambda i: f"={a('existing_net_assets')}+{s.ref('bs_retained', i)}", total=True,
+           note="Orbits の『資本金等』は会社の既存資産（預金・貸付金）の充当のため、会社全体の純資産は既存純資産に累計損益を加えたもの")
     loan = lambda col: f"'{LOAN}'!${col}$7:${col}$126"  # noqa: E731
     fy_end = lambda i: f"DATE(2027+{s.idx(i)},10,1)"  # noqa: E731
     s.line("current_debt", "（内訳）1年内返済予定の借入金", "円", lambda i: "=" + "+".join(
@@ -185,7 +188,8 @@ def build_kpi(wb, reg, ctx):
     s.line("labor_share", "労働分配率（人件費÷粗利）", "%",
            lambda i: div(f"({y('sga_officer', i)}+{y('sga_staff', i)})", y("gross", i)), fmt="pct")
     s.section("③ 安全性")
-    s.line("equity_ratio", "自己資本比率（マイナス＝債務超過）", "%",
+    s.line("company_equity", "会社全体の純資産（マイナス＝債務超過）", "円", lambda i: f"={y('company_equity', i)}", total=True)
+    s.line("equity_ratio", "自己資本比率（Orbits事業・マイナス＝債務超過）", "%",
            lambda i: f"=IF({y('bs_assets', i)}<=0,0,{y('bs_equity', i)}/{y('bs_assets', i)})", fmt="pct")
     s.line("current_ratio", "流動比率", "%", lambda i: div(y("current_assets", i), y("current_liab", i)), fmt="pct")
     s.line("quick_ratio", "当座比率（棚卸資産なしのため流動比率と同値）", "%",

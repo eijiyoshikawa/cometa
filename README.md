@@ -12,7 +12,7 @@
 
 ## まず読むもの
 1. **開業アクションプラン（12/16 リリース〜本格オープン〜判定ゲート）** → [plan/launch_plan.md](plan/launch_plan.md)
-2. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（回答済み多数。残り：Q14・Q30〜Q34・Q37）
+2. **代表への確認事項** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)（主要事項は回答済み）
 3. **財務分析10（結論・数値・第2版）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
 4. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
 5. **独立した批判的レビュー** → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)
@@ -50,6 +50,6 @@
 
 ## 財務モデルの再生成
 ```bash
-cd finance/model && python3 build_model.py && python3 sensitivity.py
+cd finance/model && python3 build_model.py && python3 sensitivity.py && python3 report.py
 ```
-前提値は `finance/model/assumptions.py`（出典つき）。xlsx の『前提条件』シートを直接書き換えても全シートが再計算されますが、感度分析シートは再生成が必要です。
+前提値は `finance/model/assumptions.py`（出典つき）。`report.py` は財務分析レポート（analysis/financial_analysis.md）をモデルの数値から自動生成します。xlsx の『前提条件』シートを直接書き換えても全シートが再計算されますが、感度分析シートは再生成が必要です。

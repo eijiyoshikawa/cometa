@@ -65,9 +65,13 @@ def build_members(wb, reg, ctx):
            lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))}/{a('cpa')})", fmt="num1")
     s.line("new_total", "新規入会 合計", "人",
            lambda i: f"={s.ref('new_org', i)}+{s.ref('new_ads', i)}", fmt="num1", total=True)
-    for key, jp in COURSES:
-        s.line(f"new_{key}", f"　うち{jp}", "人",
-               lambda i, k=key: f"={s.ref('new_total', i)}*{a('mix_' + k)}", fmt="num1")
+    want_matsu = lambda i: f"{s.ref('new_total', i)}*{a('mix_matsu')}"  # noqa: E731
+    s.line("new_matsu", "　うち松（定員で頭打ち）", "人",
+           lambda i: f"=MIN({want_matsu(i)},MAX(0,{a('matsu_cap')}-{s.ref('begin_matsu', i)}))", fmt="num1",
+           note="松の同時在籍が定員に達している月は、松の希望者を竹で受け入れる（代表回答）")
+    s.line("new_take", "　うち竹（松の定員超過分を含む）", "人",
+           lambda i: f"={s.ref('new_total', i)}*{a('mix_take')}+({want_matsu(i)}-{s.ref('new_matsu', i)})", fmt="num1")
+    s.line("new_ume", "　うち梅", "人", lambda i: f"={s.ref('new_total', i)}*{a('mix_ume')}", fmt="num1")
     for key, jp in COURSES:
         s.section(f"{jp}コース")
         s.line(f"begin_{key}", "月初在籍", "人",
