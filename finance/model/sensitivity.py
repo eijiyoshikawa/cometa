@@ -131,6 +131,48 @@ def financing_cases():
     return out
 
 
+def conservative_cases():
+    """Devil's Advocate recommended adjustments (analysis/devils_advocate_review.md)."""
+    def setp(**kv):
+        def fn(wb, reg):
+            ws = wb[ASSUMP]
+            for k, v in kv.items():
+                if k == "refund_b":
+                    _set(ws, reg, "refund_rate", value=v, col="D")
+                elif k == "organic":
+                    r = reg.row(BYFY, "organic_new")
+                    for c in "DEFGH":
+                        wb[BYFY][f"{c}{r}"].value = wb[BYFY][f"{c}{r}"].value * v
+                elif k == "matsu_flat":
+                    _set(ws, reg, "seikon_h_matsu", value=0.033)
+                    _set(ws, reg, "churn_h_matsu", value=0.067)
+                else:
+                    _set(ws, reg, k, value=v)
+        return fn
+    loan = dict(loan1_amount=15000000, loan1_term=120, loan1_grace=24)
+    return [
+        ("B × 返金率25%", setp(price_case=2, refund_b=0.25)),
+        ("B × 松の成婚上振れなし（竹と同率）", setp(price_case=2, matsu_flat=True)),
+        ("A × 自然流入−50%", setp(price_case=1, organic=0.5)),
+        ("B × 自然流入−50%", setp(price_case=2, organic=0.5)),
+        ("保守ケース：B × 返金25% × 松上振れなし × 自然流入−30%",
+         setp(price_case=2, refund_b=0.25, matsu_flat=True, organic=0.7)),
+        ("保守ケース ＋ 借入1,500万・10年・据置24ヶ月",
+         setp(price_case=2, refund_b=0.25, matsu_flat=True, organic=0.7, **loan)),
+    ]
+
+
+def run_conservative(model_path):
+    _, reg = build_model.build(model_path, return_registry=True)
+    cache = json.loads(CACHE.read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        cons = _run_cases(model_path, reg, conservative_cases(), tmp)
+    cache["conservative"] = cons
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    _write_sheet(model_path, cache["results"], cache["matrix"], cache.get("financing"), cons)
+    _recalc(model_path)
+
+
 def _run_cases(model_path, reg, case_list, tmp):
     rows = []
     for label, fn in case_list:
@@ -153,7 +195,7 @@ def run_financing(model_path):
         fin = _run_cases(model_path, reg, financing_cases(), tmp)
     cache["financing"] = fin
     CACHE.write_text(json.dumps(cache, ensure_ascii=False))
-    _write_sheet(model_path, cache["results"], cache["matrix"], fin)
+    _write_sheet(model_path, cache["results"], cache["matrix"], fin, cache.get("conservative"))
     _recalc(model_path)
 
 
@@ -217,7 +259,7 @@ def run(model_path):
     return results
 
 
-def _write_sheet(model_path, results, matrix, financing=None):
+def _write_sheet(model_path, results, matrix, financing=None, conservative=None):
     wb = load_workbook(model_path)
     if SHEET in wb.sheetnames:
         del wb[SHEET]
@@ -249,6 +291,9 @@ def _write_sheet(model_path, results, matrix, financing=None):
     if financing:
         _table(ws, r, "資金調達案の比較（標準シナリオ。追加調達必要額＝計画借入に上乗せが必要な額）", financing)
         r = r + len(financing) + 4
+    if conservative:
+        _table(ws, r, "Devil's Advocate 指摘を反映した保守ケース（標準シナリオ。analysis/devils_advocate_review.md）", conservative)
+        r = r + len(conservative) + 4
     ws.cell(row=r, column=1, value="基準との差（5年累計営業利益）").font = font(bold=True)
     for i, (label, vals) in enumerate(results[1:], start=1):
         ws.cell(row=r + i, column=1, value=label).font = font(size=9)
@@ -278,6 +323,9 @@ if __name__ == "__main__":
     target = Path(args[0]) if args else build_model.DEFAULT_OUT
     if "--financing-only" in sys.argv:
         run_financing(target)
+    elif "--conservative-only" in sys.argv:
+        run_conservative(target)
     else:
         run(target)
         run_financing(target)
+        run_conservative(target)

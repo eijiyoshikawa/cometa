@@ -31,7 +31,7 @@
 |-------|------|------------------|------|
 | 0 | 原資料・前提条件の保存 | COO | 完了 |
 | 1 | 市場調査（マクロ／競合・価格／法規制・IBJ規約／コスト・資金調達／顧客・アナロジー） | Market Researcher / Marketing Analyst / Legal / Finance+Subsidy Scout / Analogy Finder | 完了（一次資料の追加照合は継続） |
-| 2 | 分析（フレームワーク17・財務分析10・原案レビュー） | Strategist / Finance / Data Analyst / Devil's Advocate | 第1版完了 |
+| 2 | 分析（フレームワーク17・財務分析10・原案レビュー） | Strategist / Finance / Data Analyst / Devil's Advocate | 第1版完了（DA判定：大幅修正が必要・堅牢性30/100 → 保守ケース・需要実証ゲートを反映） |
 | 3 | 代表への確認事項 → 料金帯の再判断 | CEO / COO | **回答待ち** |
 | 4 | 経営指針書（理念・ビジョン・方針・5ヵ年計画・単年度計画） | CEO / Strategist | 回答後に着手 |
 | 5 | 財務書類の確定版（PL・CF・試算表・借入返済表・損益分岐・感度分析） | Finance / Data Analyst | モデル完成・回答反映待ち |
