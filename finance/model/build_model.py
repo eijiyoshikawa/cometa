@@ -53,7 +53,7 @@ def build_readme(wb):
         ws.cell(row=r, column=1, value=text).font = font(bold=bold, size=12 if r == 1 else 10)
 
 
-def build(out_path=DEFAULT_OUT):
+def build(out_path=DEFAULT_OUT, return_registry=False):
     wb = Workbook()
     reg = Registry()
     ctx = Ctx(wb, reg)
@@ -71,7 +71,7 @@ def build(out_path=DEFAULT_OUT):
     for s in sheets:
         s.render()
     wb.save(out_path)
-    return out_path
+    return (out_path, reg) if return_registry else out_path
 
 
 if __name__ == "__main__":
