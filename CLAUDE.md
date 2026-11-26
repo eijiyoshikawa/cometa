@@ -24,6 +24,7 @@
 | `plan/` | 経営指針書・5ヵ年計画・アクションプラン |
 | `finance/` | 財務モデル（xlsx）・CF表・試算表・借入返済表・損益分岐 |
 | `questions/` | 代表への確認事項（回答待ち／回答済みを管理） |
+| `site/` | 代表向けの閲覧サイト（Next.js 静的書き出し・Vercel）。文書と `site/data/model.json` から自動生成 |
 
 ## ルール
 - 数値には出典（URL・データ年・確信度）を必ず付ける。推計値は「推計」と明記し、計算式を残す。
@@ -31,3 +32,4 @@
 - 判断が必要な事項は `questions/` にまとめ、代表にまとめて質問する。
 - 使用エージェント（agents リポジトリ）: Market Researcher / Marketing Analyst / Analogy Finder / Legal / Finance / Subsidy Scout / Strategist / Devil's Advocate / Data Analyst / QA Reviewer / CEO
 - コミットは実変更があるときのみ（空コミット禁止）。Conventional Commits 形式。
+- 財務モデルを更新したら `export_csv.py` まで実行し、`site/data/model.json` も更新してコミットする（サイトの数字がずれないように）。

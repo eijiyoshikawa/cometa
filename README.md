@@ -11,6 +11,8 @@
 | 会計期間 | 11/1〜10/31 |
 
 ## まず読むもの
+**代表向けの閲覧サイト**（グラフと、初めての方向けの解説つき）→ `site/`（Vercel で公開。URL は `site/README.md` を参照）
+
 1. **経営指針書（第6期・5ヵ年計画 第6〜10期）** → [plan/management_policy.md](plan/management_policy.md)（印刷用 [docx](plan/management_policy.docx)）
 2. **開業アクションプラン（12/16 リリース〜本格オープン〜判定ゲート）** → [plan/launch_plan.md](plan/launch_plan.md)
 3. **想定問答集（経営者団体・金融機関）** → [plan/qa_for_reviews.md](plan/qa_for_reviews.md)（[docx](plan/qa_for_reviews.docx)）

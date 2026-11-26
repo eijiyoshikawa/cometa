@@ -1,0 +1,21 @@
+{
+  "name": "orbits-plan-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "株式会社Cometa（Orbits）事業計画の閲覧サイト — 代表向け",
+  "scripts": {
+    "prebuild": "node scripts/copy-files.mjs",
+    "build": "next build",
+    "dev": "node scripts/copy-files.mjs && next dev"
+  },
+  "dependencies": {
+    "marked": "15.0.12",
+    "next": "15.5.29",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "recharts": "3.10.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

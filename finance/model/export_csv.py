@@ -64,3 +64,5 @@ def export():
 if __name__ == "__main__":
     for p in export():
         print(p)
+    import export_site  # site/data/model.json for the representative's website
+    print(export_site.export())
