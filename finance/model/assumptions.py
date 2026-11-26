@@ -58,7 +58,7 @@ PARAMS = [
          src="【仮】", key_cell=True),
 
     ("section", "3. 集客（シナリオ連動）"),
-    dict(key="new_mult", label="新規入会数の倍率", unit="倍", fmt="num2", sel="scenario",
+    dict(key="new_mult", label="自然流入（広告以外）の新規入会の倍率", unit="倍", fmt="num2", sel="scenario",
          values=[0.7, 1.0, 1.3], src="感度レンジ ±30%（Devil's Advocate 指定）"),
     dict(key="cpa", label="広告経由1入会あたり獲得単価（CPA）", unit="円", sel="scenario",
          values=[150000, 100000, 70000],
@@ -70,11 +70,11 @@ PARAMS = [
 
     ("section", "4. 成婚・退会（月次ハザード率。入会3ヶ月目までは成婚退会しない近似）"),
     dict(key="seikon_h_matsu", label="月次成婚退会率 松（入会4ヶ月目以降）", unit="%/月", fmt="pct",
-         value=0.042, src="推計: 成婚率37%・平均課金12ヶ月に較正（IBJ女性平均28.1%×高密度支援の上振れ1.3倍を仮定）", key_cell=True),
+         value=0.033, src="推計: 成婚率約32%に較正（IBJ関西女性の成婚率24.5%〈2025年〉×高密度支援の上振れ1.3倍を仮定）。一次資料照合 2026-11-26（research/verification_2026-11-26.md）", key_cell=True),
     dict(key="seikon_h_take", label="月次成婚退会率 竹（同上）", unit="%/月", fmt="pct",
-         value=0.033, src="推計: IBJ女性平均 成婚率28.1%（成婚白書2024・二次引用）に較正 → 成婚率29%", key_cell=True),
+         value=0.026, src="推計: IBJ関西女性の成婚率24.5%（2025年、全国28.1%の0.87倍）に較正 → 成婚率約24%。一次資料照合 2026-11-26（research/verification_2026-11-26.md）", key_cell=True),
     dict(key="seikon_h_ume", label="月次成婚退会率 梅（同上）", unit="%/月", fmt="pct",
-         value=0.023, src="推計: 支援が薄い分 IBJ平均×0.8 → 成婚率22%", key_cell=True),
+         value=0.020, src="推計: 支援が薄い分 関西平均×0.8 → 成婚率約20%。一次資料照合 2026-11-26（research/verification_2026-11-26.md）", key_cell=True),
     dict(key="churn_h_matsu", label="月次中途退会率 松", unit="%/月", fmt="pct", value=0.058,
          src="推計: IBJ女性の月次総退会率5〜6%（01_market c-3、休会除き課金ベースに補正）", key_cell=True),
     dict(key="churn_h_take", label="月次中途退会率 竹", unit="%/月", fmt="pct", value=0.067,

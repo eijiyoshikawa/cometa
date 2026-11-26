@@ -41,6 +41,8 @@ def price_value(key):
 def man(v, sign=False, digits=0):
     """Yen -> 万円 string."""
     x = (v or 0) / 10000
+    if abs(x) < 0.5 * 10 ** -digits:
+        x = 0.0  # avoid "−0" from floating-point residue
     s = f"{x:+,.{digits}f}" if sign else f"{x:,.{digits}f}"
     return s.replace("+", "+").replace("-", "−")
 
@@ -86,6 +88,12 @@ def first_positive(values):
     return None
 
 
+def _cash_phrase(v):
+    if v["topup"] > 0:
+        return f"資金が不足する（追加調達 約{man(v['topup'])}万円）"
+    return f"2〜6年目の最低現預金は約{man(v['cash_min'])}万円で資金は尽きない"
+
+
 def build_sections(b, sens):
     an = lambda k: b.fy(ANNUAL, k)[:5]  # noqa: E731
     kp = lambda k: b.fy(KPI, k)[:5]  # noqa: E731
@@ -114,7 +122,7 @@ def build_sections(b, sens):
 | モデル | `finance/orbits_financial_model.xlsx`（数式で再計算） |
 | 基準ケース | 価格ケース{'ABC'[param('price_case') - 1]}（B案＝登録料＋明細化した初期パッケージ・成婚料一律{man(price_value('seikon_take'))}万円・税込）× 標準シナリオ。**2026-12-16 リリース**（HP・SNS・事前相談）→ **2027-02-01 本格オープン**。役員報酬は **2027-11 から**。公庫 **{man(loan)}万円**・年{pct(param('loan1_rate'))}・{param('loan1_term') // 12}年・据置{param('loan1_grace') // 12}年（{param('loan1_date'):%Y-%m}実行と仮定）。IBJ加盟金は分割払い（{param('loan2_term')}回・年{pct(param('loan2_rate'), 0)}【仮】）。自己資金{man(param('own_funds'))}万円（{param('own_funds_date'):%Y-%m}）。消費税は課税事業者（本則）。松の定員{param('matsu_cap')}名 |
 | 期の表記 | 1年目＝第6期（2026/11〜2027/10）… 5年目＝第10期（2030/11〜2031/10） |
-| 単位 | 税込。表の金額は万円 |
+| 単位 | 税込経理（売上・費用は消費税込み）。表の金額は万円 |
 """
     fp = YEARS[first_profit] if first_profit is not None else "5年以内に黒字化しない"
     s["summary"] = f"""## 結論（先に）
@@ -122,8 +130,8 @@ def build_sections(b, sens):
 2. **最初の山場は役員報酬が始まる2年目**。損益分岐点比率は2年目{pct(bep_ratio[1], 0)}・3年目{pct(bep_ratio[2], 0)}・4年目{pct(bep_ratio[3], 0)}。
 3. **資金**：借入{man(loan)}万円で、2年目以降の現預金の最低は約{man(cash_min_after1)}万円。{'追加調達は不要' if topup <= 0 else f'追加調達が約{man(topup)}万円必要'}。
 4. **会社全体の純資産**（既存の純資産{man(param('existing_net_assets'))}万円【仮】＋Orbitsの累計損益）は{('、'.join(neg_comp) + 'がマイナス（債務超過）') if neg_comp else '期間中プラス'}。{(f'{recover}に解消する見込み。融資審査では立上り期と役員報酬開始（2年目）による一時的な債務超過として説明が必要' if recover else '5年以内に解消しない') if neg_comp else ''}。
-5. **最大のリスクは新規入会数（自然流入）**。新規入会が3割下振れすると5年累計{man(dict(sens['results'])['新規入会数 −30%（売上ダウンサイド）']['op_sum'], sign=True)}万円。次に中途退会率と価格。金利・コストのストレスより需要の影響がはるかに大きい。
-6. **代表の稼働**：松の定員{param('matsu_cap')}名を入れても、稼働率は2年目{pct(util[1], 0)}・5年目{pct(util[4], 0)}。移動時間を減らす運用（会員に近い拠点へ来てもらう、面談の一部をオンライン化）か、業務委託の前倒しが必要。
+5. **最大のリスクは新規入会数**。新規入会全体が3割下振れすると5年累計{man(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）']['op_sum'], sign=True)}万円・{_cash_phrase(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）'])}。次に中途退会率と価格。金利・コストのストレスより需要の影響がはるかに大きい。
+6. **代表の稼働**：松の定員{param('matsu_cap')}名を入れても、稼働率は2年目{pct(util[1], 0)}・5年目{pct(util[4], 0)}で100%を超える。対策（移動の半減・業務委託の前倒し）の効果は第10章「代表の稼働の対策比較」。どの対策を採るかは代表の判断事項。
 """
     cfs = {k: an(k) for k in ("cf_op", "cf_inv", "cf_loan_in", "cf_repay", "cf_capital", "cf_own", "cf_topup")}
     fin = [cfs["cf_loan_in"][i] + cfs["cf_repay"][i] + cfs["cf_capital"][i] + cfs["cf_own"][i] + cfs["cf_topup"][i]
@@ -315,29 +323,31 @@ def _sensitivity_section(sens, loan):
     res = dict(sens["results"])
     pick = [("ベース（採用シナリオ）", "基準（採用シナリオ・採用価格）"),
             ("アップサイド（楽観）", "シナリオ：楽観"), ("ダウンサイド（悲観）", "シナリオ：悲観（アップサイド/ダウンサイドの総合）"),
-            ("新規入会 −30%", "新規入会数 −30%（売上ダウンサイド）"), ("価格 −20%", "価格 −20%（初期費用・月会費・成婚料）"),
+            ("新規入会全体 −30%", "新規入会全体 −30%（自然流入−30%・広告効率−30%）"), ("自然流入 −30%（新規全体 約−22%）", "自然流入 −30%（新規全体で約−22%）"),
+            ("価格 −20%", "価格 −20%（初期費用・月会費・成婚料）"),
             ("中途退会率 +30%", "中途退会率 +30%"), ("複合ダウンサイド", "複合ダウンサイド（新規−30%・成婚−20%・CPA+50%）"),
             ("コスト・金利ストレス", "コスト・金利ストレス（変動費＋売上の5%・金利＋2%）"),
             ("入金遅延（全額翌月）", "入金遅延（売上の全額が翌月入金）"), ("価格ケースA（原案）", "価格ケースA（代表原案）"),
             ("返金率10%（上振れ）", "返金率10%（初期パッケージが提供済み役務と認められた場合の上振れ）")]
-    lines = ["| ケース | 5年目売上 | 1年目営業利益 | 2年目営業利益 | 5年目営業利益 | 5年累計営業利益 | 2年目以降の最低現預金 | 追加調達 |",
+    lines = ["| ケース | 5年目売上 | 1年目営業利益 | 2年目営業利益 | 5年目営業利益 | 5年累計営業利益 | 2〜6年目の最低現預金 | 追加調達 |",
              "|-------|--------:|-----------:|-----------:|-----------:|-------------:|----------------:|-------:|"]
     for label, key in pick:
         v = res[key]
         lines.append(f"| {label} | {man(v['rev5'])} | {man(v['op1'], sign=True)} | {man(v['op2'], sign=True)} | "
                      f"{man(v['op5'], sign=True)} | **{man(v['op_sum'], sign=True)}** | {man(v['cash_min'])} | {man(v['topup'])} |")
-    fin = ["| 公庫の借入 | 2年目以降の最低現預金 | 5年目末 現預金 | 5年累計営業利益 |", "|-----------|----------------:|------------:|-------------:|"]
+    fin = ["| 公庫の借入 | 2〜6年目の最低現預金 | 5年目末 現預金 | 5年累計営業利益 |", "|-----------|----------------:|------------:|-------------:|"]
     fin.append(f"| 借入なし（参考） | {man(res['参考：借入なし（＝必要資金の総額を把握）']['cash_min'])} | "
                f"{man(res['参考：借入なし（＝必要資金の総額を把握）']['cash5'])} | {man(res['参考：借入なし（＝必要資金の総額を把握）']['op_sum'], sign=True)} |")
     for label, v in sens.get("financing", []):
         fin.append(f"| {label.replace('価格B × ', '')} | {man(v['cash_min'])} | {man(v['cash5'])} | {man(v['op_sum'], sign=True)} |")
-    cons = ["| ケース | 5年累計営業利益 | 2年目以降の最低現預金 | 追加調達 |", "|-------|-------------:|----------------:|-------:|"]
+    cons = ["| ケース | 5年累計営業利益 | 2〜6年目の最低現預金 | 追加調達 |", "|-------|-------------:|----------------:|-------:|"]
     for label, v in sens.get("conservative", []):
         cons.append(f"| {label} | {man(v['op_sum'], sign=True)} | {man(v['cash_min'])} | {man(v['topup'])} |")
     util = ["| 運用 | 代表の稼働率 2年目 | 代表の稼働率 5年目 | 5年累計営業利益 |", "|------|------:|------:|------:|"]
     for label, key in (("現在の計画（移動0.5h/対面1h）", "基準（採用シナリオ・採用価格）"),
                        ("移動時間を半減（曜日ごとの拠点運用）", "運用：移動時間を半減（曜日ごとの拠点運用）"),
-                       ("移動半減＋松の対面を一部オンライン化", "運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）")):
+                       ("移動半減＋松の対面を一部オンライン化", "運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）"),
+                       ("業務委託カウンセラーを2年目から前倒し", "運用：業務委託カウンセラーを2年目から前倒し")):
         if key in res and "util2" in res[key]:
             v = res[key]
             util.append(f"| {label} | {pct(v['util2'], 0)} | {pct(v['util5'], 0)} | {man(v['op_sum'], sign=True)} |")
@@ -348,6 +358,8 @@ def _sensitivity_section(sens, loan):
 ［モデル: 感度分析シート — 1項目ずつ変えて全シートを再計算した結果］（万円）
 
 {chr(10).join(lines)}
+
+※ 集計期間：「最低現預金」は2〜6年目（参考の6年目を含む）の月末残高の最小値、「追加調達」は5年目末までに必要になった累計額。資金が尽きると、モデルは不足額を「追加調達」として自動で補い現預金を0に保つ。**最低現預金が0なのに追加調達が0のケースは、6年目（2031-11〜、公庫の返済期間中）に資金が尽きる**ことを意味する。
 
 **資金調達案の比較（標準シナリオ・10年・据置2年）**
 
@@ -365,7 +377,7 @@ def _sensitivity_section(sens, loan):
 - **アップサイドケース（好調シナリオ）**: 5年累計 {man(res['シナリオ：楽観']['op_sum'], sign=True)}万円
 - **ダウンサイドケース（売上▲20〜30%・単価下落など）**: 悲観シナリオで5年累計 {man(down['op_sum'], sign=True)}万円・追加調達 {man(down['topup'])}万円。最大許容損失900万円（代表決定）と比べて判断する
 - **コスト・金利ストレスケース（原価率＋5%・金利上昇など）**: 5年累計 {man(stress['op_sum'], sign=True)}万円。需要（新規入会・退会）の方が影響ははるかに大きい
-- **借入額の評価**: 現在の借入{man(loan)}万円。表の「2年目以降の最低現預金」が下振れケースでもプラスを保てるかで判断する
+- **借入額の評価**: 現在の借入{man(loan)}万円。表の「2〜6年目の最低現預金」が下振れケースでもプラスを保てるかで判断する
 - **資金ショート・赤字転落を防ぐための事前打ち手**:
   1. リリース〜本格オープンの事前相談・LINE登録数を測り、Gate 0（2027-01末）で集客の立ち上がりを確認する
   2. 公庫は本格オープン直後に申込み、下振れへの備えとして確保する
@@ -402,7 +414,7 @@ def _five_year_table(b):
         lines.append(f"| {label} | " + " | ".join(f"{x:.0f}" for x in v) + f" | {sum(v):.0f} |" if total else
                      f"| {label} | " + " | ".join(f"{x:.0f}" for x in v) + " | — |")
     lines.append("| カウンセラー体制（常勤換算） | " + " | ".join(f"{x:g}名" for x in _by_fy("counselors")[:5]) + " | — |")
-    lines.append("| 代表の稼働率ピーク | " + " | ".join(pct(x, 0) for x in an("util_peak")) + " | — |")
+    lines.append("| カウンセラー体制の稼働率ピーク（面談等。発信・事務は別） | " + " | ".join(pct(x, 0) for x in an("util_peak")) + " | — |")
     lines.append("| 損益分岐点比率 | " + " | ".join(pct(x, 0) for x in kp("bep_ratio")) + " | — |")
     for label, key in (("期末現預金", "cash_end"), ("借入金残高（公庫＋IBJ分割）", "bs_loan"), ("会社全体の純資産", "company_equity")):
         lines.append(f"| {label} | " + " | ".join(man(x, sign=key == "company_equity") for x in an(key)) + " | — |")
@@ -425,12 +437,13 @@ def _fy1_monthly_table(b):
 
 def _risk_table(sens):
     res = dict(sens["results"])
-    items = [("新規入会 −30%", "新規入会数 −30%（売上ダウンサイド）", "事前相談・紹介の強化、Gate 1 で集客チャネルを見直す"),
+    items = [("新規入会全体 −30%", "新規入会全体 −30%（自然流入−30%・広告効率−30%）", "事前相談・紹介の強化、Gate 1 で集客チャネルを見直す"),
+             ("自然流入 −30%", "自然流入 −30%（新規全体で約−22%）", "代表の発信頻度・紹介制度の強化"),
              ("中途退会率 +30%", "中途退会率 +30%", "最初の90日に支援を集中、3・6・9ヶ月目の面談"),
              ("価格 −20%", "価格 −20%（初期費用・月会費・成婚料）", "値引きキャンペーンに頼らず、初期パッケージの価値を明細で示す"),
              ("悲観（同時に悪化）", "シナリオ：悲観（アップサイド/ダウンサイドの総合）", "Gate 2（2028-01末）で方針転換を判断"),
              ("コスト・金利ストレス", "コスト・金利ストレス（変動費＋売上の5%・金利＋2%）", "固定費の見直し、広告の停止基準")]
-    lines = ["| 下振れ | 5年累計営業利益 | 2年目以降の最低現預金 | 追加調達 | 備え |", "|------|------:|------:|------:|------|"]
+    lines = ["| 下振れ | 5年累計営業利益 | 2〜6年目の最低現預金 | 追加調達 | 備え |", "|------|------:|------:|------:|------|"]
     for label, key, act in items:
         v = res[key]
         lines.append(f"| {label} | {man(v['op_sum'], sign=True)}万円 | {man(v['cash_min'])}万円 | {man(v['topup'])}万円 | {act} |")
@@ -460,14 +473,26 @@ def _tokens(b, sens):
             v = pl[key][lo:hi]
         return man(sum(v) / len(v), digits=1)
 
+    cf = {k: b.monthly(CF, k) for k in ("out_debt",)}
+    plm = {k: b.monthly(PL, k) for k in ("sga", "s_amort", "s_ct", "s_onetime", "s_ads", "interest")}
+    fixed_m2 = sum(plm["sga"][i] - plm["s_amort"][i] - plm["s_ct"][i] - plm["s_onetime"][i] - plm["s_ads"][i]
+                   + plm["interest"][i] for i in range(12, 24)) / 12
+    jfc_fixed6 = fixed_m2 * 6
+    jfc_ads = sum(plm["s_ads"][i] for i in range(5, 24))
+    jfc_debt = sum(cf["out_debt"][i] for i in range(5, 24))
+    jfc_total = jfc_fixed6 + jfc_ads + jfc_debt
+    fin = dict(sens.get("financing", []))
+    util_case = lambda key, f: res.get(key, {}).get(f, 0)  # noqa: E731
     tk = {
         "generated": f"{date.today():%Y-%m-%d}", "end5": f"{an('end_total')[4]:.0f}", "seikon5": f"{an('seikon_total')[4]:.0f}",
         "rev5": man(an("revenue")[4]), "om5": pct(kp("om")[4], 0), "op5": man(an("op_profit")[4]),
         "op_sum": man(sum(op), sign=True), "capital0": man(cap0), "own": man(own), "loan": man(loan),
         "new1": f"{an('new_total')[0]:.0f}", "end1": f"{an('end_total')[0]:.0f}", "rev1": man(an("revenue")[0]),
         "op1": man(op[0], sign=True), "cash1": man(an("cash_end")[0]),
-        "down_new": man(res["新規入会数 −30%（売上ダウンサイド）"]["op_sum"], sign=True),
-        "down_new_cash": man(res["新規入会数 −30%（売上ダウンサイド）"]["cash_min"]),
+        "down_new": man(res["新規入会全体 −30%（自然流入−30%・広告効率−30%）"]["op_sum"], sign=True),
+        "down_new_cash_phrase": _cash_phrase(res["新規入会全体 −30%（自然流入−30%・広告効率−30%）"]),
+        "down_org": man(res["自然流入 −30%（新規全体で約−22%）"]["op_sum"], sign=True),
+        "down_org_cash_phrase": _cash_phrase(res["自然流入 −30%（新規全体で約−22%）"]),
         "down_churn": man(res["中途退会率 +30%"]["op_sum"], sign=True),
         "pess": man(res["シナリオ：悲観（アップサイド/ダウンサイドの総合）"]["op_sum"], sign=True),
         "first_profit": YEARS[first] if first is not None else "5年以内には黒字化しない見込み",
@@ -478,9 +503,25 @@ def _tokens(b, sens):
         "neg_years": "、".join(YEARS[i] for i in neg) if neg else "（なし）",
         "comp_min": man(min(comp), sign=True),
         "recover": (YEARS[max(neg) + 1] if neg and max(neg) + 1 < 5 else "5年以内") if neg else "—",
-        "cash_min": man(min(an("cash_min")[1:5])), "util2": pct(an("util_peak")[1], 0),
+        "cash_min": man(min(an("cash_min")[1:5])), "util2": pct(an("util_peak")[1], 0), "util5": pct(an("util_peak")[4], 0),
+        "util_travel2": pct(util_case("運用：移動時間を半減（曜日ごとの拠点運用）", "util2"), 0),
+        "util_travel5": pct(util_case("運用：移動時間を半減（曜日ごとの拠点運用）", "util5"), 0),
+        "util_contract2": pct(util_case("運用：業務委託カウンセラーを2年目から前倒し", "util2"), 0),
+        "op_contract": man(util_case("運用：業務委託カウンセラーを2年目から前倒し", "op_sum"), sign=True),
+        "jfc_fixed_m2": man(fixed_m2, digits=1), "jfc_fixed6": man(jfc_fixed6), "jfc_ads": man(jfc_ads),
+        "jfc_debt": man(jfc_debt), "jfc_total": man(jfc_total), "jfc_own_part": man(max(0, jfc_total - loan)),
+        "cash_min_500": man(fin.get("価格B × 500万・10年・据置24ヶ月", {}).get("cash_min", 0)),
+        "topup_500": man(fin.get("価格B × 500万・10年・据置24ヶ月", {}).get("topup", 0)),
         "ibj_balance": man(ibj_bal), "downpay": man(downpay), "deposit_other": man(cap0 - downpay),
         "working": man(fund_total - 2750000 - 300000), "need_total": man(fund_total), "fund_total": man(fund_total),
+        "repay_short3": man(max(0, -(kp("repay_cover")[2] or 0))), "debt_years3": f"{kp('debt_years')[2]:.1f}",
+        "op_matsu_flat": man(dict(sens.get("conservative", [])).get("B × 松の成婚上振れなし（竹と同率）", {}).get("op_sum", 0), sign=True),
+        "m_rev_y2": avg("revenue", 12, 24), "m_rev_y3": avg("revenue", 24, 36),
+        "m_cogs_y2": avg("cogs", 12, 24), "m_cogs_y3": avg("cogs", 24, 36),
+        "m_people_y2": avg("people", 12, 24), "m_people_y3": avg("people", 24, 36),
+        "m_int_y2": avg("interest", 12, 24), "m_int_y3": avg("interest", 24, 36),
+        "m_other_y2": avg("other", 12, 24), "m_other_y3": avg("other", 24, 36),
+        "m_profit_y2": avg("ordinary", 12, 24), "m_profit_y3": avg("ordinary", 24, 36),
         "m_rev_a": avg("revenue", 3, 12), "m_rev_b": avg("revenue", 36, 48),
         "m_cogs_a": avg("cogs", 3, 12), "m_cogs_b": avg("cogs", 36, 48),
         "m_people_a": avg("people", 3, 12), "m_people_b": avg("people", 36, 48),
@@ -516,8 +557,21 @@ def _to_docx(md_path):
     import subprocess
     if not shutil.which("pandoc"):
         return None
+    import re
     dest = md_path.with_suffix(".docx")
-    subprocess.run(["pandoc", str(md_path), "-f", "gfm", "-o", str(dest)], check=True)
+    lines = []
+    for line in md_path.read_text().split("\n"):
+        if re.match(r"^\| (作成|根拠|モデル|状態) \|", line):
+            continue
+        line = re.sub(r"［[^］]*］", "", line)
+        line = re.sub(r"`[^`]*(\.md|\.xlsx|\.py|\.csv|/)[^`]*`", "", line)
+        lines.append(line)
+    tmp = md_path.with_suffix(".print.md")
+    tmp.write_text("\n".join(lines))
+    try:
+        subprocess.run(["pandoc", str(tmp), "-f", "gfm", "-o", str(dest)], check=True)
+    finally:
+        tmp.unlink()
     return dest
 
 

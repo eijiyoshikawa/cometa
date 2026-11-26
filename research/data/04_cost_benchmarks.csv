@@ -13,11 +13,11 @@ IBJ会員1人あたり年間費用（12か月在籍）,variable,円・税込・�
 IBJ成婚時・お見合い時の本部費用,variable,円・件,,,,全国,未確認,未確認,2026-11-26,未確認,IBJに書面で確認
 IBJ開業前の月会費合計（加盟月〜2027-12）,initial,円・税込,82720.0,124080.0,165440.0,全国,https://www.ibjapan.com/kaisetu/reason/proceeds/,【推計】,2026-11-26,中,"20,680×4/6/8か月（加盟2027-09/07/05）。課金開始月は未確認"
 役員報酬,fixed,円・月,300000.0,300000.0,300000.0,—,docs/00_inputs/premises.md P5,前提（確定）,2026-11-26,確定,変更禁止
-会社負担 健康保険（協会けんぽ大阪10.13%の1/2）,fixed,円・月（標準報酬30万）,15195.0,15195.0,15195.0,大阪,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,中,2026年3月分〜
-会社負担 介護保険（1.62%の1/2・40〜64歳のみ）,fixed,円・月,0.0,2430.0,2430.0,全国,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,中,low=40歳未満または65歳以上。代表の年齢は未確認
-会社負担 子ども・子育て支援金（0.23%の1/2）,fixed,円・月,345.0,345.0,345.0,全国,https://catalog.monex.co.jp/article/?p=65331 | https://www.yayoi-kk.co.jp/lawinfo/detail.20260220-2/,二次,2026-11-26,中,2026年4月分〜新設。2027年度以降は引上げ予定（率は未公表）
-会社負担 厚生年金（18.3%の1/2）,fixed,円・月,27450.0,27450.0,27450.0,全国,法定（厚生年金保険法・本セッション未取得）,法定,2026-11-26,高,2017年9月以降固定
-会社負担 子ども・子育て拠出金（0.36%・事業主のみ）,fixed,円・月,1080.0,1080.0,1080.0,全国,https://stellarpartner.net/blog/hr/child-and-childcare-support-contribution-system/,二次（単一）,2026-11-26,中,
+会社負担 健康保険（協会けんぽ大阪10.13%の1/2）,fixed,円・月（標準報酬30万）,15195.0,15195.0,15195.0,大阪,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,高,"2026年3月分〜 ／【一次照合2026-11-26】一致。令和8年度 大阪支部 保険料額表（3月分〜）10.13%・標準報酬30万円の折半15,195円 https://www.kyoukaikenpo.or.jp/assets/R8_27osaka.pdf"
+会社負担 介護保険（1.62%の1/2・40〜64歳のみ）,fixed,円・月,0.0,2430.0,2430.0,全国,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html | https://catalog.monex.co.jp/article/?p=65331,公式＋二次,2026-11-26,高,"low=40歳未満または65歳以上。代表の年齢は未確認 ／【一次照合2026-11-26】一致。介護保険料率1.62%（11.75%−10.13%）、折半2,430円 https://www.kyoukaikenpo.or.jp/assets/R8_27osaka.pdf"
+会社負担 子ども・子育て支援金（0.23%の1/2）,fixed,円・月,345.0,345.0,345.0,全国,https://catalog.monex.co.jp/article/?p=65331 | https://www.yayoi-kk.co.jp/lawinfo/detail.20260220-2/,二次,2026-11-26,高,2026年4月分〜新設。2027年度以降は引上げ予定（率は未公表） ／【一次照合2026-11-26】一致。支援金率0.23%（令和8年4月分〜）、折半345円 https://www.kyoukaikenpo.or.jp/assets/R8_27osaka.pdf
+会社負担 厚生年金（18.3%の1/2）,fixed,円・月,27450.0,27450.0,27450.0,全国,法定（厚生年金保険法・本セッション未取得）,法定,2026-11-26,高,"2017年9月以降固定 ／【一次照合2026-11-26】一致。18.300%・折半27,450円 https://www.kyoukaikenpo.or.jp/assets/R8_27osaka.pdf"
+会社負担 子ども・子育て拠出金（0.36%・事業主のみ）,fixed,円・月,1080.0,1080.0,1080.0,全国,https://stellarpartner.net/blog/hr/child-and-childcare-support-contribution-system/,二次（単一）,2026-11-26,高,【一次照合2026-11-26】一致。拠出金率0.36%（事業主のみ）https://www.kyoukaikenpo.or.jp/assets/R8_27osaka.pdf 注記
 役員報酬＋法定福利 実額,fixed,円・月,344070.0,346500.0,346500.0,大阪,https://www.kyoukaikenpo.or.jp/shibu/osaka/public_relations/013/index.html,【推計】,2026-11-26,中,"前提の35万円に対し余裕は3,500〜5,930円。モデルは前提どおり350,000円で計上"
 定款の目的変更登記 登録免許税,initial,円,30000.0,30000.0,30000.0,—,登録免許税法 別表第一（本セッション未取得）,法定（既知値）,2026-11-26,中,司法書士に依頼する場合は報酬が別途（未確認）
 "法人住民税均等割（標準税率・資本金等1,000万以下・従業者50人以下）",fixed,円・年・自治体,0.0,70000.0,70000.0,本店所在地,地方税法（本セッション未取得）,法定（既知値）,2026-11-26,中,既存法人のため本店分の増分は0（low）。京都・兵庫に専用室を置くと拠点ごとに追加の可能性。大阪の超過課税は未確認

@@ -17,8 +17,9 @@
 4. **公庫 融資申込用 事業計画書（下書き）** → [plan/jfc_business_plan.md](plan/jfc_business_plan.md)（[docx](plan/jfc_business_plan.docx)）
 5. **財務分析10（自動生成）** → [analysis/financial_analysis.md](analysis/financial_analysis.md)
 6. **事業分析フレームワーク17（SWOT〜撤退基準）** → [analysis/business_frameworks.md](analysis/business_frameworks.md)
-7. **代表への確認事項（回答記録）** → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)
-8. 独立レビュー → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)・[analysis/review_2026-11-26_plan_docs.md](analysis/review_2026-11-26_plan_docs.md)
+7. **代表の判断・記入が必要な事項（最終まとめ）** → [questions/2026-11-26_final_decisions.md](questions/2026-11-26_final_decisions.md)
+8. 代表への確認事項（回答記録） → [questions/2026-11-26_questions.md](questions/2026-11-26_questions.md)
+9. 独立レビュー → [analysis/devils_advocate_review.md](analysis/devils_advocate_review.md)・[analysis/review_2026-11-26_plan_docs.md](analysis/review_2026-11-26_plan_docs.md)（第10章に対応状況）・一次資料での数値照合 [research/verification_2026-11-26.md](research/verification_2026-11-26.md)
 
 ## スプレッドシート（別の Google アカウントへ取り込む用）
 連携中の Google アカウントには書き込んでいません。以下の `.xlsx` を、置きたいアカウントの Google ドライブにアップロード →「Google スプレッドシートで開く」で取り込めます。

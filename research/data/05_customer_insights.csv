@@ -29,16 +29,16 @@ theme,segment,finding,metric_value,unit,implication_for_orbits,source_name,sourc
 1_insight_wtp,女性,婚活女性のWTPを直接測った調査,未確認,-,開業前に自社でPSM調査(n>=100)を実施,本調査で該当なし,-,-,-
 1_insight_period,初婚女性(IBJ 2025),成婚までの期間 中央値,8.2,ヶ月,8ヶ月で成婚を標準シナリオに,IBJ結婚みらい研究所 (2026),https://www.ibjapan.jp/mirai-lab/seikon-hakusho/795/,連盟一次,高
 1_insight_period,成婚者(IBJ 2025),成婚までのお見合い回数(成婚者は非成婚者の約2.7倍),11,回,行動量KPIを月次で可視化,IBJ 2025年成婚白書 公開リリース (2026-04),https://www.ibjapan.jp/information/2026/04/%EF%BC%91-10.html,連盟一次,高
-1_insight_period,女性成婚者(IBJ 2024),成婚者の在籍日数 中央値(非成婚退会者は411日),246,日,9ヶ月目に方針転換面談。退会リスクは12-14ヶ月,metamarry(2024白書の二次引用),https://metamarry.jp/column/konkatsu-kikan-1nen-data,ブログ(二次),中
+1_insight_period,女性成婚者(IBJ 2024),成婚者の在籍日数 中央値(非成婚退会者は411日),246,日,9ヶ月目に方針転換面談。退会リスクは12-14ヶ月,metamarry(2024白書の二次引用),https://metamarry.jp/column/konkatsu-kikan-1nen-data,ブログ(二次),高
 1_insight_period,女性成婚者(IBJ 2024),"成婚者は退会者よりお見合いを2.5倍多く実施, 自分からの申込+14件",2.5,倍,初期90日の行動量を最大化する設計,IBJ 成婚白書2024年度版 (2025-04),https://www.ibjapan.jp/information/wp-content/uploads/2025/04/2024IBJseikon_hakusyo.pdf,連盟一次,高
 1_insight_period,女性成婚者(IBJ 2023),成婚者の在籍日数 中央値,251,日,同上,IBJ 成婚白書2023年度版 (2024-04),https://www.ibjapan.jp/information/wp-content/uploads/2024/04/2023IBJseikon_hakusyo.pdf,連盟一次,高
 1_insight_period,20代(IBJ 2025),20代の成婚までの平均期間(40代より4.7ヶ月短い),187,日,若年層は短期決着=月会費収入は少なめ,IBJ 2025年成婚白書 第二弾(検索抜粋),https://www.ibjapan.jp/mirai-lab/category/seikon-hakusho/,連盟一次(抜粋),中
-2_segment,女性〜29歳(IBJ 2024),成婚率(成婚者÷(成婚者+退会者)) 期待成婚料≒7.3万円(推計),36.4,%,成婚料割引で獲得単価を下げる余地,IBJ 2024白書の二次引用(結婚相談所チーム真崎),https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),中
-2_segment,女性30-34歳(IBJ 2024),成婚率 期待成婚料≒7.2万円(推計),35.8,%,最大ボリューム層。竹/松の中心,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),中
-2_segment,女性35-39歳(IBJ 2024),成婚率 期待成婚料≒6.1万円(推計),30.3,%,中核ペルソナP3。松の主対象,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),中
-2_segment,女性40-44歳(IBJ 2024),成婚率 期待成婚料≒4.5万円(推計),22.5,%,期待値調整と再婚・人生設計の支援,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),中
-2_segment,女性45歳以上(IBJ 2024),成婚率 期待成婚料≒3.1万円(推計),15.7,%,成婚料依存の設計は不利,IBJ 2024白書の二次引用,https://morito-yuko.com/1ibj-seikonhakusho-2024/,ブログ(二次),中
-2_segment,男性30-34歳(IBJ 2024),成婚率(全年代で男性>女性),49.0,%,女性限定は会員当たり成婚料期待値で不利(デメリット),IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),中
+2_segment,女性〜29歳(IBJ 2024),成婚率(成婚者÷(成婚者+退会者)) 期待成婚料≒7.3万円(推計),36.4,%,成婚料割引で獲得単価を下げる余地,IBJ 2024白書の二次引用(結婚相談所チーム真崎),https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),高
+2_segment,女性30-34歳(IBJ 2024),成婚率 期待成婚料≒7.2万円(推計),35.8,%,最大ボリューム層。竹/松の中心,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),高
+2_segment,女性35-39歳(IBJ 2024),成婚率 期待成婚料≒6.1万円(推計),30.3,%,中核ペルソナP3。松の主対象,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),高
+2_segment,女性40-44歳(IBJ 2024),成婚率 期待成婚料≒4.5万円(推計),22.5,%,期待値調整と再婚・人生設計の支援,IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),高
+2_segment,女性45歳以上(IBJ 2024),成婚率 期待成婚料≒3.1万円(推計),15.7,%,成婚料依存の設計は不利,IBJ 2024白書の二次引用,https://morito-yuko.com/1ibj-seikonhakusho-2024/,ブログ(二次),高
+2_segment,男性30-34歳(IBJ 2024),成婚率(全年代で男性>女性),49.0,%,女性限定は会員当たり成婚料期待値で不利(デメリット),IBJ 2024白書の二次引用,https://www.team-masaki.com/seikon-hakusyo-2024/,ブログ(二次),高
 2_segment,IBJ女性,"成婚年齢のピーク(最頻値, 男性34歳)",30,歳,20代後半〜30代前半が最も成婚しやすい,IBJ 2025年成婚白書 公開リリース (2026-04),https://www.ibjapan.jp/information/2026/04/%EF%BC%91-10.html,連盟一次,高
 2_segment,再婚女性(IBJ 2025),成婚までの期間 中央値(初婚8.2ヶ月),7.1,ヶ月,再婚女性は有望セグメント(P4),IBJ結婚みらい研究所 (2026),https://www.ibjapan.jp/mirai-lab/seikon-hakusho/795/,連盟一次,高
 2_segment,再婚女性(IBJ 2025),初婚男性と成婚した割合(うち約4人に1人に子ども),約47,%,『バツイチ不利』の誤解を解くメッセージ,IBJ プレスリリース (2026),https://prtimes.jp/main/html/rd/p/000000995.000007950.html,連盟一次,高
@@ -46,8 +46,8 @@ theme,segment,finding,metric_value,unit,implication_for_orbits,source_name,sourc
 2_segment,女性(IBJ 2025),BMI26未満では体型による成婚率差は2-3%程度,2-3,%pt,イメコンは『痩せる』でなく自信・行動変容として訴求,IBJ結婚みらい研究所『痩せ=モテるは本当か』 (2026),https://www.ibjapan.jp/mirai-lab/seikon-hakusho/738/,連盟一次,高
 2_segment,IBJ,過去5年の入会増加率 女性(男性は約3.4倍),1.9,倍,女性の希少性上昇=女性限定は需給に合致,IBJ 2025年成婚白書 公開リリース (2026-04),https://www.ibjapan.jp/information/2026/04/%EF%BC%91-10.html,連盟一次,高
 2_segment,IBJ女性会員,年齢構成 20代16.4%/30代前半27.5%/30代後半25.9%/40代前半14.7%(資料間で不一致),16.4-27.5,%,参考値。原典確認要,IBJ会員データの二次引用(時期不明),https://otoko-konkatsu.jp/ibj/,ブログ(二次),低
-3_women_only,IBJ,男女比 女性(男性58%),42,%,女性は希少側=申込受諾されやすい構造,IBJ 女性の婚活応援特集 (公表日不明),https://www.ibjapan.com/area/lp/women-support/,連盟公式,中
-3_women_only,IBJ,男女比が5年で逆転し男性会員が54%→婚活女子応援プロジェクト(2026/6/1-8/31),54,%(男性),連盟も女性獲得を後押し。IBJとの協業余地,"IBJ プレスリリース(検索抜粋, 掲載先未特定)",https://prtimes.jp/main/html/rd/p/000000984.000007950.html,連盟一次(抜粋),中
+3_women_only,IBJ,男女比 女性(男性58%),42,%,女性は希少側=申込受諾されやすい構造,IBJ 女性の婚活応援特集 (公表日不明),https://www.ibjapan.com/area/lp/women-support/,連盟公式,低
+3_women_only,IBJ,男女比が5年で逆転し男性会員が54%→婚活女子応援プロジェクト(2026/6/1-8/31),54,%(男性),連盟も女性獲得を後押し。IBJとの協業余地,"IBJ プレスリリース(検索抜粋, 掲載先未特定)",https://prtimes.jp/main/html/rd/p/000000984.000007950.html,連盟一次(抜粋),高
 3_women_only,とら婚 池袋,"女性限定店舗 月会費(成婚料220,000円, 29歳以下女性は成婚料割引)",19800,円/月,女性限定+年齢別成婚料割引の先行例,とら婚 料金・プラン,https://toracon.jp/plans/,事業者公式,中
 3_women_only,マリアージュ・プリヴェ,"女医・キャリア女性特化 成婚率(成婚退会÷全退会, 自社公表)",75超,%,女性属性特化は成立(男性受入の有無は未確認),マリアージュ・プリヴェ公式,https://mariageprive.jp/,事業者公式,中
 3_women_only,全国,『女性会員のみ』明記の相談所の成果データ,未確認,-,先行実績が乏しく自社で検証,本調査で該当なし,-,-,-

@@ -64,6 +64,11 @@ def cases():
     def combo(*fns):
         return _a(lambda ws, reg: [f(ws, reg) for f in fns])
 
+    def contractor_early(wb, reg):
+        rc, rs = reg.row(BYFY, "counselors"), reg.row(BYFY, "staff_cost")
+        wb[BYFY][f"D{rc}"].value = 1.5
+        wb[BYFY][f"D{rs}"].value = 150000
+
     def taxable(wb, reg):
         r = reg.row(BYFY, "ct_taxable")
         for col in "CDEFGH":
@@ -79,8 +84,9 @@ def cases():
          _a(lambda ws, reg: _set(ws, reg, "refund_rate", value=0.10, col=_price_col(ws, reg)))),
         ("価格 −20%（初期費用・月会費・成婚料）", price(0.8)),
         ("価格 +20%", price(1.2)),
-        ("新規入会数 −30%（売上ダウンサイド）", _a(scen("new_mult", 0.7))),
-        ("新規入会数 +30%", _a(scen("new_mult", 1.3))),
+        ("自然流入 −30%（新規全体で約−22%）", _a(scen("new_mult", 0.7))),
+        ("新規入会全体 −30%（自然流入−30%・広告効率−30%）", combo(scen("new_mult", 0.7), scen("cpa", 1 / 0.7))),
+        ("新規入会全体 +30%", combo(scen("new_mult", 1.3), scen("cpa", 1 / 1.3))),
         ("成婚率 −20%", _a(scen("seikon_mult", 0.8))),
         ("成婚率 +20%", _a(scen("seikon_mult", 1.2))),
         ("中途退会率 +30%", _a(scen("churn_mult", 1.3))),
@@ -97,6 +103,7 @@ def cases():
         ("参考：消費税の納付なし（免税だった場合）", taxable),
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
         ("運用：移動時間を半減（曜日ごとの拠点運用）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.25))),
+        ("運用：業務委託カウンセラーを2年目から前倒し", contractor_early),
         ("運用：移動半減＋松の対面を月1回→オンライン併用（対面0.5h）",
          _a(lambda ws, reg: (_set(ws, reg, "travel_ratio", value=0.25), _set(ws, reg, "f2f_hours_matsu", value=0.5)))),
     ]
@@ -117,8 +124,8 @@ def financing_cases():
     structures = [
         ("300万・10年・据置24ヶ月", {"loan1_amount": 3000000, "loan1_term": 120, "loan1_grace": 24}, 0),
         ("500万・10年・据置24ヶ月", {"loan1_amount": 5000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("700万・10年・据置24ヶ月", {"loan1_amount": 7000000, "loan1_term": 120, "loan1_grace": 24}, 0),
-        ("1,000万・10年・据置24ヶ月（基準・代表回答）", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("700万・10年・据置24ヶ月（基準・代表回答）", {"loan1_amount": 7000000, "loan1_term": 120, "loan1_grace": 24}, 0),
+        ("1,000万・10年・据置24ヶ月", {"loan1_amount": 10000000, "loan1_term": 120, "loan1_grace": 24}, 0),
     ]
     for pc, pname in ((2, "B"),):
         for sname, params, own in structures:
@@ -228,7 +235,7 @@ COLUMNS = [("rev1", "売上 1年目", "yen"), ("rev3", "売上 3年目", "yen"),
            ("op1", "営業利益 1年目", "yen"), ("op2", "営業利益 2年目（役員報酬開始）", "yen"),
            ("op3", "営業利益 3年目", "yen"), ("op5", "営業利益 5年目", "yen"),
            ("op_sum", "営業利益 5年累計", "yen"), ("topup", "追加調達必要額（計画借入に上乗せ）", "yen"),
-           ("cash_min", "2年目以降の最低現預金", "yen"), ("cash5", "5年目末 現預金", "yen"),
+           ("cash_min", "2〜6年目の最低現預金", "yen"), ("cash5", "5年目末 現預金", "yen"),
            ("end5", "5年目末 在籍会員", "num1"), ("need_new2", "損益分岐 必要新規/月（2年目）", "num1"),
            ("npv", "NPV（残存価値込）", "yen"), ("payback", "投資回収年（0=期間内未回収）", "num2"),
            ("util2", "代表の稼働率 2年目", "pct"), ("util5", "代表の稼働率 5年目", "pct")]

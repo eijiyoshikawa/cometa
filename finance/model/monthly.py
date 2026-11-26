@@ -279,7 +279,7 @@ def build_cf(wb, reg, ctx):
         draw.format(d=s.date(i), dt=a(f"loan{n}_date"), amt=a(f"loan{n}_amount")) for n in (1, 2)))
     s.line("cf_repay", "借入元金返済", "円", lambda i: "=-(" + "+".join(
         f"SUMIFS({loan(c_p)},{loan(c_d)},{s.date(i)})" for c_d, c_p in (("B", "D"), ("J", "L"))) + ")")
-    s.line("cf_capital", "増資・資本注入", "円",
+    s.line("cf_capital", "既存資金の充当（会社の預金）・増資", "円",
            lambda i: f"=IF(MONTH({s.date(i)})=11,{ctx.fy('capital_in', s.fy(i))},0)")
     s.line("cf_own", "自己資金の充当（他社貸付金の回収）", "円",
            lambda i: f"=IF(AND(YEAR({s.date(i)})=YEAR({a('own_funds_date')}),MONTH({s.date(i)})=MONTH({a('own_funds_date')})),{a('own_funds')},0)")
