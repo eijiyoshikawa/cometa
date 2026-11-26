@@ -365,12 +365,145 @@ def _sensitivity_section(sens, loan):
 """
 
 
+PERIODS = ["第6期", "第7期", "第8期", "第9期", "第10期"]
+
+
+def _by_fy(key):
+    for p in A.BY_FY:
+        if isinstance(p, dict) and p["key"] == key:
+            return p["values"]
+    raise KeyError(key)
+
+
+def _five_year_table(b):
+    an = lambda k: b.fy(ANNUAL, k)[:5]  # noqa: E731
+    kp = lambda k: b.fy(KPI, k)[:5]  # noqa: E731
+    flows = [("売上高", "revenue"), ("売上総利益", "gross"), ("販管費", "sga"), ("　うち役員報酬・法定福利", "sga_officer"),
+             ("営業利益", "op_profit"), ("経常利益", "ordinary"), ("当期純利益", "net_income")]
+    lines = ["| 項目 | " + " | ".join(PERIODS) + " | 5年計 |", "|------|" + "|".join("-----:" for _ in range(6)) + "|"]
+    for label, key in flows:
+        v = an(key)
+        sign = key in ("op_profit", "ordinary", "net_income")
+        lines.append(f"| {label} | " + " | ".join(man(x, sign=sign) for x in v) + f" | {man(sum(v), sign=sign)} |")
+    people = [("新規入会数（人）", "new_total", True), ("成婚退会数（人）", "seikon_total", True), ("期末在籍会員数（人）", "end_total", False)]
+    for label, key, total in people:
+        v = an(key)
+        lines.append(f"| {label} | " + " | ".join(f"{x:.0f}" for x in v) + f" | {sum(v):.0f} |" if total else
+                     f"| {label} | " + " | ".join(f"{x:.0f}" for x in v) + " | — |")
+    lines.append("| カウンセラー体制（常勤換算） | " + " | ".join(f"{x:g}名" for x in _by_fy("counselors")[:5]) + " | — |")
+    lines.append("| 代表の稼働率ピーク | " + " | ".join(pct(x, 0) for x in an("util_peak")) + " | — |")
+    lines.append("| 損益分岐点比率 | " + " | ".join(pct(x, 0) for x in kp("bep_ratio")) + " | — |")
+    for label, key in (("期末現預金", "cash_end"), ("借入金残高（公庫＋IBJ分割）", "bs_loan"), ("会社全体の純資産", "company_equity")):
+        lines.append(f"| {label} | " + " | ".join(man(x, sign=key == "company_equity") for x in an(key)) + " | — |")
+    return "\n".join(lines)
+
+
+def _fy1_monthly_table(b):
+    from xlsx_helpers import month_date
+    rows = [("新規入会（人）", MEMBERS, "new_total", "n"), ("月末在籍（人）", MEMBERS, "end_total", "n"),
+            ("売上高（万円）", PL, "revenue", "m"), ("営業利益（万円）", PL, "op_profit", "s"),
+            ("月末現預金（万円）", CF, "cash_end", "m")]
+    months = [month_date(i).strftime("%y/%m") for i in range(12)]
+    lines = ["| 項目 | " + " | ".join(months) + " |", "|------|" + "|".join("----:" for _ in months) + "|"]
+    for label, sheet, key, kind in rows:
+        v = b.monthly(sheet, key)[:12]
+        fmt = {"n": lambda x: f"{x:.1f}", "m": lambda x: man(x, digits=0), "s": lambda x: man(x, sign=True)}[kind]
+        lines.append(f"| {label} | " + " | ".join(fmt(x) for x in v) + " |")
+    return "\n".join(lines)
+
+
+def _risk_table(sens):
+    res = dict(sens["results"])
+    items = [("新規入会 −30%", "新規入会数 −30%（売上ダウンサイド）", "事前相談・紹介の強化、Gate 1 で集客チャネルを見直す"),
+             ("中途退会率 +30%", "中途退会率 +30%", "最初の90日に支援を集中、3・6・9ヶ月目の面談"),
+             ("価格 −20%", "価格 −20%（初期費用・月会費・成婚料）", "値引きキャンペーンに頼らず、初期パッケージの価値を明細で示す"),
+             ("悲観（同時に悪化）", "シナリオ：悲観（アップサイド/ダウンサイドの総合）", "Gate 2（2028-01末）で方針転換を判断"),
+             ("コスト・金利ストレス", "コスト・金利ストレス（変動費＋売上の5%・金利＋2%）", "固定費の見直し、広告の停止基準")]
+    lines = ["| 下振れ | 5年累計営業利益 | 2年目以降の最低現預金 | 追加調達 | 備え |", "|------|------:|------:|------:|------|"]
+    for label, key, act in items:
+        v = res[key]
+        lines.append(f"| {label} | {man(v['op_sum'], sign=True)}万円 | {man(v['cash_min'])}万円 | {man(v['topup'])}万円 | {act} |")
+    return "\n".join(lines)
+
+
+def _tokens(b, sens):
+    an = lambda k: b.fy(ANNUAL, k)  # noqa: E731
+    kp = lambda k: b.fy(KPI, k)  # noqa: E731
+    res = dict(sens["results"])
+    op = an("op_profit")[:5]
+    comp = an("company_equity")[:5]
+    neg = [i for i, v in enumerate(comp) if v < 0]
+    first = first_positive(op)
+    loan, own, cap0 = param("loan1_amount"), param("own_funds"), an("cf_capital")[0]
+    downpay = 110000
+    fund_total = downpay + param("loan2_amount") + own + loan + (cap0 - downpay)
+    ibj_bal = param("loan2_amount") - param("loan2_amount") / param("loan2_term") * 2
+    pl = {k: b.monthly(PL, k) for k in ("revenue", "cogs", "s_officer", "s_welfare", "s_staff", "sga", "interest", "ordinary")}
+
+    def avg(key, lo, hi):
+        if key == "people":
+            v = [pl["s_officer"][i] + pl["s_welfare"][i] + pl["s_staff"][i] for i in range(lo, hi)]
+        elif key == "other":
+            v = [pl["sga"][i] - pl["s_officer"][i] - pl["s_welfare"][i] - pl["s_staff"][i] for i in range(lo, hi)]
+        else:
+            v = pl[key][lo:hi]
+        return man(sum(v) / len(v), digits=1)
+
+    tk = {
+        "generated": f"{date.today():%Y-%m-%d}", "end5": f"{an('end_total')[4]:.0f}", "seikon5": f"{an('seikon_total')[4]:.0f}",
+        "rev5": man(an("revenue")[4]), "om5": pct(kp("om")[4], 0), "op5": man(an("op_profit")[4]),
+        "op_sum": man(sum(op), sign=True), "capital0": man(cap0), "own": man(own), "loan": man(loan),
+        "new1": f"{an('new_total')[0]:.0f}", "end1": f"{an('end_total')[0]:.0f}", "rev1": man(an("revenue")[0]),
+        "op1": man(op[0], sign=True), "cash1": man(an("cash_end")[0]),
+        "down_new": man(res["新規入会数 −30%（売上ダウンサイド）"]["op_sum"], sign=True),
+        "down_new_cash": man(res["新規入会数 −30%（売上ダウンサイド）"]["cash_min"]),
+        "down_churn": man(res["中途退会率 +30%"]["op_sum"], sign=True),
+        "pess": man(res["シナリオ：悲観（アップサイド/ダウンサイドの総合）"]["op_sum"], sign=True),
+        "first_profit": YEARS[first] if first is not None else "5年以内には黒字化しない見込み",
+        "bep2": pct(kp("bep_ratio")[1], 0), "bep3": pct(kp("bep_ratio")[2], 0), "bep4": pct(kp("bep_ratio")[3], 0),
+        "need_new2": f"{b.fy(BEP, 'need_new')[1]:.1f}", "plan_new2": f"{b.fy(BEP, 'plan_new')[1]:.1f}",
+        "ltv": man(b.unit("ltv")[3], digits=1), "ltv_cpa": f"{b.unit('ltv_cpa')[3]:.1f}",
+        "opcf4": man(an("cf_op")[3]), "debt_years4": f"{kp('debt_years')[3]:.1f}", "debt_years5": f"{kp('debt_years')[4]:.1f}",
+        "neg_years": "、".join(YEARS[i] for i in neg) if neg else "（なし）",
+        "comp_min": man(min(comp), sign=True),
+        "recover": (YEARS[max(neg) + 1] if neg and max(neg) + 1 < 5 else "5年以内") if neg else "—",
+        "cash_min": man(min(an("cash_min")[1:5])), "util2": pct(an("util_peak")[1], 0),
+        "ibj_balance": man(ibj_bal), "downpay": man(downpay), "deposit_other": man(cap0 - downpay),
+        "working": man(fund_total - 2750000 - 300000), "need_total": man(fund_total), "fund_total": man(fund_total),
+        "m_rev_a": avg("revenue", 3, 12), "m_rev_b": avg("revenue", 36, 48),
+        "m_cogs_a": avg("cogs", 3, 12), "m_cogs_b": avg("cogs", 36, 48),
+        "m_people_a": avg("people", 3, 12), "m_people_b": avg("people", 36, 48),
+        "m_int_a": avg("interest", 3, 12), "m_int_b": avg("interest", 36, 48),
+        "m_other_a": avg("other", 3, 12), "m_other_b": avg("other", 36, 48),
+        "m_profit_a": avg("ordinary", 3, 12), "m_profit_b": avg("ordinary", 36, 48),
+        "five_year_table": _five_year_table(b), "risk_table": _risk_table(sens), "fy1_monthly_table": _fy1_monthly_table(b),
+    }
+    return tk
+
+
+def render_templates(b, sens):
+    tokens = _tokens(b, sens)
+    out = []
+    for tmpl in sorted((ROOT / "plan" / "templates").glob("*.tmpl.md")):
+        text = tmpl.read_text()
+        for k, v in tokens.items():
+            text = text.replace("{{" + k + "}}", v)
+        missing = sorted(set(part.split("}}")[0] for part in text.split("{{")[1:]))
+        assert not missing, f"unfilled tokens in {tmpl.name}: {missing}"
+        dest = ROOT / "plan" / tmpl.name.replace(".tmpl.md", ".md")
+        dest.write_text(text)
+        out.append(dest)
+    return out
+
+
 def main():
     b = Book()
     sens = json.loads(CACHE.read_text())
     s = build_sections(b, sens)
     OUT.write_text("\n".join(s[k] for k in ("head", "summary", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10")))
     print(OUT)
+    for path in render_templates(b, sens):
+        print(path)
 
 
 if __name__ == "__main__":
