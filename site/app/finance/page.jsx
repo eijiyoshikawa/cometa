@@ -76,7 +76,7 @@ export default function Finance() {
         <h2>2. 手元のお金（月末の現預金）</h2>
         <p className="section__lead">
           <strong>見方：</strong>紺の面が毎月末の預金残高、ピンクの点線が「これを下回らないようにする」最低ライン（固定支出の2ヶ月分）です。
-          2027年4月に融資700万円が入って大きく増え、その後は赤字の期間に少しずつ減り、黒字になると増えていきます。
+          2027年4月に融資700万円が入り、10月までに所有物件の売却代金（約500万円）が入って大きく増えます。その後は赤字の期間に少しずつ減り、黒字になると増えていきます。
           融資後の最低は約{man(h.cashMin)}万円で、点線を下回らないことが大事です。
         </p>
         <div className="chart-card"><CashChart months={model.months} cash={model.monthly.cash} floor={model.monthly.cash_floor} /></div>

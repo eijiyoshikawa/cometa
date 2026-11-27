@@ -20,14 +20,15 @@ ANNUAL_ROWS = {
     "revenue": "売上高", "cogs": "売上原価（変動費）", "gross": "売上総利益", "officer": "役員報酬・法定福利費",
     "staff": "スタッフ人件費", "ads": "広告宣伝費", "other_fixed": "その他固定費", "sga": "販管費 合計",
     "op_profit": "営業利益", "interest": "支払利息", "ordinary": "経常利益（税引前）", "net": "当期純利益",
-    "op_cf": "営業CF", "fcf": "フリーCF（営業CF＋投資CF）", "cum_fcf": "累計フリーCF",
+    "op_cf": "営業CF", "fcf": "フリーCF（営業CF＋投資CF。所有物件の家賃・維持費は除く＝Orbits事業の評価用）", "cum_fcf": "累計フリーCF",
     "cash_end": "期末現預金", "cash_min": "期中最低現預金", "loan": "借入金",
     "company_equity": "会社全体の純資産（既存純資産＋累計損益）",
     "new_matsu": "うち松", "new_take": "うち竹", "new_ume": "うち梅", "rev_other": "超過料・その他・返金",
     "onetime": "開業準備費用", "amort": "償却費", "ct": "租税公課（消費税）",
     "invest_cf": "投資CF", "loan_in": "借入実行", "loan_repay": "借入元金返済",
     "capital_in": "既存資金の充当（会社の預金）", "own_in": "自己資金の充当（他社貸付金の回収）",
-    "topup_in": "追加調達（資金不足の補填）",
+    "topup_in": "追加調達（資金不足の補填）", "prop_in": "既存資産の充当（所有物件の売却代金）",
+    "prop_rent": "営業外収益（所有物件の家賃・売却まで）", "prop_upkeep": "営業外費用（所有物件の維持費・売却まで）",
 }
 KPI_ROWS = {
     "gross_margin": "売上総利益率（粗利率）", "op_margin": "営業利益率", "bep_sales": "損益分岐点売上高",
@@ -70,7 +71,9 @@ def _prices():
     adopted = params["price_case"]["value"] - 1
     keys = ["join_matsu", "join_take", "join_ume", "monthly_matsu", "monthly_take", "monthly_ume",
             "seikon_matsu", "seikon_take", "seikon_ume", "omiai_excess_fee", "refund_rate"]
-    fund = {k: params[k]["value"] for k in ("own_funds", "loan1_amount", "loan2_amount", "loan1_rate", "loan1_term", "loan1_grace")}
+    fund = {k: params[k]["value"] for k in ("own_funds", "loan1_amount", "loan2_amount", "loan1_rate", "loan1_term", "loan1_grace",
+                                            "prop_sale_amount", "prop_rent_monthly", "prop_upkeep_annual")}
+    fund["prop_sale_date"] = params["prop_sale_date"]["value"].strftime("%Y-%m")
     by_fy = {p["key"]: p for p in A.BY_FY if isinstance(p, dict)}
     fund["capital_in"] = by_fy["capital_in"]["values"][0]
     return {

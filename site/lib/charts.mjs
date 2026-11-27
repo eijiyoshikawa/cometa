@@ -62,21 +62,21 @@ const modelCharts = () => ({
     help: "本業（営業CF）・投資（投資CF）・借入と返済（財務CF）に分けたお金の出入りです。1年目は加盟金の支払い（投資）を借入（財務）でまかない、4年目からは本業で増えたお金で返済しています。折れ線は累計のフリーキャッシュフロー（本業＋投資）で、5年目にプラスになります。",
     source: SRC_MODEL,
     config: { kind: "xy", x: "y", unit: "man", data: YEARS5.map((y, i) => ({ y, 営業CF: toMan(a.op_cf[i]), 投資CF: toMan(a.invest_cf[i]),
-      財務CF: toMan(a.loan_in[i] + a.loan_repay[i] + a.capital_in[i] + a.own_in[i] + a.topup_in[i]), 累計フリーCF: toMan(a.cum_fcf[i]) })),
+      財務CF: toMan(a.loan_in[i] + a.loan_repay[i] + a.capital_in[i] + a.own_in[i] + a.prop_in[i] + a.topup_in[i]), 累計フリーCF: toMan(a.cum_fcf[i]) })),
       series: [{ key: "営業CF", name: "営業CF", color: "navy" }, { key: "投資CF", name: "投資CF", color: "plum" }, { key: "財務CF", name: "財務CF", color: "sky" }, { key: "累計フリーCF", name: "累計フリーCF", type: "line", color: "brand" }] },
   },
   cashMonthly: {
     title: "毎月末の手元のお金（資金繰り）",
-    help: "紺の面が毎月末の預金残高、ピンクの点線が「これを下回らないようにする」最低ライン（固定支出の2ヶ月分）です。2027年4月の融資で大きく増え、黒字になると再び増えていきます。点線を下回らないことが大事です。",
+    help: "紺の面が毎月末の預金残高、ピンクの点線が「これを下回らないようにする」最低ライン（固定支出の2ヶ月分）です。2027年4月の融資と、10月までの物件の売却（約500万円）で大きく増え、黒字になると再び増えていきます。点線を下回らないことが大事です。",
     source: SRC_MODEL,
     config: { kind: "xy", x: "m", unit: "man", xInterval: 11, height: 340,
       data: monthsRange(0, 60).map(({ m, i }) => ({ m, 月末の預金: toMan(model.monthly.cash[i]), 最低維持ライン: toMan(model.monthly.cash_floor[i]) })),
       series: [{ key: "月末の預金", name: "月末の預金", type: "area", color: "navy" }, { key: "最低維持ライン", name: "最低維持ライン", type: "line", color: "brand", dash: "6 4" }],
-      refLines: [{ x: "2027-04", label: "融資の実行" }, { x: "2027-11", label: "役員報酬の開始" }, { x: "2029-05", label: "公庫の返済開始" }] },
+      refLines: [{ x: "2027-04", label: "融資の実行" }, { x: "2027-10", label: "物件の売却", position: "insideTopLeft" }, { x: "2027-11", label: "役員報酬の開始" }, { x: "2029-05", label: "公庫の返済開始" }] },
   },
   fy1Monthly: {
     title: "今期（第6期）の月ごとの計画",
-    help: "2026年11月〜2027年10月の1年間です。棒が売上と営業利益、折れ線（右の目盛り）が月末の預金です。2月の本格オープンから売上が立ち始め、4月の融資で預金が増えます。",
+    help: "2026年11月〜2027年10月の1年間です。棒が売上と営業利益、折れ線（右の目盛り）が月末の預金です。2月の本格オープンから売上が立ち始め、4月の融資と10月の物件の売却で預金が増えます。営業利益には物件の家賃は含みません。",
     source: SRC_MODEL,
     config: { kind: "xy", x: "m", unit: "man", rightUnit: "man",
       data: monthsRange(0, 12).map(({ m, i }) => ({ m, 売上: toMan(model.monthly.revenue[i]), 営業利益: toMan(model.monthly.op_profit[i]), 月末の預金: toMan(model.monthly.cash[i]) })),
@@ -119,7 +119,7 @@ const modelCharts = () => ({
   },
   equity: {
     title: "会社全体の純資産",
-    help: "会社の正味の財産（既存の純資産50万円＋Orbitsの利益の累計）です。赤はマイナス（債務超過）。1〜3年目はマイナスですが、黒字が続く4年目にプラスに戻る見込みです。",
+    help: `会社の正味の財産（既存の純資産50万円＋Orbitsの利益の累計＋売却までの物件の家賃）です。赤はマイナス（債務超過）。${a.company_equity.slice(0, 5).map((v, i) => (v < 0 ? `${i + 1}` : null)).filter(Boolean).join("・")}年目はマイナスですが、黒字が続く4年目以降はプラスになる見込みです。物件を帳簿価額より高く売れれば、その分だけ改善します。`,
     source: SRC_MODEL,
     config: { kind: "xy", x: "y", unit: "man", colorBySign: true, height: 300, data: byYear([["純資産", a.company_equity]]),
       series: [{ key: "純資産", name: "会社全体の純資産", color: "good" }] },
@@ -162,11 +162,12 @@ const modelCharts = () => ({
   },
   fundingSources: {
     title: "立ち上げ資金の集め方",
-    help: "開業から2年目までの資金を、どこから集めるかの内訳です。いちばん大きいのは日本政策金融公庫の融資（700万円）で、IBJ加盟金は分割払いにしています。",
+    help: "開業から2年目までの資金を、どこから集めるかの内訳です。いちばん大きいのは日本政策金融公庫の融資（700万円）で、次が第5期までダンススタジオに使っていた自社物件の売却代金（約500万円）です。IBJ加盟金は分割払いにしています。",
     source: "財務モデル『前提条件』・代表回答（Q6・Q37）",
     config: { kind: "hbar", x: "label", unit: "man", labelWidth: 210, data: [
       ["日本政策金融公庫の融資（10年・据置2年）", model.prices.funding.loan1_amount],
       ["IBJ加盟金の分割払い（信販）", model.prices.funding.loan2_amount],
+      ["所有物件の売却代金（2027年10月までに）", model.prices.funding.prop_sale_amount],
       ["自己資金（他社への貸付金の回収）", model.prices.funding.own_funds],
       ["会社の預金", model.prices.funding.capital_in],
     ].map(([label, v]) => ({ label, 金額: toMan(v) })), series: [{ key: "金額", name: "金額", color: "navy" }] },
@@ -202,7 +203,7 @@ const modelCharts = () => ({
   },
   financingOptions: {
     title: "借入額ごとの、いちばん少ないときの手元のお金（D5）",
-    help: "公庫からいくら借りると、融資後の手元のお金がいちばん少ないときにいくら残るかの比較です。700万円（採用）なら約660万円残ります。",
+    help: `公庫からいくら借りると、融資後の手元のお金がいちばん少ないときにいくら残るかの比較です（物件の売却代金 約500万円を含む）。700万円（採用）なら約${Math.round(toMan(model.financing.find((f) => f.label.includes("700万"))?.cash_min ?? 0))}万円残ります。`,
     source: "財務モデル『感度分析』（資金調達案の比較）",
     config: { kind: "xy", x: "label", unit: "man", height: 300, data: model.financing.map((f) => ({
       label: f.label.replace("価格B × ", "").replace(/・10年.*$/, "").replace("（基準・代表回答）", ""), 最低の手元資金: toMan(f.cash_min) })),
