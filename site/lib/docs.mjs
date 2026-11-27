@@ -9,9 +9,18 @@ export const GROUPS = [
   { id: "decisions", label: "決定事項" },
 ];
 
+const RESEARCH_CHARTS = {
+  "01": ["kansaiAge", "marriages", "ibjSeikonAge", "somVsPlan"],
+  "02": ["competitorScatter", "priceCompare12m"],
+  "03": ["legalCounts"],
+  "04": ["ibjFee", "costMix"],
+  "05": ["criteria", "ibjSeikonAge", "imageconPrices"],
+};
+
 export const DOCS = [
   {
     slug: "policy",
+    charts: { "5": ["annualRevOp", "revMix"], "6": ["fy1Monthly"], "7": ["newJoinsGates"], "4": ["costMix"] },
     group: "plan",
     file: "plan/management_policy.md",
     title: "経営指針書",
@@ -38,6 +47,7 @@ export const DOCS = [
   },
   {
     slug: "launch",
+    charts: { "3": ["fy1Monthly"], "4": ["newJoinsGates"], "5": ["cashMonthly"] },
     group: "plan",
     file: "plan/launch_plan.md",
     title: "開業アクションプラン",
@@ -58,6 +68,7 @@ export const DOCS = [
   },
   {
     slug: "qa",
+    charts: { "B": ["kansaiAge"], "C": ["bep", "priceCases"], "D": ["loanBalance", "cashMonthly"], "E": ["util"] },
     group: "plan",
     file: "plan/qa_for_reviews.md",
     title: "想定問答集",
@@ -79,6 +90,7 @@ export const DOCS = [
   },
   {
     slug: "jfc",
+    charts: { "3": ["priceCompare12m"], "6": ["loanBalance"], "7": ["fundingSources"], "8": ["jfcMonthlyAvg"] },
     group: "plan",
     file: "plan/jfc_business_plan.md",
     title: "公庫向け 事業計画書（下書き）",
@@ -101,6 +113,7 @@ export const DOCS = [
   },
   {
     slug: "financial",
+    charts: { "1": ["cfSplit"], "2": ["cashMonthly"], "3": ["bep"], "4": ["margins"], "5": ["equity", "loanBalance"], "6": ["arDays"], "7": ["ltvCac"], "9": ["cumFcf"], "10": ["sensitivity"] },
     group: "analysis",
     file: "analysis/financial_analysis.md",
     title: "財務分析10",
@@ -129,6 +142,7 @@ export const DOCS = [
   },
   {
     slug: "frameworks",
+    charts: { "3": ["marriages"], "4": ["competitorScatter"], "5": ["ibjFee"], "6": ["imageconPrices"], "7": ["kansaiAge", "ibjSeikonAge"], "10": ["courseMix"], "17": ["newJoinsGates"] },
     group: "analysis",
     file: "analysis/business_frameworks.md",
     title: "事業分析フレームワーク17",
@@ -164,6 +178,7 @@ export const DOCS = [
   },
   {
     slug: "review-da",
+    charts: { _top: ["priceCases"] },
     group: "analysis",
     file: "analysis/devils_advocate_review.md",
     title: "批判的レビュー（原案）",
@@ -176,6 +191,7 @@ export const DOCS = [
   },
   {
     slug: "review",
+    charts: { _top: ["reviewHistory"] },
     group: "analysis",
     file: "analysis/review_2026-11-26_plan_docs.md",
     title: "独立レビュー（計画書一式）",
@@ -193,6 +209,7 @@ export const DOCS = [
     ["04", "research/04_cost_funding.md", "コスト・資金調達調査", "開業・運営にかかる費用の相場と、融資・補助金などのお金の集め方の調査です。"],
     ["05", "research/05_customer_analogy.md", "顧客インサイト・異業種事例", "婚活する女性が何に悩み、何で相談所を選ぶか、そして他の業界の成功例から学べることの調査です。"],
   ].map(([n, file, title, what]) => ({
+    charts: { _top: RESEARCH_CHARTS[n] },
     slug: `research-${n}`,
     group: "research",
     file,
@@ -206,6 +223,7 @@ export const DOCS = [
   })),
   {
     slug: "verification",
+    charts: { _top: ["verificationCounts"] },
     group: "research",
     file: "research/verification_2026-11-26.md",
     title: "一次資料での数値照合",
@@ -218,6 +236,7 @@ export const DOCS = [
   },
   {
     slug: "decisions",
+    charts: { _top: ["utilOptions", "financingOptions"] },
     group: "decisions",
     file: "questions/2026-11-26_final_decisions.md",
     title: "判断・記入事項と残りの作業",
@@ -230,6 +249,7 @@ export const DOCS = [
   },
   {
     slug: "questions",
+    charts: { "B": ["financingOptions"], "C": ["priceCases", "priceCompare12m"], "D": ["utilOptions"] },
     group: "decisions",
     file: "questions/2026-11-26_questions.md",
     title: "質問と回答の記録",

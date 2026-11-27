@@ -28,12 +28,15 @@ python3 build_model.py && python3 sensitivity.py && python3 report.py && python3
 | 用語集 | `lib/glossary.mjs` |
 | 読み方ガイド | `app/guide/page.jsx` |
 | ホーム・財務ダッシュボードの説明 | `app/page.jsx`・`app/finance/page.jsx` |
+| グラフ（データ・タイトル・「見方」） | `lib/charts.mjs`（財務モデルの `data/model.json` と `research/data/*.csv` から作成）。部品は `components/GenericChart.jsx` |
+| 書類のどの章にどのグラフを出すか | `lib/docs.mjs` の `charts`（章番号 → グラフID。`_top` はページ先頭の「グラフで見る要点」） |
 
 ## ローカルで確認
 ```bash
 cd site
 npm install
 npm run build        # out/ に静的ファイルを出力
+node scripts/check-charts.mjs   # 全グラフのデータが空・NaN でないかを確認
 ```
 
 ## デザイン

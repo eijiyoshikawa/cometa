@@ -1,3 +1,4 @@
+import ChartFigure, { ChartGrid } from "@/components/ChartFigure.jsx";
 import Link from "next/link";
 import { AnnualChart } from "@/components/Charts.jsx";
 import { headline, man, model, pct } from "@/lib/data.mjs";
@@ -96,6 +97,18 @@ export default function Home() {
             2027年7月末（Gate 1）に業務委託の前倒しを判断します。
           </p>
         </div>
+      </section>
+
+      <section className="section">
+        <h2>お金と会員数の動き</h2>
+        <p className="section__lead">左が毎月末の手元のお金、右が会員数の推移です。どちらも財務ダッシュボードでさらに詳しく見られます。</p>
+        <ChartGrid ids={["cashMonthly", "members"]} />
+      </section>
+
+      <section className="section">
+        <h2>売上と費用の中身</h2>
+        <p className="section__lead">何でお金をいただき（売上の内訳）、何にお金を使うか（費用の内訳）を年ごとに積み上げています。</p>
+        <ChartGrid ids={["revMix", "costMix"]} />
       </section>
 
       <section className="section">

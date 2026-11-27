@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DOCS, GROUPS, docBySlug } from "@/lib/docs.mjs";
-import { renderMarkdownFile } from "@/lib/content.mjs";
+import { renderMarkdownFile, splitAtCharts } from "@/lib/content.mjs";
+import { ChartGrid } from "@/components/ChartFigure.jsx";
 
 export const dynamicParams = false;
 
@@ -25,7 +26,9 @@ export default async function DocPage({ params }) {
   const { slug } = await params;
   const doc = docBySlug(slug);
   if (!doc) notFound();
-  const { html, toc } = renderMarkdownFile(doc.file, { notes: doc.notes });
+  const { html, toc } = renderMarkdownFile(doc.file, { notes: doc.notes, charts: doc.charts });
+  const parts = splitAtCharts(html);
+  const topCharts = doc.charts?._top ?? [];
   const group = GROUPS.find((g) => g.id === doc.group);
   const siblings = DOCS.filter((d) => d.group === doc.group && d.slug !== doc.slug);
   const tocTop = toc.length > 40 ? toc.filter((t) => t.depth === 1) : toc;
@@ -55,7 +58,17 @@ export default async function DocPage({ params }) {
       )}
 
       <div className="doc-layout">
-        <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+        <article className="prose">
+          {topCharts.length > 0 && (
+            <section className="chart-top" aria-label="グラフで見る要点">
+              <h2 className="chart-top__title">グラフで見る要点</h2>
+              <ChartGrid ids={topCharts} />
+            </section>
+          )}
+          {parts.map((part, i) => (part.charts
+            ? <div key={i} className="chart-inline"><ChartGrid ids={part.charts} /></div>
+            : <div key={i} dangerouslySetInnerHTML={{ __html: part.html }} />))}
+        </article>
         {tocTop.length > 2 && (
           <nav className="toc" aria-label="目次">
             <p className="toc__title">目次</p>

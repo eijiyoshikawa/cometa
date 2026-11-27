@@ -1,3 +1,4 @@
+import { ChartGrid } from "@/components/ChartFigure.jsx";
 import Link from "next/link";
 import { AnnualChart, CashChart, EquityChart, MembersChart, SensitivityChart, UtilChart } from "@/components/Charts.jsx";
 import { headline, man, model, pct, sum } from "@/lib/data.mjs";
@@ -66,6 +67,12 @@ export default function Finance() {
       </section>
 
       <section className="section">
+        <h2>1-2. 売上と費用の中身</h2>
+        <p className="section__lead">売上を「入会時の費用・月会費・成婚料」に、費用を種類ごとに分けて積み上げたものです。</p>
+        <ChartGrid ids={["revMix", "costMix"]} />
+      </section>
+
+      <section className="section">
         <h2>2. 手元のお金（月末の現預金）</h2>
         <p className="section__lead">
           <strong>見方：</strong>紺の面が毎月末の預金残高、ピンクの点線が「これを下回らないようにする」最低ライン（固定支出の2ヶ月分）です。
@@ -80,6 +87,12 @@ export default function Finance() {
             代表の立替で補う決定になっています。
           </p>
         </div>
+      </section>
+
+      <section className="section">
+        <h2>2-2. お金の流れと、投じたお金の回収</h2>
+        <p className="section__lead">お金の出入りを3つに分けたものと、累計のフリーキャッシュフロー（元が取れたかどうか）です。</p>
+        <ChartGrid ids={["cfSplit", "cumFcf"]} />
       </section>
 
       <section className="section">
@@ -112,6 +125,14 @@ export default function Finance() {
           <div className="chart-card"><UtilChart months={model.months} util={model.monthly.util} /></div>
         </section>
       </div>
+
+      <section className="section">
+        <h2>5-2. 黒字になるラインと、もうける力</h2>
+        <p className="section__lead">損益分岐点（赤字にならない売上）と利益率、会員1人あたりの採算です。</p>
+        <ChartGrid ids={["bep", "margins"]} />
+        <div style={{ height: 16 }} />
+        <ChartGrid ids={["ltvCac", "courseMix"]} />
+      </section>
 
       <section className="section">
         <h2>6. 前提が外れたらどうなるか（感度分析）</h2>
@@ -164,6 +185,7 @@ export default function Finance() {
             </tbody>
           </table>
         </div>
+        <ChartGrid ids={["loanBalance", "fundingSources"]} />
         <p style={{ fontSize: ".9rem" }}>
           もっと詳しい数字（月次の損益・資金繰り・試算表・借入返済表）は <Link href="/downloads/">ダウンロード</Link> の財務モデル（Excel）で見られます。
         </p>

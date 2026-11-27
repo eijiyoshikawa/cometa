@@ -1,5 +1,9 @@
 // Model figures exported by finance/model/export_site.py, plus number formatting helpers.
-import model from "../data/model.json";
+import fs from "node:fs";
+import path from "node:path";
+
+// Server-only: read at build time (also lets plain Node scripts such as scripts/check-charts.mjs import this module).
+const model = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "model.json"), "utf8"));
 
 export { model };
 

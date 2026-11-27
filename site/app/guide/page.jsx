@@ -1,3 +1,4 @@
+import ChartFigure, { ChartGrid } from "@/components/ChartFigure.jsx";
 import Link from "next/link";
 import { GLOSSARY } from "@/lib/glossary.mjs";
 import { headline, man, model } from "@/lib/data.mjs";
@@ -58,6 +59,7 @@ export default function Guide() {
           利益が出ていてもお金が尽きると会社は続けられません（黒字倒産）。
         </p>
       </div>
+      <ChartFigure id="profitVsCash" />
 
       <h2 id="monthly">3. 毎月使う3つの表</h2>
       <ul>
@@ -91,6 +93,10 @@ export default function Guide() {
           だからこそ、判定ゲートで入会のペースを確かめる仕組みにしています。
         </li>
       </ol>
+      <p>ステップ1〜3をグラフにすると、次のようになります。</p>
+      <ChartGrid ids={["revMix", "costMix"]} />
+      <div style={{ height: 16 }} />
+      <ChartGrid ids={["bep", "sensitivity"]} />
 
       <h2 id="lenders">5. 金融機関・経営者団体が見るポイント</h2>
       <div className="table-wrap">
