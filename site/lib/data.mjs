@@ -41,6 +41,7 @@ export function headline() {
     irr5: model.kpi.irr5,
     downsideOpSum: downside.op_sum,
     downsideTopup: downside.topup,
+    downsideCashMin: downside.cash_min,
     equityMin: Math.min(...a.company_equity.slice(0, 5)),
     equityNegYears,
     util2: base.util2,

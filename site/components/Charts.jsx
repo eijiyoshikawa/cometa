@@ -42,6 +42,7 @@ export function AnnualChart({ years, revenue, opProfit }) {
 
 const EVENTS = [
   ["2027-04", "融資の実行"],
+  ["2027-10", "物件の売却", "insideTopLeft"],
   ["2027-11", "役員報酬の開始"],
   ["2029-05", "公庫の返済開始"],
 ];
@@ -56,8 +57,8 @@ export function CashChart({ months, cash, floor, until = 60 }) {
         <YAxis tick={tick} tickFormatter={axisMan} width={56} />
         <Tooltip formatter={(v) => fmtMan(v)} />
         <Legend />
-        {EVENTS.map(([m, label]) => (
-          <ReferenceLine key={m} x={m} stroke={C.soft} strokeDasharray="4 4" label={{ value: label, position: "top", fontSize: 11, fill: "#6b6b6b" }} />
+        {EVENTS.map(([m, label, position]) => (
+          <ReferenceLine key={m} x={m} stroke={C.soft} strokeDasharray="4 4" label={{ value: label, position: position ?? "top", fontSize: 11, fill: "#6b6b6b" }} />
         ))}
         <Area isAnimationActive={false} type="monotone" dataKey="月末の現預金" stroke={C.navy} fill="#dfe3f1" strokeWidth={2} />
         <Line isAnimationActive={false} type="stepAfter" dataKey="最低維持ライン" stroke={C.brand} strokeDasharray="6 4" dot={false} strokeWidth={2} />

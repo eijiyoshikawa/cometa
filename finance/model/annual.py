@@ -99,7 +99,9 @@ def build_annual(wb, reg, ctx):
     s.flow("sga", "販管費 合計", PL, ["sga"])
     s.flow("op_profit", "営業利益", PL, ["op_profit"], total=True)
     s.flow("subsidy", "営業外収益（補助金）", PL, ["subsidy"])
+    s.flow("prop_rent", "営業外収益（所有物件の家賃・売却まで）", PL, ["prop_rent"])
     s.flow("interest", "支払利息", PL, ["interest"])
+    s.flow("prop_upkeep", "営業外費用（所有物件の維持費・売却まで）", PL, ["prop_upkeep"])
     s.flow("ordinary", "経常利益（税引前）", PL, ["ordinary"], total=True)
     s.section("法人税等の計算（欠損金の繰越控除を反映）")
     prev = lambda key, i: "0" if i == 0 else s.ref(key, i - 1)  # noqa: E731
@@ -123,9 +125,11 @@ def build_annual(wb, reg, ctx):
     s.flow("cf_repay", "借入元金返済", CF, ["cf_repay"])
     s.flow("cf_capital", "既存資金の充当（会社の預金）", CF, ["cf_capital"])
     s.flow("cf_own", "自己資金の充当（他社貸付金の回収）", CF, ["cf_own"])
+    s.flow("cf_prop", "既存資産の充当（所有物件の売却代金）", CF, ["cf_prop"])
     s.flow("cf_topup", "追加調達（資金不足の補填）", CF, ["cf_topup"])
     s.flow("cf_net", "年間収支", CF, ["cf_net"], total=True)
-    s.line("fcf", "フリーCF（営業CF＋投資CF）", "円", lambda i: f"={s.ref('cf_op', i)}+{s.ref('cf_inv', i)}", total=True)
+    s.line("fcf", "フリーCF（営業CF＋投資CF。所有物件の家賃・維持費は除く＝Orbits事業の評価用）", "円",
+           lambda i: f"={s.ref('cf_op', i)}+{s.ref('cf_inv', i)}-{s.ref('prop_rent', i)}+{s.ref('prop_upkeep', i)}", total=True)
     s.sum_rows.append(reg.row(ANNUAL, "fcf"))
     s.line("cum_fcf", "累計フリーCF", "円",
            lambda i: f"={s.ref('fcf', i)}" if i == 0 else f"={s.ref('cum_fcf', i - 1)}+{s.ref('fcf', i)}")

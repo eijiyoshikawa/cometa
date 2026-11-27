@@ -129,12 +129,12 @@ def build_sections(b, sens):
 1. **5年間の営業利益の累計は約{man(sum(op), sign=True)}万円**（{'／'.join(f'{y} {man(v, sign=True)}万' for y, v in zip(YEARS, op))}）。営業黒字は**{fp}**から。投資回収は本格オープンから約{max(0, b.scalar(KPI, 'payback') - 0.25):.1f}年（NPV 5年 {man(b.scalar(KPI, 'npv5'), sign=True)}万円、IRR {pct(b.scalar(KPI, 'irr5'), 0)}）。
 2. **最初の山場は役員報酬が始まる2年目**。損益分岐点比率は2年目{pct(bep_ratio[1], 0)}・3年目{pct(bep_ratio[2], 0)}・4年目{pct(bep_ratio[3], 0)}。
 3. **資金**：借入{man(loan)}万円で、2年目以降の現預金の最低は約{man(cash_min_after1)}万円。{'追加調達は不要' if topup <= 0 else f'追加調達が約{man(topup)}万円必要'}。
-4. **会社全体の純資産**（既存の純資産{man(param('existing_net_assets'))}万円【仮】＋Orbitsの累計損益）は{('、'.join(neg_comp) + 'がマイナス（債務超過）') if neg_comp else '期間中プラス'}。{(f'{recover}に解消する見込み。融資審査では立上り期と役員報酬開始（2年目）による一時的な債務超過として説明が必要' if recover else '5年以内に解消しない') if neg_comp else ''}。
+4. **会社全体の純資産**（既存の純資産{man(param('existing_net_assets'))}万円【仮】＋Orbitsの累計損益＋売却までの物件の家賃・維持費）は{('、'.join(neg_comp) + 'がマイナス（債務超過）') if neg_comp else '期間中プラス'}。{(f'{recover}に解消する見込み。融資審査では立上り期と役員報酬開始（2年目）による一時的な債務超過として説明が必要' if recover else '5年以内に解消しない') if neg_comp else ''}。
 5. **最大のリスクは新規入会数**。新規入会全体が3割下振れすると5年累計{man(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）']['op_sum'], sign=True)}万円・{_cash_phrase(dict(sens['results'])['新規入会全体 −30%（自然流入−30%・広告効率−30%）'])}。次に中途退会率と価格。金利・コストのストレスより需要の影響がはるかに大きい。
 6. **代表の稼働**：松の定員{param('matsu_cap')}名を入れても、稼働率は2年目{pct(util[1], 0)}・5年目{pct(util[4], 0)}で100%を超える（曜日ごとの拠点運用で移動を半減した後の値）。Gate 1（2027-07末）で110%超が見込まれたら業務委託を前倒しする（代表決定。効果は第10章「代表の稼働の対策比較」）。
 """
-    cfs = {k: an(k) for k in ("cf_op", "cf_inv", "cf_loan_in", "cf_repay", "cf_capital", "cf_own", "cf_topup")}
-    fin = [cfs["cf_loan_in"][i] + cfs["cf_repay"][i] + cfs["cf_capital"][i] + cfs["cf_own"][i] + cfs["cf_topup"][i]
+    cfs = {k: an(k) for k in ("cf_op", "cf_inv", "cf_loan_in", "cf_repay", "cf_capital", "cf_own", "cf_prop", "cf_topup")}
+    fin = [cfs["cf_loan_in"][i] + cfs["cf_repay"][i] + cfs["cf_capital"][i] + cfs["cf_own"][i] + cfs["cf_prop"][i] + cfs["cf_topup"][i]
            for i in range(5)]
     cum = an("cum_fcf")
     s["s1"] = f"""---
@@ -155,7 +155,7 @@ def build_sections(b, sens):
 - **投資キャッシュフロー（Investing CF）**: 設備投資、有価証券や事業・不動産の取得・売却による現金の増減
   - 実績・見込み：IBJ加盟金275万円（2026-11契約・繰延資産5年償却）のみ。信販の分割払いと頭金で賄うため、同額が財務CFに入る
 - **財務キャッシュフロー（Financing CF）**: 借入金の調達・返済、増資、配当による現金の増減
-  - 実績・見込み：1年目に公庫{man(loan)}万円・IBJ分割264万円・自己資金{man(param('own_funds'))}万円・既存預金{man(b.fy(ANNUAL, 'cf_capital')[0])}万円。返済はIBJ分割（{param('loan2_term')}回）と公庫（据置{param('loan1_grace')}ヶ月後から）
+  - 実績・見込み：1年目に公庫{man(loan)}万円・IBJ分割264万円・自己資金{man(param('own_funds'))}万円・既存預金{man(b.fy(ANNUAL, 'cf_capital')[0])}万円・所有物件の売却代金{man(param('prop_sale_amount'))}万円（{param('prop_sale_date'):%Y-%m}、第5期までダンススタジオに使っていた自社物件）。返済はIBJ分割（{param('loan2_term')}回）と公庫（据置{param('loan1_grace')}ヶ月後から）
 - **フリーキャッシュフロー（FCF = 営業CF ＋ 投資CF）**: 事業が生み出し、借入返済や内部留保・再投資に自由に使える現金
   - 数値・評価：累計FCFは{next((YEARS[i] for i, v in enumerate(cum) if v >= 0), '5年以内に')}{'にプラス転換' if any(v >= 0 for v in cum) else 'プラスに届かない'}。4年目以降は年間の元金返済をFCFで賄える
 """
@@ -238,7 +238,7 @@ def build_sections(b, sens):
 {row('借入金月商倍率（ヶ月）', kp('debt_months'), fmt=lambda v: f"{v:.1f}")}
 {row('債務償還年数（年・0=償還不能）', kp('debt_years'), fmt=lambda v: f"{v:.1f}")}
 
-- **自己資本比率（純資産 ÷ 総資産）**: 会社全体の純資産は{('、'.join(neg_comp) + 'がマイナス') if neg_comp else '期間中プラス'}。既存事業がないため Orbits の損益がそのまま会社の純資産になる
+- **自己資本比率（純資産 ÷ 総資産）**: 会社全体の純資産は{('、'.join(neg_comp) + 'がマイナス') if neg_comp else '期間中プラス'}。第5期でダンススタジオ事業を終えたため、第6期以降は Orbits の損益と所有物件の家賃・維持費（売却まで）が会社の純資産を動かす。物件は帳簿価額で売却する前提【仮】で、売却益が出れば純資産はその分改善する
 - **流動比率（流動資産 ÷ 流動負債 × 100）**: 借入資金を手元に置くため高い水準
 - **当座比率（（現金預金 ＋ 売上債権など）÷ 流動負債 × 100）**: 流動比率と同値（棚卸資産なし）
 - **D/Eレシオ（有利子負債 ÷ 自己資本）**: 4年目{kp('de')[3]:.1f}倍・5年目{kp('de')[4]:.1f}倍（0＝算定不能）
@@ -462,13 +462,16 @@ def _tokens(b, sens):
     downpay = 110000
     fund_total = downpay + param("loan2_amount") + own + loan + (cap0 - downpay)
     ibj_bal = param("loan2_amount") - param("loan2_amount") / param("loan2_term") * 2
-    pl = {k: b.monthly(PL, k) for k in ("revenue", "cogs", "s_officer", "s_welfare", "s_staff", "sga", "interest", "ordinary")}
+    pl = {k: b.monthly(PL, k) for k in ("revenue", "cogs", "s_officer", "s_welfare", "s_staff", "sga", "interest", "ordinary",
+                                        "prop_rent", "prop_upkeep")}
 
     def avg(key, lo, hi):
         if key == "people":
             v = [pl["s_officer"][i] + pl["s_welfare"][i] + pl["s_staff"][i] for i in range(lo, hi)]
         elif key == "other":
             v = [pl["sga"][i] - pl["s_officer"][i] - pl["s_welfare"][i] - pl["s_staff"][i] for i in range(lo, hi)]
+        elif key == "ordinary":  # Orbits only: exclude the owned property's rent and upkeep (until its sale)
+            v = [pl["ordinary"][i] - pl["prop_rent"][i] + pl["prop_upkeep"][i] for i in range(lo, hi)]
         else:
             v = pl[key][lo:hi]
         return man(sum(v) / len(v), digits=1)
@@ -487,6 +490,9 @@ def _tokens(b, sens):
         "generated": f"{date.today():%Y-%m-%d}", "end5": f"{an('end_total')[4]:.0f}", "seikon5": f"{an('seikon_total')[4]:.0f}",
         "rev5": man(an("revenue")[4]), "om5": pct(kp("om")[4], 0), "op5": man(an("op_profit")[4]),
         "op_sum": man(sum(op), sign=True), "capital0": man(cap0), "own": man(own), "loan": man(loan),
+        "prop_sale": man(param("prop_sale_amount")), "prop_date": f"{param('prop_sale_date'):%Y-%m}",
+        "prop_rent_net": man(param("prop_rent_monthly") - param("prop_upkeep_annual") / 12, digits=1),
+        "prop_upkeep": man(param("prop_upkeep_annual")),
         "new1": f"{an('new_total')[0]:.0f}", "end1": f"{an('end_total')[0]:.0f}", "rev1": man(an("revenue")[0]),
         "op1": man(op[0], sign=True), "cash1": man(an("cash_end")[0]),
         "down_new": man(res["新規入会全体 −30%（自然流入−30%・広告効率−30%）"]["op_sum"], sign=True),
