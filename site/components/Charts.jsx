@@ -31,8 +31,8 @@ export function AnnualChart({ years, revenue, opProfit }) {
         <Tooltip formatter={(v) => fmtMan(v)} />
         <Legend />
         <ReferenceLine y={0} stroke={C.gray} />
-        <Bar dataKey="売上高" fill={C.navy} radius={[6, 6, 0, 0]} />
-        <Bar dataKey="営業利益" fill={C.good} radius={[6, 6, 0, 0]}>
+        <Bar isAnimationActive={false} dataKey="売上高" fill={C.navy} radius={[6, 6, 0, 0]} />
+        <Bar isAnimationActive={false} dataKey="営業利益" fill={C.good} radius={[6, 6, 0, 0]}>
           {data.map((d) => <Cell key={d.y} fill={d.営業利益 < 0 ? C.bad : C.good} />)}
         </Bar>
       </ComposedChart>
@@ -59,8 +59,8 @@ export function CashChart({ months, cash, floor, until = 60 }) {
         {EVENTS.map(([m, label]) => (
           <ReferenceLine key={m} x={m} stroke={C.soft} strokeDasharray="4 4" label={{ value: label, position: "top", fontSize: 11, fill: "#6b6b6b" }} />
         ))}
-        <Area type="monotone" dataKey="月末の現預金" stroke={C.navy} fill="#dfe3f1" strokeWidth={2} />
-        <Line type="stepAfter" dataKey="最低維持ライン" stroke={C.brand} strokeDasharray="6 4" dot={false} strokeWidth={2} />
+        <Area isAnimationActive={false} type="monotone" dataKey="月末の現預金" stroke={C.navy} fill="#dfe3f1" strokeWidth={2} />
+        <Line isAnimationActive={false} type="stepAfter" dataKey="最低維持ライン" stroke={C.brand} strokeDasharray="6 4" dot={false} strokeWidth={2} />
       </ComposedChart>
     </Box>
   );
@@ -77,8 +77,8 @@ export function MembersChart({ months, members, newJoins, until = 60 }) {
         <YAxis yAxisId="r" orientation="right" tick={tick} width={32} />
         <Tooltip formatter={(v) => `${v}人`} />
         <Legend />
-        <Area yAxisId="l" type="monotone" dataKey="在籍会員" stroke={C.brand} fill="#f3d9e0" strokeWidth={2} />
-        <Bar yAxisId="r" dataKey="新規入会" fill={C.navy} barSize={6} />
+        <Area isAnimationActive={false} yAxisId="l" type="monotone" dataKey="在籍会員" stroke={C.brand} fill="#f3d9e0" strokeWidth={2} />
+        <Bar isAnimationActive={false} yAxisId="r" dataKey="新規入会" fill={C.navy} barSize={6} />
       </ComposedChart>
     </Box>
   );
@@ -95,7 +95,7 @@ export function UtilChart({ months, util, until = 60 }) {
         <Tooltip formatter={(v) => `${v}%`} />
         <ReferenceLine y={100} stroke={C.bad} strokeDasharray="6 4" label={{ value: "上限100%", position: "insideTopLeft", fontSize: 11, fill: C.bad }} />
         <ReferenceLine y={110} stroke="#e0a63a" strokeDasharray="2 4" label={{ value: "110%＝業務委託を検討", position: "insideTopRight", fontSize: 11, fill: "#a06d12" }} />
-        <Line type="monotone" dataKey="稼働率" stroke={C.navy} dot={false} strokeWidth={2} />
+        <Line isAnimationActive={false} type="monotone" dataKey="稼働率" stroke={C.navy} dot={false} strokeWidth={2} />
       </ComposedChart>
     </Box>
   );
@@ -111,7 +111,7 @@ export function EquityChart({ years, equity }) {
         <YAxis tick={tick} tickFormatter={axisMan} width={56} />
         <Tooltip formatter={(v) => fmtMan(v)} />
         <ReferenceLine y={0} stroke={C.gray} />
-        <Bar dataKey="純資産" fill={C.good} radius={[6, 6, 0, 0]}>
+        <Bar isAnimationActive={false} dataKey="純資産" fill={C.good} radius={[6, 6, 0, 0]}>
           {data.map((d) => <Cell key={d.y} fill={d.純資産 < 0 ? C.bad : C.good} />)}
         </Bar>
       </ComposedChart>
@@ -129,7 +129,7 @@ export function SensitivityChart({ cases }) {
         <YAxis type="category" dataKey="label" tick={{ fontSize: 12, fill: "#1a1a1a" }} width={150} />
         <Tooltip formatter={(v) => fmtMan(v)} />
         <ReferenceLine x={0} stroke={C.gray} />
-        <Bar dataKey="value" name="5年間の営業利益の合計" radius={[0, 6, 6, 0]} barSize={18}>
+        <Bar isAnimationActive={false} dataKey="value" name="5年間の営業利益の合計" radius={[0, 6, 6, 0]} barSize={18}>
           {data.map((d) => <Cell key={d.label} fill={d.base ? C.navy : d.value < 0 ? C.bad : C.good} />)}
         </Bar>
       </ComposedChart>

@@ -23,12 +23,18 @@ ANNUAL_ROWS = {
     "op_cf": "営業CF", "fcf": "フリーCF（営業CF＋投資CF）", "cum_fcf": "累計フリーCF",
     "cash_end": "期末現預金", "cash_min": "期中最低現預金", "loan": "借入金",
     "company_equity": "会社全体の純資産（既存純資産＋累計損益）",
+    "new_matsu": "うち松", "new_take": "うち竹", "new_ume": "うち梅", "rev_other": "超過料・その他・返金",
+    "onetime": "開業準備費用", "amort": "償却費", "ct": "租税公課（消費税）",
+    "invest_cf": "投資CF", "loan_in": "借入実行", "loan_repay": "借入元金返済",
+    "capital_in": "既存資金の充当（会社の預金）", "own_in": "自己資金の充当（他社貸付金の回収）",
+    "topup_in": "追加調達（資金不足の補填）",
 }
 KPI_ROWS = {
     "gross_margin": "売上総利益率（粗利率）", "op_margin": "営業利益率", "bep_sales": "損益分岐点売上高",
     "bep_ratio": "損益分岐点比率", "safety_margin": "安全余裕率", "debt_years": "債務償還年数（借入金÷返済原資）",
     "repay_cover": "返済余力（返済原資−元金返済）", "ltv": "貢献利益LTV（加重平均・1人）",
     "ltv_cac": "LTV ÷ CAC", "arpu": "ARPU（会員1人あたり月間売上）",
+    "ar_days": "売上債権回転日数", "repay_source": "返済原資（純利益＋償却費）", "cac": "CAC（広告費＋開業準備販促＋Web/SNS運用 ÷ 新規入会数）",
 }
 KPI_SCALARS = {
     "npv5": "NPV（5年・残存価値なし）", "irr5": "IRR（5年・残存価値なし）",
@@ -64,7 +70,11 @@ def _prices():
     adopted = params["price_case"]["value"] - 1
     keys = ["join_matsu", "join_take", "join_ume", "monthly_matsu", "monthly_take", "monthly_ume",
             "seikon_matsu", "seikon_take", "seikon_ume", "omiai_excess_fee", "refund_rate"]
+    fund = {k: params[k]["value"] for k in ("own_funds", "loan1_amount", "loan2_amount", "loan1_rate", "loan1_term", "loan1_grace")}
+    by_fy = {p["key"]: p for p in A.BY_FY if isinstance(p, dict)}
+    fund["capital_in"] = by_fy["capital_in"]["values"][0]
     return {
+        "funding": fund,
         "draft": {k: params[k]["values"][0] for k in keys},
         "adopted": {k: params[k]["values"][adopted] for k in keys},
         "adopted_case": "ABC"[adopted],

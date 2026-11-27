@@ -15,13 +15,16 @@ function noteFor(notes, headingText) {
   return m ? notes[m[1]] ?? null : null;
 }
 
-// Insert a note block (raw HTML, separated by blank lines so markdown treats it as a block) before chapters.
-function withNotes(md, notes) {
+// Insert a note block before chapters and a chart placeholder right after the chapter heading
+// (raw HTML blocks separated by blank lines so markdown passes them through).
+function withNotes(md, notes, charts) {
   const out = [];
+  const used = new Set();
   let inFence = false;
   for (const line of md.split("\n")) {
     if (line.startsWith("```")) inFence = !inFence;
     const h = !inFence && line.match(/^(#{1,2})\s+(.*)$/);
+    const key = h && (h[2].trim().match(/^([0-9]+|[A-Z])[.．]/) || [])[1];
     if (h) {
       const note = noteFor(notes, h[2].trim());
       if (note) {
@@ -30,6 +33,10 @@ function withNotes(md, notes) {
       }
     }
     out.push(line);
+    if (key && charts?.[key] && !used.has(key)) {
+      used.add(key);
+      out.push("", `<div data-chart="${charts[key].join(",")}"></div>`, "");
+    }
   }
   return out.join("\n");
 }
@@ -44,10 +51,10 @@ function linkTarget(href) {
   return null; // repository-internal path with no page: render as plain text
 }
 
-export function renderMarkdownFile(file, { notes, dropTitle = true } = {}) {
+export function renderMarkdownFile(file, { notes, charts, dropTitle = true } = {}) {
   let md = fs.readFileSync(path.join(ROOT, file), "utf8");
   if (dropTitle) md = md.replace(/^# .*\n/, "");
-  md = withNotes(md, notes);
+  md = withNotes(md, notes, charts);
 
   const toc = [];
   let n = 0;
@@ -75,4 +82,17 @@ export function renderMarkdownFile(file, { notes, dropTitle = true } = {}) {
   let html = marked.parse(md);
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
   return { html, toc };
+}
+
+// Split rendered HTML at chart placeholders: [{ html } | { charts: [ids] }, ...]
+export function splitAtCharts(html) {
+  const parts = [];
+  let last = 0;
+  for (const m of html.matchAll(/<div data-chart="([^"]+)"><\/div>/g)) {
+    parts.push({ html: html.slice(last, m.index) });
+    parts.push({ charts: m[1].split(",") });
+    last = m.index + m[0].length;
+  }
+  parts.push({ html: html.slice(last) });
+  return parts.filter((p) => p.charts || p.html.trim());
 }

@@ -1,3 +1,4 @@
+import ChartFigure, { ChartGrid } from "@/components/ChartFigure.jsx";
 import Link from "next/link";
 import { CHANGE_SECTIONS, KEPT_POINTS } from "@/lib/changes.mjs";
 import { renderMarkdownFile } from "@/lib/content.mjs";
@@ -134,6 +135,7 @@ export default function Changes() {
             <span className="kpi__desc">うまくいかなかったときに、いつ・何を見て・どう動くかを決めました。</span>
           </div>
         </div>
+        <ChartFigure id="priceCases" />
       </section>
 
       <section className="section">
@@ -142,6 +144,8 @@ export default function Changes() {
           金額はすべて税込です（原案も税込として扱っています。Q9）。「1年在籍して成婚した場合の総額」＝入会時の費用＋月会費12ヶ月分＋成婚料。
           関西のIBJ加盟店の12ヶ月総額の中央値は約43万円です（調査02）。
         </p>
+        <ChartGrid ids={["priceCompare12m", "priceComponents"]} />
+        <div style={{ height: 16 }} />
         <PriceTable />
         <div className="callout callout--note">
           <p className="callout__title">料金を変えた理由（Q10・Q14 で代表が決定）</p>
