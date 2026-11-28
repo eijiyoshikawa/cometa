@@ -11,7 +11,7 @@
 初期費用 梅,円,50000,55000,55000,55000,代表原案（docs/00_inputs/representative_draft_plan.md）／B: 登録料3.3万＋オンライン簡易診断2.2万
 月会費 松,円/月,15000,16500,13200,16500,"代表原案（docs/00_inputs/representative_draft_plan.md）／C: IBJ公式中央値13,200"
 月会費 竹,円/月,10000,12100,12000,12100,"代表原案（docs/00_inputs/representative_draft_plan.md）／C: 関西中央値12,000"
-月会費 梅,円/月,5000,7700,8800,7700,代表原案（docs/00_inputs/representative_draft_plan.md）
+月会費 梅,円/月,5000,4950,8800,4950,"代表原案（docs/00_inputs/representative_draft_plan.md）／B: 代表決定 2026-11-28 税抜4,500円＝税込4,950円（当初案7,700円から変更）"
 成婚料 松,円,200000,220000,220000,220000,"代表原案（docs/00_inputs/representative_draft_plan.md）／B・C: 関西最頻値220,000（53社中29社）"
 成婚料 竹,円,200000,220000,220000,220000,"代表原案（docs/00_inputs/representative_draft_plan.md）／B・C: 関西最頻値220,000"
 成婚料 梅,円,200000,220000,220000,220000,代表原案（docs/00_inputs/representative_draft_plan.md）／B: 代表回答 2026-11-26で全コース一律22万円に
