@@ -126,7 +126,7 @@ const modelCharts = () => ({
   },
   margins: {
     title: "利益率の推移",
-    help: "売上のうち、どれだけが利益として残るかの割合です。粗利率（原価を引いた後）は80%台と高く、営業利益率は会員が積み上がる4年目以降に15〜20%程度になります。",
+    help: `売上のうち、どれだけが利益として残るかの割合です。粗利率（原価を引いた後）は80%台と高く、営業利益率は会員が積み上がる4年目に約${Math.round(k.op_margin[3] * 100)}%、5年目に約${Math.round(k.op_margin[4] * 100)}%になります。`,
     source: SRC_MODEL,
     config: { kind: "xy", x: "y", unit: "pct", height: 300, data: byYear([["粗利率", k.gross_margin, (v) => r1(v * 100)], ["営業利益率", k.op_margin, (v) => r1(v * 100)]]),
       series: [{ key: "粗利率", name: "粗利率", type: "line", color: "navy" }, { key: "営業利益率", name: "営業利益率", type: "line", color: "good" }] },
@@ -249,10 +249,10 @@ const modelCharts = () => ({
   },
   reviewHistory: {
     title: "見直しのたびに変わった5年間の営業利益",
-    help: "計画を見直すたびに、5年間の営業利益の見込みがどう変わったかの記録です。成婚率を関西の実績に合わせて厳しめに直したことで一度下がり、代表の決定（簡易課税・拠点運用）で現在の値になっています。",
+    help: "計画を見直すたびに、5年間の営業利益の見込みがどう変わったかの記録です。成婚率を関西の実績に合わせて厳しめに直したことで一度下がり、代表の決定（簡易課税・拠点運用）で上がり、梅の月会費を下げたことで現在の値になっています。",
     source: "レビュー記録（第10章）・財務モデル",
     config: { kind: "xy", x: "s", unit: "man", height: 280, data: [
-      ["原案の料金", toMan(sens("価格ケースA").op_sum)], ["レビュー時点", 456], ["成婚率を関西の実績で較正", 367], ["第4回回答の反映（現在）", toMan(model.annual.op_profit.slice(0, 5).reduce((s, v) => s + v, 0))],
+      ["原案の料金", toMan(sens("価格ケースA").op_sum)], ["レビュー時点", 456], ["成婚率を関西の実績で較正", 367], ["簡易課税・拠点運用（第4回）", 435], ["梅の月会費を4,950円に（現在）", toMan(model.annual.op_profit.slice(0, 5).reduce((s, v) => s + v, 0))],
     ].map(([s, v]) => ({ s, 五年累計: v })), colorBySign: true, series: [{ key: "五年累計", name: "5年間の営業利益の合計", color: "good" }] },
   },
 });

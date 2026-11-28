@@ -159,7 +159,7 @@ export default function Changes() {
             <strong>② 成婚料を22万円にそろえた</strong>：関西のIBJ加盟店53社のうち29社が22万円で、いちばん多い金額です。
           </p>
           <p>
-            <strong>③ 月会費を上げた</strong>：入会時の費用を下げたぶん、毎月の収入を安定させるためです。原案の梅（月5,000円）は関西の相場（月1.2万円前後）の半分以下で、支援を続けるための費用をまかなえないためです。
+            <strong>③ 月会費を見直した</strong>：松・竹は、入会時の費用を下げたぶん毎月の収入を安定させるため、月会費を上げました。梅は、オンライン中心で始めやすいコースとして、代表の判断で税抜4,500円（税込4,950円）にしました（2026年11月28日。当初案の7,700円から変更）。関西の相場（月1.2万円前後）よりかなり安く、価格の安い層の受け皿になります。
           </p>
           <p>
             <strong>結果</strong>：お客様が1年で払う総額は、松が約{man(total12(adopted, "matsu") - total12(draft, "matsu"), { sign: true, digits: 1 })}万円、竹が約{man(total12(adopted, "take") - total12(draft, "take"), { sign: true, digits: 1 })}万円、梅が約{man(total12(adopted, "ume") - total12(draft, "ume"), { sign: true, digits: 1 })}万円の変化です。

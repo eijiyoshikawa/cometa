@@ -6,6 +6,7 @@ import { man, model, pct, sum } from "@/lib/data.mjs";
 export const metadata = { title: "事業の内容と料金プラン", description: "Orbits のサービス内容・料金プラン・入会から成婚までの流れ" };
 
 const yen = (v) => `${Math.round(v).toLocaleString("ja-JP")}円`;
+const exTax = (v) => `税抜 ${Math.round(v / 1.1).toLocaleString("ja-JP")}円`; // prices are tax-inclusive (10%)
 const REGISTRATION = 33000; // 登録料（全コース共通・税込）
 
 function PlanCard({ c, p, cap }) {
@@ -21,9 +22,9 @@ function PlanCard({ c, p, cap }) {
       </header>
       <div className="plan__body">
         <dl className="plan__prices">
-          <div><dt>入会時の費用</dt><dd><strong>{yen(join)}</strong><span>登録料 {yen(REGISTRATION)}＋{c.packageName} {yen(join - REGISTRATION)}</span></dd></div>
-          <div><dt>月会費</dt><dd><strong>{yen(monthly)}</strong></dd></div>
-          <div><dt>成婚料</dt><dd><strong>{yen(seikon)}</strong></dd></div>
+          <div><dt>入会時の費用</dt><dd><strong>{yen(join)}</strong><span>（{exTax(join)}）登録料 {yen(REGISTRATION)}＋{c.packageName} {yen(join - REGISTRATION)}</span></dd></div>
+          <div><dt>月会費</dt><dd><strong>{yen(monthly)}</strong><span>（{exTax(monthly)}）</span></dd></div>
+          <div><dt>成婚料</dt><dd><strong>{yen(seikon)}</strong><span>（{exTax(seikon)}）</span></dd></div>
           <div className="plan__total"><dt>1年活動して成婚した場合の総額</dt><dd><strong>約{man(total, { digits: 1 })}万円</strong></dd></div>
         </dl>
         <p className="plan__label">含まれるサービス</p>
@@ -86,7 +87,7 @@ export default function Service() {
       </section>
 
       <section className="section">
-        <h2>2. 料金プラン（税込）</h2>
+        <h2>2. 料金プラン（税込・カッコ内は税抜）</h2>
         <p className="section__lead">3コースとも、入会時の費用は「登録料（3.3万円）＋何に使うかを明示した初期パッケージ」に分けています。成婚料は全コース一律です。</p>
         <div className="plans">
           {COURSES.map((c) => <PlanCard key={c.key} c={c} p={p} cap={s.matsu_cap} />)}
