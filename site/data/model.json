@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27 02:21",
+ "generated": "2026-11-28 06:23",
  "years": [
   "1年目（第6期）",
   "2年目（第7期）",
@@ -1444,6 +1444,20 @@
    "prop_upkeep_annual": 300000,
    "prop_sale_date": "2027-10",
    "capital_in": 450000
+  },
+  "service": {
+   "matsu_cap": 12,
+   "photo_matsu": 25000,
+   "mix": {
+    "matsu": 0.25,
+    "take": 0.5,
+    "ume": 0.25
+   },
+   "hours": {
+    "matsu": 4.5,
+    "take": 3.0,
+    "ume": 1.0
+   }
   },
   "draft": {
    "join_matsu": 200000,
