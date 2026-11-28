@@ -1,0 +1,33 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-28T14:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Orbits 初回面談資料",
+  "cover": "cover",
+  "order": [
+    "cover", "agenda", "message", "hearing", "options", "howitworks", "features", "flow", "first90",
+    "courses", "prices", "costview", "rules", "nextstep", "qa", "faq-index",
+    "obj-expensive", "obj-app", "obj-seikonfee", "obj-quit", "obj-extra", "obj-course", "obj-contract",
+    "obj-busy", "obj-later",
+    "obj-shy", "obj-privacy", "obj-looks", "obj-age", "obj-picky", "obj-undecided", "obj-remarry", "obj-decline",
+    "obj-omiai", "obj-men", "obj-safety", "obj-womenonly", "obj-online", "obj-nomatch",
+    "obj-track", "obj-counselor", "obj-compare", "obj-family", "obj-imagecon",
+    "closing"
+  ],
+  "sections": {
+    "p1": { "description": "本編：初めての方に、しくみ・特長・料金・次の一歩までをまっすぐお伝えする流れ（約60分）。", "start": "cover" },
+    "p2": { "description": "よくあるご質問の一覧：ここから先は、聞かれた質問のページへ移って1枚ずつ答える。", "start": "faq-index" },
+    "q1": { "description": "お金のこと：料金・アプリとの比較・成婚料・途中解約・追加料金・コース選び・契約。", "start": "obj-expensive" },
+    "q2": { "description": "時間・タイミング：忙しい、もう少しあとで考えたい。", "start": "obj-busy" },
+    "q3": { "description": "気持ちのこと：恥ずかしさ・身バレ・外見・年齢・理想・迷い・再婚・お断り。", "start": "obj-shy" },
+    "q4": { "description": "しくみ・お相手：お見合い・男性会員・安全・女性限定・オンライン・お見合いが組めないとき。", "start": "obj-omiai" },
+    "q5": { "description": "Orbitsのこと・決め方：実績・相性・他社比較・家族への相談・イメコンだけ。", "start": "obj-track" },
+    "end": { "description": "結び：お礼と連絡先。", "start": "closing" }
+  },
+  "faces": {
+    "shippori-mincho": { "family": "Shippori Mincho", "href": "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" },
+    "zen-kaku-gothic-new": { "family": "Zen Kaku Gothic New", "href": "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" }
+  },
+  "designSystems": []
+}
