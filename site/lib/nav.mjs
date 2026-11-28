@@ -4,6 +4,7 @@ import { DOCS, GROUPS } from "./docs.mjs";
 export const NAV = [
   { label: "はじめに", items: [
     { href: "/", label: "ホーム（全体のまとめ）" },
+    { href: "/service/", label: "事業の内容と料金プラン" },
     { href: "/guide/", label: "経営計画書の読み方・用語集" },
     { href: "/changes/", label: "原案からの変更点" },
   ] },

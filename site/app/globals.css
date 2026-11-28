@@ -244,3 +244,26 @@ h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); line-height: 1.4; margin:
 @media (max-width: 960px) { .shell { padding: 16px 16px 48px; } .topbar__inner { padding: 12px 16px; } }
 @media (max-width: 560px) { .chart-grid, .grid-2 { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1500px) { body { font-size: 16.5px; } }
+
+/* ---------- service / plans ---------- */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.plan__head { padding: 16px 20px; color: #fff; }
+.plan--brand .plan__head { background: var(--brand); }
+.plan--navy .plan__head { background: var(--navy); }
+.plan--sky .plan__head { background: #5b7fb8; }
+.plan__name { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: .08em; }
+.plan__tagline { margin: 2px 0 0; font-size: .9rem; opacity: .95; }
+.plan__body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.plan__prices { margin: 0 0 8px; display: grid; gap: 8px; }
+.plan__prices > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.plan__prices dt { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.plan__prices dd { margin: 0; }
+.plan__prices dd strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.plan__prices dd span { display: block; font-size: .8rem; color: var(--ink-soft); }
+.plan__prices .plan__total { grid-template-columns: minmax(0, 1fr); background: var(--brand-tint); border: 0; border-radius: 10px; padding: 8px 12px; }
+.plan__prices .plan__total dd strong { color: var(--brand-dark); }
+.plan__label { margin: 4px 0 0; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+.plan__list { margin: 0; padding-left: 1.2em; font-size: .92rem; line-height: 1.7; }
+.plan__meta, .plan__for { margin: 4px 0 0; font-size: .9rem; }
+.plan__for { margin-top: auto; padding-top: 10px; color: var(--ink-soft); }

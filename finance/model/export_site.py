@@ -74,10 +74,13 @@ def _prices():
     fund = {k: params[k]["value"] for k in ("own_funds", "loan1_amount", "loan2_amount", "loan1_rate", "loan1_term", "loan1_grace",
                                             "prop_sale_amount", "prop_rent_monthly", "prop_upkeep_annual")}
     fund["prop_sale_date"] = params["prop_sale_date"]["value"].strftime("%Y-%m")
+    service = {"matsu_cap": params["matsu_cap"]["value"], "photo_matsu": params["photo_matsu"]["value"],
+               "mix": {c: params[f"mix_{c}"]["values"][adopted] for c in ("matsu", "take", "ume")},
+               "hours": {c: params[f"hours_{c}"]["value"] for c in ("matsu", "take", "ume")}}
     by_fy = {p["key"]: p for p in A.BY_FY if isinstance(p, dict)}
     fund["capital_in"] = by_fy["capital_in"]["values"][0]
     return {
-        "funding": fund,
+        "funding": fund, "service": service,
         "draft": {k: params[k]["values"][0] for k in keys},
         "adopted": {k: params[k]["values"][adopted] for k in keys},
         "adopted_case": "ABC"[adopted],

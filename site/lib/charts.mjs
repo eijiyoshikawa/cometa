@@ -228,6 +228,16 @@ const modelCharts = () => ({
     }), series: [{ key: "原案", name: "原案", color: "sand" }, { key: "現在の計画", name: "現在の計画（B案）", color: "brand" }],
       refLines: [{ y: 43.3, label: "関西の中央値 約43万円", color: "navy" }] },
   },
+  planTotals: {
+    title: "各コースの1年間の総額と、その内訳",
+    help: "1年間活動して成婚した場合にお客様が払う総額を、入会時の費用・月会費12ヶ月分・成婚料に分けたものです。点線は関西のIBJ加盟店の中央値（約43万円）。竹は相場の近く、松は外見のフルサポート込みの上の価格帯、梅は相場より安い位置にあります。",
+    source: "財務モデル『前提条件』（B案・税込）・調査02（関西53社）",
+    config: { kind: "xy", x: "c", unit: "man", height: 320, data: [["松", "matsu"], ["竹", "take"], ["梅", "ume"]].map(([c, key]) => {
+      const p = model.prices.adopted;
+      return { c, 入会時の費用: toMan(p[`join_${key}`]), 月会費12ヶ月: toMan(p[`monthly_${key}`] * 12), 成婚料: toMan(p[`seikon_${key}`]) };
+    }), series: [{ key: "入会時の費用", name: "入会時の費用", color: "sky", stack: "t" }, { key: "月会費12ヶ月", name: "月会費12ヶ月分", color: "navy", stack: "t" }, { key: "成婚料", name: "成婚料", color: "brand", stack: "t" }],
+      refLines: [{ y: 43.3, label: "関西の中央値 約43万円", color: "gold" }] },
+  },
   priceComponents: {
     title: "総額の中身（何にいくら払うか）",
     help: "1年間の総額を「入会時の費用」「月会費12ヶ月分」「成婚料」に分けたものです。原案は入会時の費用が大きく、現在の計画は月会費と成婚料の割合が増えています（関西の相場に近い形）。",
