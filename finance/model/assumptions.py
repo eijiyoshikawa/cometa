@@ -33,7 +33,7 @@ PARAMS = [
     dict(key="monthly_take", label="月会費 竹", unit="円/月", sel="price",
          values=[10000, 12100, 12000], src=SRC_DRAFT + "／C: 関西中央値12,000", key_cell=True),
     dict(key="monthly_ume", label="月会費 梅", unit="円/月", sel="price",
-         values=[5000, 7700, 8800], src=SRC_DRAFT, key_cell=True),
+         values=[5000, 4950, 8800], src=SRC_DRAFT + "／B: 代表決定 2026-11-28 税抜4,500円＝税込4,950円（当初案7,700円から変更）", key_cell=True),
     dict(key="seikon_matsu", label="成婚料 松", unit="円", sel="price",
          values=[200000, 220000, 220000], src=SRC_DRAFT + "／B・C: 関西最頻値220,000（53社中29社）", key_cell=True),
     dict(key="seikon_take", label="成婚料 竹", unit="円", sel="price",
