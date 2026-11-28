@@ -96,6 +96,8 @@ def cases():
         ("成婚率 +20%", _a(scen("seikon_mult", 1.2))),
         ("中途退会率 +30%", _a(scen("churn_mult", 1.3))),
         ("中途退会率 −30%", _a(scen("churn_mult", 0.7))),
+        ("梅の追加申込なし（月10件を超える申込 0件）", _a(lambda ws, reg: _set(ws, reg, "omiai_excess_cnt", value=0))),
+        ("梅の追加申込 1人月1件（5,500円）", _a(lambda ws, reg: _set(ws, reg, "omiai_excess_cnt", value=1.0))),
         ("広告CPA +50%", _a(scen("cpa", 1.5))),
         ("広告CPA −30%", _a(scen("cpa", 0.7))),
         ("構成比 松+10pt（梅−10pt）", mix(0.10)),
