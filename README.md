@@ -11,6 +11,8 @@
 | 会計期間 | 11/1〜10/31 |
 
 ## まず読むもの
+**引き継ぎメモ（作ったもの・決まったこと・残作業・更新手順のまとめ）** → [docs/handoff_2026-11-29.md](docs/handoff_2026-11-29.md)
+
 **代表向けの閲覧サイト**（グラフと、初めての方向けの解説つき）→ https://cometa-orbits-plan.vercel.app/ （ソースは `site/`）
 
 1. **経営指針書（第6期・5ヵ年計画 第6〜10期）** → [plan/management_policy.md](plan/management_policy.md)（印刷用 [docx](plan/management_policy.docx)）
