@@ -146,7 +146,7 @@ export default function Service() {
 
       <section className="section">
         <h2>7. まだ決めていない運用ルール</h2>
-        <p className="section__lead">契約書面・会員規約に書く必要があるため、本格オープン（2027年2月）までに決める項目です。</p>
+        <p className="section__lead">契約書面・会員規約に書く必要があるため、決める項目です（入会の受付は2026年12月16日から）。</p>
         <div className="table-wrap">
           <table className="data-table">
             <thead><tr><th>項目</th><th>決めること</th><th>根拠・参照</th></tr></thead>
