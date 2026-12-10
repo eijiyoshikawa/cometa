@@ -126,7 +126,7 @@ def build_sections(b, sens):
 """
     fp = YEARS[first_profit] if first_profit is not None else "5年以内に黒字化しない"
     s["summary"] = f"""## 結論（先に）
-1. **5年間の営業利益の累計は約{man(sum(op), sign=True)}万円**（{'／'.join(f'{y} {man(v, sign=True)}万' for y, v in zip(YEARS, op))}）。営業黒字は**{fp}**から。投資回収は本格オープンから約{max(0, b.scalar(KPI, 'payback') - 0.25):.1f}年（NPV 5年 {man(b.scalar(KPI, 'npv5'), sign=True)}万円、IRR {pct(b.scalar(KPI, 'irr5'), 0)}）。
+1. **5年間の営業利益の累計は約{man(sum(op), sign=True)}万円**（{'／'.join(f'{y} {man(v, sign=True)}万' for y, v in zip(YEARS, op))}）。営業黒字は**{fp}**から。投資回収は{('本格オープンから約' + format(max(0, b.scalar(KPI, 'payback') - 0.25), '.1f') + '年') if b.scalar(KPI, 'payback') > 0 else '計画の期間内（6年）では回収しない'}（NPV 5年 {man(b.scalar(KPI, 'npv5'), sign=True)}万円、IRR {pct(b.scalar(KPI, 'irr5'), 0)}）。
 2. **最初の山場は役員報酬が始まる2年目**。損益分岐点比率は2年目{pct(bep_ratio[1], 0)}・3年目{pct(bep_ratio[2], 0)}・4年目{pct(bep_ratio[3], 0)}。
 3. **資金**：借入{man(loan)}万円で、2年目以降の現預金の最低は約{man(cash_min_after1)}万円。{'追加調達は不要' if topup <= 0 else f'追加調達が約{man(topup)}万円必要'}。
 4. **会社全体の純資産**（既存の純資産{man(param('existing_net_assets'))}万円【仮】＋Orbitsの累計損益＋売却までの物件の家賃・維持費）は{('、'.join(neg_comp) + 'がマイナス（債務超過）') if neg_comp else '期間中プラス'}。{(f'{recover}に解消する見込み。融資審査では立上り期と役員報酬開始（2年目）による一時的な債務超過として説明が必要' if recover else '5年以内に解消しない') if neg_comp else ''}。
@@ -311,7 +311,7 @@ def build_sections(b, sens):
 | NPV（5年・残存価値なし） | {man(b.scalar(KPI, 'npv5'), sign=True)}万円 |
 | NPV（残存価値込み） | {man(b.scalar(KPI, 'npv_tv'), sign=True)}万円 |
 | IRR（5年） | {pct(b.scalar(KPI, 'irr5'), 0)} |
-| 投資回収期間 | 2026-11から{b.scalar(KPI, 'payback'):.1f}年（本格オープンから約{max(0, b.scalar(KPI, 'payback') - 0.25):.1f}年。0=期間内未回収） |
+| 投資回収期間 | {('2026-11から' + format(b.scalar(KPI, 'payback'), '.1f') + '年（本格オープンから約' + format(max(0, b.scalar(KPI, 'payback') - 0.25), '.1f') + '年）') if b.scalar(KPI, 'payback') > 0 else '計画の期間内（6年）では回収しない'} |
 
 - **評価**: NPV・IRRが割引率を上回れば投資基準を満たす。新規入会が3割下振れした場合のNPVは第10章を参照
 """

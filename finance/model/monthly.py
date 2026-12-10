@@ -167,6 +167,8 @@ def build_pl(wb, reg, ctx):
            lambda i: f"={m('seikon_total', i)}*{a('ibj_seikon_fee')}")
     s.line("c_ibj_omiai", "IBJ お見合い料", "円",
            lambda i: f"={m('billed_total', i)}*{a('ibj_omiai_cnt')}*{a('ibj_omiai_fee')}")
+    s.line("c_ibj_site", "IBJサイト経由の入会の成果報酬", "円",
+           lambda i: f"={m('new_org', i)}*{a('ibj_site_share')}*{a('ibj_site_fee')}")
     s.line("c_photo", "撮影原価（特典）", "円",
            lambda i: f"={m('new_matsu', i)}*{a('photo_matsu')}+{m('new_take', i)}*{a('photo_take')}")
     s.line("c_diag", "診断資料・教材原価", "円", lambda i: f"={m('new_matsu', i)}*{a('diag_material')}")
@@ -177,7 +179,7 @@ def build_pl(wb, reg, ctx):
            lambda i: f"=MAX(0,{s.ref('revenue', i)})*{a('payment_fee_rate')}")
     s.line("c_stress", "ストレス：変動費上乗せ（基準0）", "円",
            lambda i: f"=MAX(0,{s.ref('revenue', i)})*{a('cost_stress')}")
-    cogs_keys = ["c_ibj_reg", "c_ibj_member", "c_ibj_seikon", "c_ibj_omiai", "c_photo", "c_diag",
+    cogs_keys = ["c_ibj_reg", "c_ibj_member", "c_ibj_seikon", "c_ibj_omiai", "c_ibj_site", "c_photo", "c_diag",
                  "c_room", "c_transport", "c_payment", "c_stress"]
     s.line("cogs", "売上原価 合計", "円", lambda i: _sum_rows(s, i, cogs_keys), total=True)
     s.line("gross", "売上総利益（粗利）", "円",
