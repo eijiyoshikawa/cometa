@@ -110,7 +110,7 @@ def cases():
         ("参考：消費税の納付なし（免税だった場合）", taxable),
         ("参考：本則課税のまま（2年目以降も簡易課税を選ばない）", simplified_off),
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
-        ("参考：移動を半減しない（7エリアを巡回・移動0.5h）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.5))),
+        ("参考：移動を半減しない（対面エリアを巡回・移動0.5h）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.5))),
         ("運用：業務委託カウンセラーを2年目から前倒し", contractor_early),
         ("運用：松の対面を月1回→オンライン併用（対面0.5h）",
          _a(lambda ws, reg: _set(ws, reg, "f2f_hours_matsu", value=0.5))),

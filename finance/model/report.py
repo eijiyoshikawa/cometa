@@ -197,7 +197,7 @@ def build_sections(b, sens):
 {row('損益分岐点比率', bep_ratio, fmt=pct)}
 
 - **売上高（S）**: 上表（1年目は本格オープンの2月から9ヶ月分）
-- **変動費（VC）**: IBJ会員費（登録2,200円・活動費825円/月）、松の撮影原価、会場費・交通費（7エリア）、決済手数料
+- **変動費（VC）**: IBJ会員費（登録2,200円・活動費825円/月）、松の撮影原価、会場費・交通費（大阪の対面）、決済手数料
   - 変動費率（VC ÷ S）：約{pct(min(kp('vr')[1:]), 0)}〜{pct(max(kp('vr')), 0)}
 - **限界利益（CM = S － VC）**: 売上の約85%が固定費の回収原資
   - 限界利益率（CM ÷ S）：約{pct(min(kp('cm_rate')), 0)}〜{pct(max(kp('cm_rate')), 0)}
@@ -344,7 +344,7 @@ def _sensitivity_section(sens, loan):
     for label, v in sens.get("conservative", []):
         cons.append(f"| {label} | {man(v['op_sum'], sign=True)} | {man(v['cash_min'])} | {man(v['topup'])} |")
     util = ["| 運用 | 代表の稼働率 2年目 | 代表の稼働率 5年目 | 5年累計営業利益 |", "|------|------:|------:|------:|"]
-    for label, key in (("参考：7エリアを巡回（移動0.5h）", "参考：移動を半減しない（7エリアを巡回・移動0.5h）"),
+    for label, key in (("参考：対面エリアを巡回（移動0.5h）", "参考：移動を半減しない（対面エリアを巡回・移動0.5h）"),
                        ("**現在の計画**（曜日ごとの拠点運用・移動0.25h、代表決定）", "基準（採用シナリオ・採用価格）"),
                        ("＋松の対面を一部オンライン化", "運用：松の対面を月1回→オンライン併用（対面0.5h）"),
                        ("＋業務委託カウンセラーを2年目から前倒し（Gate 1 の判定で実施）", "運用：業務委託カウンセラーを2年目から前倒し")):
@@ -510,8 +510,8 @@ def _tokens(b, sens):
         "comp_min": man(min(comp), sign=True),
         "recover": (YEARS[max(neg) + 1] if neg and max(neg) + 1 < 5 else "5年以内") if neg else "—",
         "cash_min": man(min(an("cash_min")[1:5])), "util2": pct(an("util_peak")[1], 0), "util5": pct(an("util_peak")[4], 0),
-        "util_nohalf2": pct(util_case("参考：移動を半減しない（7エリアを巡回・移動0.5h）", "util2"), 0),
-        "util_nohalf5": pct(util_case("参考：移動を半減しない（7エリアを巡回・移動0.5h）", "util5"), 0),
+        "util_nohalf2": pct(util_case("参考：移動を半減しない（対面エリアを巡回・移動0.5h）", "util2"), 0),
+        "util_nohalf5": pct(util_case("参考：移動を半減しない（対面エリアを巡回・移動0.5h）", "util5"), 0),
         "util_contract2": pct(util_case("運用：業務委託カウンセラーを2年目から前倒し", "util2"), 0),
         "op_contract": man(util_case("運用：業務委託カウンセラーを2年目から前倒し", "op_sum"), sign=True),
         "jfc_fixed_m2": man(fixed_m2, digits=1), "jfc_fixed6": man(jfc_fixed6), "jfc_ads": man(jfc_ads),
