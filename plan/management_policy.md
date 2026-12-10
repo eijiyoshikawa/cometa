@@ -6,7 +6,7 @@
 | 事業 | 女性限定 婚活サロン **Orbits**（IBJ加盟の結婚相談所＋イメージコンサルティング） |
 | 代表 | 代表取締役 吉川 三優 |
 | 状態 | 理念・10年ビジョン・方針は**代表確認済み**（2026-11-26）。末尾「代表の決定事項」参照 |
-| 作成 | CEO Agent（理念・ビジョン）／Strategist（方針）／Finance（計画数値）— 数値は財務モデルから自動反映（2026-12-09） |
+| 作成 | CEO Agent（理念・ビジョン）／Strategist（方針）／Finance（計画数値）— 数値は財務モデルから自動反映（2026-12-10） |
 | 根拠 | `analysis/business_frameworks.md`（17フレームワーク）・`analysis/financial_analysis.md`（財務分析10）・`finance/orbits_financial_model.xlsx` |
 
 ---

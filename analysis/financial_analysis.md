@@ -1,4 +1,4 @@
-# 財務分析10 — 女性限定 婚活サロン Orbits（自動生成・2026-12-09）
+# 財務分析10 — 女性限定 婚活サロン Orbits（自動生成・2026-12-10）
 
 > このファイルは `finance/model/report.py` が財務モデルから自動生成しています。直接編集せず、前提（`finance/model/assumptions.py`）を変えてから
 > `python3 build_model.py && python3 sensitivity.py && python3 report.py` を実行してください。
