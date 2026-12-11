@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits 三つ折りパンフレット</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;700&display=swap">
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --accent:#a44d62; --accent-dark:#84384b; --ink:#303130; --muted:#675f5b;
+  --beige:#f5ece0; --beige-deep:#d9b8ae; --beige-soft:#efe2d6; --line:#647c5f; --paper:#fffdfa;
+  --serif:"Shippori Mincho B1",serif; --sans:"Noto Sans JP",sans-serif; --en:"Bodoni Moda",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:var(--sans);color:var(--ink);font-size:7.6pt;line-height:1.7;letter-spacing:.03em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:297mm;height:210mm;display:grid;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.sheet.out{grid-template-columns:100mm 100mm 97mm}
+.sheet.in{grid-template-columns:97mm 100mm 100mm}
+.panel{position:relative;overflow:hidden;padding:11mm 8mm 9mm}
+img{display:block}
+.en{font-family:var(--en);font-style:italic;color:var(--accent);font-size:15pt;letter-spacing:.04em;line-height:1}
+.h{font-family:var(--serif);font-weight:700;font-size:12.5pt;letter-spacing:.12em;line-height:1.5;margin-top:1.8mm}
+.rule{width:9mm;height:.35mm;background:var(--accent);margin:3mm 0 4mm}
+.note{font-size:6.2pt;line-height:1.6;color:var(--muted);letter-spacing:.02em}
+.imgnote{position:absolute;font-size:5.6pt;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.5)}
+.star{color:var(--accent)}
+
+/* ===== 表紙 ===== */
+.cover{padding:0;background:var(--beige)}
+.cover .frame{position:absolute;left:9mm;right:9mm;top:12mm;bottom:22mm;border:.3mm solid var(--beige-deep);border-radius:41mm 41mm 0 0}
+.cover .frame:before{content:"";position:absolute;left:2mm;right:2mm;top:2mm;bottom:2mm;border:.2mm solid var(--beige-deep);border-radius:39mm 39mm 0 0;opacity:.7}
+.cover .center{position:absolute;left:0;right:0;top:62mm;text-align:center}
+.cover .kicker{font-family:var(--serif);font-size:8.6pt;letter-spacing:.36em;color:var(--accent-dark)}
+.cover .logo{width:68mm;margin:6mm auto 0}
+.cover .ruby{font-family:var(--serif);font-size:7.2pt;letter-spacing:.6em;color:var(--muted);margin-top:2.4mm}
+.cover .orn{width:14mm;height:.3mm;background:var(--accent);margin:13mm auto 0}
+.cover .catch{margin-top:11mm;text-align:center;font-family:var(--serif);font-weight:700;font-size:12.5pt;letter-spacing:.16em;line-height:1.9}
+.cover .catch em{font-style:normal;color:var(--accent);font-size:14.5pt}
+.cover .ibjtag{position:absolute;left:50%;bottom:28mm;transform:translateX(-50%);background:var(--paper);color:var(--accent-dark);font-family:var(--serif);font-weight:700;font-size:7pt;letter-spacing:.16em;padding:1.1mm 4mm;border-radius:10mm;white-space:nowrap}
+.cover .foot{position:absolute;left:0;right:0;bottom:9mm;text-align:center;font-size:6.6pt;letter-spacing:.1em;color:var(--muted)}
+.cover .foot b{font-weight:500;color:var(--ink)}
+
+/* ===== 裏表紙 ===== */
+.back{background:var(--paper)}
+.flow{margin-top:1mm;position:relative}
+.flow:before{content:"";position:absolute;left:3.4mm;top:4mm;bottom:5mm;width:.25mm;background:var(--beige-deep)}
+.step{display:grid;grid-template-columns:7mm 1fr;gap:3mm;margin-bottom:2.6mm;position:relative}
+.step .n{width:7mm;height:7mm;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--en);font-size:8.5pt;display:flex;align-items:center;justify-content:center}
+.step .t{font-family:var(--serif);font-weight:700;font-size:8.4pt;letter-spacing:.08em;line-height:1.4;padding-top:.6mm}
+.step .d{font-size:6.6pt;line-height:1.6;color:var(--ink);margin-top:.4mm}
+.contact{position:absolute;left:0;right:0;bottom:0;background:var(--beige);padding:6mm 8mm 7mm}
+.contact .row{display:grid;grid-template-columns:21mm 1fr;gap:4mm;align-items:center}
+.qr{background:#fff;padding:1.6mm;border-radius:1.5mm}
+.qr img{width:100%}
+.contact .lead{font-family:var(--serif);font-weight:700;font-size:8.6pt;letter-spacing:.08em;line-height:1.5}
+.contact .sub{font-size:6.4pt;line-height:1.6;margin-top:1mm}
+.contact .btn{display:inline-block;margin-top:1.6mm;background:var(--line);color:#fff;font-weight:700;font-size:6.8pt;letter-spacing:.1em;padding:.7mm 3.4mm;border-radius:10mm}
+.contact dl{display:grid;grid-template-columns:15mm 1fr;row-gap:.6mm;margin-top:4mm;font-size:6.3pt;line-height:1.55;border-top:.25mm solid var(--beige-deep);padding-top:3mm}
+.contact dt{color:var(--accent-dark);font-weight:700}
+.contact .ibj{display:flex;align-items:center;gap:3mm;margin-top:3mm}
+.contact .ibj img{width:30mm;background:#fff;border-radius:1mm;padding:1mm 1.4mm}
+.contact .logo{width:24mm;margin-left:auto}
+.staff{margin-top:3mm;border:.25mm dashed var(--beige-deep);border-radius:1.5mm;padding:1.8mm 3mm;font-size:6.2pt;color:var(--muted);height:11mm}
+
+/* ===== 折込面（特長） ===== */
+.feat{background:var(--paper);display:flex;flex-direction:column}
+.feat .items{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:6mm}
+.fitem{display:grid;grid-template-columns:27mm 1fr;gap:3.6mm;align-items:start}
+.fitem .ph{width:27mm;height:27mm;border-radius:50%;overflow:hidden}
+.fitem .ph img{width:100%;height:100%;object-fit:cover}
+.fitem .no{font-family:var(--en);color:var(--accent);font-size:8pt;letter-spacing:.1em}
+.fitem .t{font-family:var(--serif);font-weight:700;font-size:9.4pt;letter-spacing:.06em;line-height:1.45;margin:.4mm 0 1mm}
+.fitem .d{font-size:7pt;line-height:1.75}
+
+/* ===== 中面 A'：3つのコース ===== */
+.plans{background:var(--beige-soft);padding-left:7mm;padding-right:6mm}
+.card{background:var(--paper);border-radius:2mm;padding:3.6mm 3.6mm 3.6mm;margin-bottom:4.4mm;position:relative;border-top:1.2mm solid var(--accent)}
+.card.take{border-top-color:#b98a5e}
+.card.ume{border-top-color:var(--line)}
+.card .head{display:flex;align-items:baseline;gap:2mm}
+.card .cph{float:right;width:27mm;height:15mm;object-fit:cover;border-radius:1.5mm;margin:0 0 1mm 2.5mm}
+.card .price{clear:both}
+.card .name{font-family:var(--serif);font-weight:700;font-size:11pt;letter-spacing:.12em}
+.card .cen{font-family:var(--en);font-style:italic;font-size:7.4pt;color:var(--muted)}
+.card .catch{font-size:6.4pt;color:var(--accent-dark);font-weight:500;margin-top:.2mm;line-height:1.4}
+.card.take .catch{color:#7c5a37}.card.ume .catch{color:#4f634b}
+.price{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin-top:1.8mm;border-top:.25mm solid var(--beige-deep);border-bottom:.25mm solid var(--beige-deep)}
+.price div{padding:1.2mm 0 1mm;text-align:center}
+.price div+div{border-left:.25mm solid var(--beige-deep)}
+.price small{display:block;font-size:5.6pt;color:var(--muted);letter-spacing:.06em;line-height:1.3}
+.price b{font-family:var(--en);font-size:11pt;font-weight:600;letter-spacing:.02em;line-height:1.2}
+.price b span{font-family:var(--sans);font-size:5.8pt;font-weight:500;margin-left:.3mm}
+.conds{margin-top:2mm;font-size:6.2pt;line-height:1.55}
+.conds li{list-style:none;display:grid;grid-template-columns:12mm 1fr}
+.conds li i{font-style:normal;color:var(--muted)}
+.card .yr{margin-top:1.4mm;font-size:6pt;color:var(--muted)}
+.card .yr b{color:var(--ink);font-weight:700;font-size:6.8pt}
+
+/* ===== 中面 B'：サポート比較 ===== */
+.support{background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:6.2pt;line-height:1.45;margin-top:1mm}
+th,td{border-bottom:.25mm solid var(--beige-soft);padding:1.05mm .8mm;vertical-align:middle}
+thead th{font-family:var(--serif);font-weight:700;font-size:7.6pt;letter-spacing:.1em;border-bottom:.4mm solid var(--accent);padding-bottom:1.2mm}
+thead th.matsu{color:var(--accent)} thead th.take{color:#7c5a37} thead th.ume{color:#4f634b}
+tbody th{text-align:left;font-weight:500;width:31mm;letter-spacing:0}
+td{text-align:center;width:19mm}
+td.y{color:var(--accent);font-size:8pt;line-height:1}
+td.n{color:#b9aea7}
+td.s{font-size:5.6pt;line-height:1.4;text-align:left}
+.fee-box{margin-top:3.6mm;background:var(--beige);border-radius:2mm;padding:3mm 3.6mm}
+.fee-box .t{font-family:var(--serif);font-weight:700;font-size:8.2pt;letter-spacing:.1em;margin-bottom:1mm}
+.fee-box ul{list-style:none}
+.fee-box li{font-size:6.1pt;line-height:1.6;padding-left:1em;text-indent:-1em}
+
+.docs{margin-top:3.4mm;border:.25mm solid var(--beige-deep);border-radius:2mm;padding:2.6mm 3.6mm}
+.docs .t{font-family:var(--serif);font-weight:700;font-size:8.2pt;letter-spacing:.1em;margin-bottom:.8mm}
+.docs ul{list-style:none;counter-reset:d}
+.docs li{font-size:6pt;line-height:1.55;padding-left:1.3em;text-indent:-1.3em;counter-increment:d}
+.docs li:before{content:counter(d) ". ";color:var(--accent);font-family:var(--en)}
+/* ===== 中面 C'：想い・代表 ===== */
+.msg{background:var(--beige);display:flex;flex-direction:column;padding-left:9mm;padding-right:9mm}
+.msg .body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.msg .quote{font-family:var(--serif);font-weight:700;font-size:15pt;letter-spacing:.1em;line-height:1.8}
+.msg p{font-family:var(--serif);font-size:8.4pt;line-height:2.05;letter-spacing:.06em;margin-top:3.4mm}
+.msg .prof{display:grid;grid-template-columns:32mm 1fr;gap:5mm;align-items:end}
+.msg .prof .ph{width:32mm;height:41mm;border-radius:16mm 16mm 1.5mm 1.5mm;overflow:hidden;background:#e1c3bb}
+.msg .prof .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.msg .sign{font-family:var(--serif);font-size:6.8pt;letter-spacing:.1em;color:var(--muted);line-height:1.7;padding-bottom:1mm}
+.msg .sign b{display:block;font-size:11pt;color:var(--ink);letter-spacing:.24em;margin-top:.6mm}
+.msg .medals{display:flex;gap:2mm}
+.msg .medal{flex:1;background:var(--paper);border-radius:1.5mm;text-align:center;padding:2.4mm 0 2.2mm}
+.msg .medal .e{font-family:var(--en);font-style:italic;color:var(--accent);font-size:6.4pt;letter-spacing:.1em;line-height:1.2}
+.msg .medal .m{font-family:var(--serif);font-weight:700;font-size:7.2pt;letter-spacing:.06em;line-height:1.4}
+.msg .medal .s{font-size:5.2pt;color:var(--muted);line-height:1.3}
+
+/* 確認用：折り位置 */
+body.guides .sheet:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,transparent calc(var(--f1) - .15mm),rgba(0,140,255,.75) calc(var(--f1) - .15mm),rgba(0,140,255,.75) calc(var(--f1) + .15mm),transparent calc(var(--f1) + .15mm),transparent calc(var(--f2) - .15mm),rgba(0,140,255,.75) calc(var(--f2) - .15mm),rgba(0,140,255,.75) calc(var(--f2) + .15mm),transparent calc(var(--f2) + .15mm))}
+.out{--f1:100mm;--f2:200mm}.in{--f1:97mm;--f2:197mm}
+</style>
+</head>
+<body>
+
+<!-- ============ 外面：表紙 C | 裏表紙 B | 折込面 A ============ -->
+<section class="sheet out">
+  <div class="panel cover">
+    <div class="frame"></div>
+    <div class="center">
+      <div class="kicker">女性限定 婚活サロン</div>
+      <img class="logo" src="img/logo.png" alt="Orbits">
+      <div class="ruby">オービット</div>
+      <div class="orn"></div>
+      <div class="catch">人生の<em>居場所</em>は<br>自分で変えられる</div>
+    </div>
+    <div class="ibjtag">IBJ 正規加盟店</div>
+    <div class="foot"><b>オンライン（全国）</b>　／　<b>大阪</b>（梅田・心斎橋・天王寺）</div>
+  </div>
+
+  <div class="panel back">
+    <div class="en">Flow</div>
+    <div class="h">ご成婚までの流れ</div>
+    <div class="rule"></div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><div><div class="t">無料の事前相談</div><div class="d">オンライン（全国）か、大阪での対面で、30〜60分ほど。いまの状況やお悩みを伺い、コースと料金をご説明します。</div></div></div>
+      <div class="step"><div class="n">2</div><div><div class="t">入会の面談・ご契約</div><div class="d">IBJの登録に必要な書類を確認します。料金・内容・解約のルールを書いた「概要書面」を事前にお渡しし、納得いただいてから契約します。</div></div></div>
+      <div class="step"><div class="n">3</div><div><div class="t">初期パッケージ</div><div class="d">契約書面を受け取った日から8日間は、無条件で解約できます（クーリング・オフ）。この期間のあとに、診断やプロフィール作成などを行います。</div></div></div>
+      <div class="step"><div class="n">4</div><div><div class="t">お見合い・交際</div><div class="d">IBJのシステムでお見合いを申し込みます。日時と場所はカウンセラーがお相手の相談所と調整します。</div></div></div>
+      <div class="step"><div class="n">5</div><div><div class="t">成婚退会</div><div class="d">成婚したら、成婚料をお支払いいただいて退会します。</div></div></div>
+    </div>
+    <div class="contact">
+      <div class="row">
+        <div class="qr"><img src="img/qr-line.svg" alt="公式LINE"></div>
+        <div>
+          <div class="lead">ご相談・ご予約は<br>公式LINEから</div>
+          <div class="sub">無料の事前相談のご予約や、ご質問を受け付けています。</div>
+          <span class="btn">LINE で友だち追加</span>
+        </div>
+      </div>
+      <dl>
+        <dt>Web</dt><dd>orbits-marriage.com</dd>
+        <dt>Instagram</dt><dd>@orbits_marriage</dd>
+        <dt>ご相談</dt><dd>オンライン（全国）／大阪での対面（梅田・心斎橋・天王寺）※予約制</dd>
+        <dt>運営</dt><dd>株式会社Cometa　代表取締役 吉川 三優</dd>
+      </dl>
+      <div class="staff">担当カウンセラー</div>
+      <div class="ibj"><img src="img/ibj-logo.webp" alt="IBJ 正規加盟店"><img class="logo" src="img/logo.png" alt="Orbits"></div>
+    </div>
+  </div>
+
+  <div class="panel feat">
+    <div class="en">Feature</div>
+    <div class="h">Orbitsの特長</div>
+    <div class="rule"></div>
+    <div class="items">
+    <div class="fitem"><div class="ph"><img src="img/consulting.webp" alt=""></div><div><div class="no">01</div><div class="t">外見から、自信を。</div><div class="d">イメージコンサルタントの代表が、顔タイプ・骨格の診断から、プロフィール写真、服選びまで伴走します。サポートの内容は、コースによって違います。</div></div></div>
+    <div class="fitem"><div class="ph"><img src="img/counseling.webp" alt=""></div><div><div class="no">02</div><div class="t">女性だけの、<br>安心できる場所。</div><div class="d">会員もカウンセラーも女性だけです。男性には話しにくいことも、そのまま話せます。</div></div></div>
+    <div class="fitem"><div class="ph"><img src="img/work.webp" alt=""></div><div><div class="no">03</div><div class="t">結婚の“その先”まで。</div><div class="d">交際中に、家事・育児・お金の価値観をすり合わせるワークを行い、一緒に暮らす毎日を見据えます。</div></div></div>
+    <div class="fitem"><div class="ph"><img src="img/network.webp" alt=""></div><div><div class="no">04</div><div class="t">出会いの場は、<br>IBJの全国ネットワーク</div><div class="d">OrbitsはIBJ（日本結婚相談所連盟）の正規加盟店です。IBJに登録している全国の会員にお見合いを申し込めます。IBJの登録会員数は約11.1万人です（男女合計。出典：IBJ 2026/11月時点）。お相手は、このうちの男性会員です。</div></div></div>
+    </div>
+    <div class="note">※写真はイメージです</div>
+  </div>
+</section>
+
+<!-- ============ 中面：A' | B' | C' ============ -->
+<section class="sheet in">
+  <div class="panel plans">
+    <div class="en">Plan</div>
+    <div class="h">3つのコースと料金</div>
+    <div class="rule" style="margin-bottom:3mm"></div>
+
+    <div class="card matsu">
+      <img class="cph" src="img/course-matsu.webp" alt=""><div class="head"><span class="name">松コース</span><span class="cen">Pine</span></div>
+      <div class="catch">90日集中　外見 → 行動変容プログラム</div>
+      <div class="price"><div><small>入会時の費用</small><b>165,000<span>円</span></b></div><div><small>月会費</small><b>16,500<span>円</span></b></div><div><small>成婚料</small><b>220,000<span>円</span></b></div></div>
+      <ul class="conds"><li><i>申込</i>月200件まで</li><li><i>面談</i>月2回（対面またはオンライン）＋お見合いの都度、通話・オンライン面談が可能</li><li><i>定員</i>同時に12名まで</li></ul>
+      <div class="yr">1年活動した場合の目安　<b>約58.3万円</b></div>
+    </div>
+
+    <div class="card take">
+      <img class="cph" src="img/course-take.webp" alt=""><div class="head"><span class="name">竹コース</span><span class="cen">Bamboo</span></div>
+      <div class="catch">外見のポイントを押さえて、着実に</div>
+      <div class="price"><div><small>入会時の費用</small><b>88,000<span>円</span></b></div><div><small>月会費</small><b>12,100<span>円</span></b></div><div><small>成婚料</small><b>220,000<span>円</span></b></div></div>
+      <ul class="conds"><li><i>申込</i>月30件まで</li><li><i>面談</i>月1回のオンライン＋希望に応じて週1回まで</li></ul>
+      <div class="yr">1年活動した場合の目安　<b>約45.3万円</b></div>
+    </div>
+
+    <div class="card ume">
+      <img class="cph" src="img/course-ume.webp" alt=""><div class="head"><span class="name">梅コース</span><span class="cen">Plum</span></div>
+      <div class="catch">オンライン中心で、費用を抑えて</div>
+      <div class="price"><div><small>入会時の費用</small><b>55,000<span>円</span></b></div><div><small>月会費</small><b>4,950<span>円</span></b></div><div><small>成婚料</small><b>220,000<span>円</span></b></div></div>
+      <ul class="conds"><li><i>申込</i>月10件まで（超えた分は1件5,500円）</li></ul>
+      <div class="yr">1年活動した場合の目安　<b>約33.4万円</b></div>
+    </div>
+    <div class="note">※表示はすべて税込です。写真はイメージです。入会時の費用は、登録料33,000円（3コース共通）と初期パッケージの合計です。1年の目安は、入会時の費用＋月会費12ヶ月分＋成婚料です（活動する期間は人によって違います）。</div>
+  </div>
+
+  <div class="panel support">
+    <div class="en">Support</div>
+    <div class="h">コースに含まれるサポート</div>
+    <div class="rule" style="margin-bottom:2mm"></div>
+    <table>
+      <thead><tr><th></th><th class="matsu">松</th><th class="take">竹</th><th class="ume">梅</th></tr></thead>
+      <tbody>
+        <tr><th>入会前の面談</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>プロフィールの添削</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>顔タイプ・骨格の診断</th><td class="s">診断と、服装・メイクのアドバイス資料（PDF）</td><td class="s">診断結果のお伝え</td><td class="n">—</td></tr>
+        <tr><th>プロフィール写真</th><td class="s">プロのヘアメイク付きの撮影1回分（当社負担）</td><td class="s">撮影同行（撮影費は当社負担）</td><td class="s">お客様ご用意</td></tr>
+        <tr><th>買物同行（2時間）</th><td class="y">●</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr><th>IBJ全国の会員への<br>お見合い申込</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>お見合いの日程調整</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>お見合いごとの振り返り</th><td class="y">●</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr><th>お返事の取り次ぎ</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>交際の進め方の相談</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>価値観のワーク（交際中）</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:1mm">● 含まれます　— 含まれません・該当しません</div>
+    <div class="fee-box">
+      <div class="t">料金について</div>
+      <ul>
+        <li>・お見合いのたびにかかる料金はありません（梅コースで月10件を超える申込は、1件5,500円。成立しなかった申込も含みます）。</li>
+        <li>・成婚料は、成婚したときだけいただきます。何をもって成婚とするかはIBJの基準に合わせ、契約の前に書面でご説明します。</li>
+        <li>・竹コースで撮影時にヘアメイクをご希望の場合は、別料金で11,000円です。梅コースの写真の撮影費は、ご自身のご負担です。</li>
+        <li>・ご契約の料金は、契約の前にお渡しする概要書面でご確認ください。</li>
+      </ul>
+    </div>
+    <div class="docs">
+      <div class="t">ご入会時に必要な書類</div>
+      <ul>
+        <li>住民票（3ヶ月以内の原本）</li>
+        <li>独身証明書（3ヶ月以内の原本）</li>
+        <li>最終学歴証明書（短大卒以上・卒業証書のコピーでも可）</li>
+        <li>収入証明書（源泉徴収票・確定申告書のコピー）</li>
+        <li>本人確認書類（運転免許証、パスポート等写真が付いているもの）</li>
+        <li>勤務先が確認できるもの（社員証・健康保険証等などのコピー）資格や免許を有する職業の場合、その証明</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel msg">
+    <div class="en">Message</div>
+    <div class="h">代表からのメッセージ</div>
+    <div class="rule"></div>
+    <div class="body">
+      <div>
+        <div class="quote">見た目が変わると、<br>心が変わる。</div>
+        <p>「今の自分を変えたい」「もっと幸せになりたい」と感じている方と、一緒にその方法を考えたい。</p>
+        <p>Orbitsは、イメージコンサルタントの代表が伴走する、女性限定の婚活サロンです。</p>
+      </div>
+      <div class="prof">
+        <div class="ph"><img src="img/representative.webp" alt="代表 吉川 三優"></div>
+        <div class="sign">Orbits代表<br>イメージコンサルタント<b>吉川 三優</b></div>
+      </div>
+      <div class="medals">
+        <div class="medal"><div class="e">IBJ</div><div class="m">正規加盟店</div><div class="s">全国の会員ネットワーク</div></div>
+        <div class="medal"><div class="e">IMAGE</div><div class="m">印象づくり</div><div class="s">イメージコンサルタント</div></div>
+        <div class="medal"><div class="e">WOMEN</div><div class="m">女性限定</div><div class="s">会員もカウンセラーも女性</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
