@@ -60,9 +60,9 @@ def build_members(wb, reg, ctx):
     s.section("新規入会")
     s.line("new_org", "自然流入（SNS・紹介・IBJ経由）", "人",
            lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('organic_new', s.fy(i))}"
-                     f"*MIN(1,{s.op(i)}/{a('ramp_months')})*{a('new_mult')})", fmt="num1")
+                     f"*MIN(1,{s.op(i)}/{a('ramp_months')})*{a('new_mult')}*{a('new_target')})", fmt="num1")
     s.line("new_ads", "広告経由", "人",
-           lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))}/{a('cpa')})", fmt="num1")
+           lambda i: f"=IF({s.op(i)}=0,0,{ctx.fy('ad_budget', s.fy(i))}/{a('cpa')}*{a('new_target')})", fmt="num1")
     s.line("new_total", "新規入会 合計", "人",
            lambda i: f"={s.ref('new_org', i)}+{s.ref('new_ads', i)}", fmt="num1", total=True)
     want_matsu = lambda i: f"{s.ref('new_total', i)}*{a('mix_matsu')}"  # noqa: E731

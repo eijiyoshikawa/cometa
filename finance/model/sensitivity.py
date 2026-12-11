@@ -112,6 +112,8 @@ def cases():
         ("参考：借入なし（＝必要資金の総額を把握）", _a(lambda ws, reg: _set(ws, reg, "loan1_amount", value=0))),
         ("参考：移動を半減しない（対面エリアを巡回・移動0.5h）", _a(lambda ws, reg: _set(ws, reg, "travel_ratio", value=0.5))),
         ("運用：業務委託カウンセラーを2年目から前倒し", contractor_early),
+        ("参考：目標を置く前の控えめな見込み（新規入会の目標 +15% なし）",
+         _a(lambda ws, reg: _set(ws, reg, "new_target", value=1.0))),
         ("運用：松の対面を月1回→オンライン併用（対面0.5h）",
          _a(lambda ws, reg: _set(ws, reg, "f2f_hours_matsu", value=0.5))),
     ]

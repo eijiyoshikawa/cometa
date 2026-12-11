@@ -63,6 +63,8 @@ PARAMS = [
     dict(key="cpa", label="広告経由1入会あたり獲得単価（CPA）", unit="円", sel="scenario",
          values=[150000, 100000, 70000],
          src="【仮】業界の公開ベンチマークなし（2026-11 検索で未発見）。売上LTVの約1/3を上限に設定", key_cell=True),
+    dict(key="new_target", label="新規入会の目標の倍率（計画の目標。自然流入と広告の両方にかける）", unit="倍", fmt="num2",
+         value=1.15, src="代表決定 2026-12-11：料金と撮影費の負担は変えずに3年目に営業黒字にするため、新規入会の目標を控えめな見込み（1.00）の +15% に置く（analysis/year3_breakeven_2026-12-11.md のA案）。施策＝IBJサイト掲載・代表の発信・紹介制度。1.00 にすると目標を置く前の控えめな見込みに戻る", key_cell=True),
     dict(key="ramp_months", label="立上り期間（自然流入が定常化するまでの月数）", unit="ヶ月", fmt="int",
          value=6, src="【仮】SNS・口コミ・IBJ検索経由の立上り"),
     dict(key="consult_conv", label="無料相談→入会 転換率", unit="%", fmt="pct", sel="scenario",
