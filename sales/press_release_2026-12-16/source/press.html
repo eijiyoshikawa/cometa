@@ -1,0 +1,130 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,600;1,400&display=swap">
+<style>
+:root{--accent:#a44d62;--accent-dark:#84384b;--ink:#303130;--muted:#5f5753;--beige:#f5ece0;--beige-deep:#d9b8ae;--beige-soft:#efe2d6;--paper:#fffdfa;--green:#647c5f;
+--serif:"Shippori Mincho B1",serif;--sans:"Noto Sans JP",sans-serif;--en:"Bodoni Moda",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--sans);color:var(--ink)}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);margin-bottom:20px}
+.en{font-family:var(--en);font-style:italic;color:var(--accent);font-size:52px;letter-spacing:.04em;line-height:1}
+.h{font-family:var(--serif);font-weight:700;font-size:56px;letter-spacing:.12em;margin-top:18px}
+.rule{width:80px;height:4px;background:var(--accent);margin:30px 0 0}
+.head{position:absolute;left:140px;top:110px}
+.logo-s{position:absolute;right:120px;top:110px;width:230px}
+.note{position:absolute;left:140px;bottom:60px;font-size:24px;color:var(--muted);letter-spacing:.03em}
+
+/* main */
+#m{background:url(img/hero.webp) center 40%/cover}
+#m .panel{position:absolute;left:0;top:0;bottom:0;width:1180px;padding:120px 0 0 140px}
+#m .kick{font-family:var(--serif);font-size:34px;letter-spacing:.3em;color:var(--accent-dark)}
+#m .logo{width:560px;margin-top:34px}
+#m .ruby{font-family:var(--serif);font-size:26px;letter-spacing:.6em;color:var(--muted);margin-top:14px}
+#m .catch{font-family:var(--serif);font-weight:700;font-size:50px;letter-spacing:.1em;line-height:1.7;margin-top:58px}
+#m .catch em{font-style:normal;color:var(--accent)}
+#m .open{position:absolute;left:140px;bottom:110px;display:flex;align-items:center;gap:34px}
+#m .date{background:var(--accent);color:#fff;border-radius:110px;width:230px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#m .date b{font-family:var(--en);font-weight:600;font-size:76px;line-height:1}
+#m .date span{font-family:var(--en);font-style:italic;font-size:34px;letter-spacing:.12em;margin-top:6px}
+#m .open p{font-size:32px;line-height:1.7;letter-spacing:.06em;font-weight:500}
+#m .open small{display:block;font-size:24px;color:var(--muted);font-weight:400}
+#m .tags{display:flex;gap:16px;margin-top:20px}
+#m .tags i{font-style:normal;font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.1em;color:var(--accent-dark);background:rgba(255,253,250,.92);border:2px solid var(--beige-deep);padding:8px 22px;border-radius:40px}
+
+/* courses */
+#c{background:var(--beige)}
+.cards{position:absolute;left:140px;right:140px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.card{background:var(--paper);border-radius:18px;padding:40px 44px 36px;border-top:10px solid var(--accent)}
+.card.t{border-top-color:#b0835f}.card.u{border-top-color:var(--green)}
+.card h3{font-family:var(--serif);font-weight:700;font-size:44px;letter-spacing:.2em}
+.card h3 span{font-family:var(--en);font-style:italic;font-weight:400;font-size:28px;color:var(--muted);letter-spacing:.04em;margin-left:14px}
+.card .sub{font-size:24px;color:var(--accent-dark);font-weight:500;margin-top:10px;line-height:1.45}
+.card.t .sub{color:#7d5a3c}.card.u .sub{color:#4c6047}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--beige-soft);padding:12px 0}
+.row:first-of-type{margin-top:18px}
+.row .l{font-size:24px;color:var(--muted)}
+.row .v{font-family:var(--serif);font-weight:700;font-size:46px;letter-spacing:.02em}
+.row .v small{font-size:22px;margin-left:4px}
+.row .v.sm{font-family:var(--sans);font-weight:500;font-size:28px}
+
+/* features */
+#f .grid{position:absolute;left:140px;right:140px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:34px 60px}
+.feat{display:grid;grid-template-columns:100px 1fr;gap:28px;background:var(--beige);border-radius:18px;padding:38px 42px;min-height:250px}
+.feat .no{font-family:var(--en);font-weight:600;font-size:70px;color:var(--accent);line-height:1}
+.feat h3{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:.06em;white-space:nowrap}
+.feat p{font-size:25px;line-height:1.7;margin-top:12px;letter-spacing:.02em}
+
+/* consultation */
+#k{background:var(--beige)}
+#k .wrap{position:absolute;left:140px;right:140px;top:320px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.box{background:var(--paper);border-radius:18px;padding:44px 50px}
+.box h3{font-family:var(--serif);font-weight:700;font-size:38px;letter-spacing:.12em;color:var(--accent-dark);margin-bottom:22px}
+.dl{display:grid;grid-template-columns:150px 1fr;row-gap:20px;font-size:28px;line-height:1.55}
+.dl dt{color:var(--muted);font-size:25px;padding-top:3px}
+.dl dd small{display:block;font-size:23px;color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:22px}
+.st{display:grid;grid-template-columns:70px 1fr;gap:22px;align-items:start}
+.st .n{width:70px;height:70px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--en);font-weight:600;font-size:36px;display:flex;align-items:center;justify-content:center}
+.st b{font-family:var(--serif);font-size:32px;letter-spacing:.08em;display:block;margin-top:2px}
+.st span{font-size:24px;line-height:1.6;color:var(--ink)}
+</style></head><body>
+
+<div class="s" id="m"><div class="panel">
+ <p class="kick">女性限定 婚活サロン</p>
+ <img class="logo" src="img/logo.png" alt="Orbits">
+ <p class="ruby">オービット</p>
+ <p class="catch">イメージコンサルタントの代表が<br><em>外見から</em>伴走する、結婚相談所。</p>
+ <div class="tags"><i>IBJ正規加盟店</i><i>会員もカウンセラーも女性</i></div>
+</div>
+<div class="open"><div class="date"><b>12.16</b><span>OPEN</span></div>
+ <p>2026年12月16日 オープン<small>無料の事前相談の受付を開始／オンライン（全国）・大阪で対面</small></p></div>
+</div>
+
+<div class="s" id="c"><div class="head"><p class="en">Plan</p><p class="h">3つのコースと料金</p><div class="rule"></div></div>
+<img class="logo-s" src="img/logo.png" alt="">
+<div class="cards">
+ <div class="card"><h3>松コース<span>Pine</span></h3><p class="sub">90日集中　外見 → 行動変容プログラム</p>
+  <div class="row"><span class="l">入会時の費用</span><span class="v">165,000<small>円</small></span></div>
+  <div class="row"><span class="l">月会費</span><span class="v">16,500<small>円</small></span></div>
+  <div class="row"><span class="l">成婚料</span><span class="v">220,000<small>円</small></span></div>
+  <div class="row"><span class="l">お見合いの申込</span><span class="v sm">月200件まで</span></div></div>
+ <div class="card t"><h3>竹コース<span>Bamboo</span></h3><p class="sub">外見のポイントを押さえて、着実に</p>
+  <div class="row"><span class="l">入会時の費用</span><span class="v">88,000<small>円</small></span></div>
+  <div class="row"><span class="l">月会費</span><span class="v">12,100<small>円</small></span></div>
+  <div class="row"><span class="l">成婚料</span><span class="v">220,000<small>円</small></span></div>
+  <div class="row"><span class="l">お見合いの申込</span><span class="v sm">月30件まで</span></div></div>
+ <div class="card u"><h3>梅コース<span>Plum</span></h3><p class="sub">オンライン中心で、費用を抑えて</p>
+  <div class="row"><span class="l">入会時の費用</span><span class="v">55,000<small>円</small></span></div>
+  <div class="row"><span class="l">月会費</span><span class="v">4,950<small>円</small></span></div>
+  <div class="row"><span class="l">成婚料</span><span class="v">220,000<small>円</small></span></div>
+  <div class="row"><span class="l">お見合いの申込</span><span class="v sm">月10件まで</span></div></div>
+</div>
+<p class="note">※表示はすべて税込です。入会時の費用は、登録料33,000円（3コース共通）と初期パッケージの合計です。お見合いのたびにかかる料金はありません<br>　（梅コースで月10件を超える申込は1件5,500円）。くわしくは、契約の前にお渡しする概要書面でご確認ください。</p>
+</div>
+
+<div class="s" id="f"><div class="head"><p class="en">Features</p><p class="h">Orbitsの特長</p><div class="rule"></div></div>
+<img class="logo-s" src="img/logo.png" alt="">
+<div class="grid">
+ <div class="feat"><span class="no">01</span><div><h3>外見から、自信を。</h3><p>イメージコンサルタントの代表が、顔タイプ・骨格の診断、プロフィール写真、服選びまで直接アドバイスします。</p></div></div>
+ <div class="feat"><span class="no">02</span><div><h3>女性だけの、安心できる場所。</h3><p>会員もカウンセラーも女性だけ。男性には話しにくいことも、そのまま話せます。</p></div></div>
+ <div class="feat"><span class="no">03</span><div><h3>結婚の“その先”まで。</h3><p>交際中に、家事・育児・お金の価値観をすり合わせるワークを行います。</p></div></div>
+ <div class="feat"><span class="no">04</span><div><h3>IBJの全国ネットワーク。</h3><p>IBJ正規加盟店として、IBJのシステムで全国の会員にお見合いを申し込めます。</p></div></div>
+</div>
+<p class="note">※サポートの内容は、コースによって違います。</p>
+</div>
+
+<div class="s" id="k"><div class="head"><p class="en">Consultation</p><p class="h">無料の事前相談</p><div class="rule"></div></div>
+<img class="logo-s" src="img/logo.png" alt="">
+<div class="wrap">
+ <div class="box"><h3>ご相談の方法</h3><dl class="dl">
+  <dt>オンライン</dt><dd>全国から</dd>
+  <dt>対面</dt><dd>大阪（梅田・心斎橋・天王寺）<small>予約制・10時から</small></dd>
+  <dt>時間</dt><dd>30〜60分ほど</dd>
+  <dt>内容</dt><dd>いまの状況やご希望を伺い、コースと料金をご説明します<small>話を聞くだけでも大丈夫です</small></dd></dl></div>
+ <div class="box"><h3>ご予約の流れ</h3><div class="steps">
+  <div class="st"><span class="n">1</span><div><b>公式LINEを友だち追加</b><span>公式サイトのボタンから</span></div></div>
+  <div class="st"><span class="n">2</span><div><b>ご希望の日時を選ぶ</b><span>この時点では、仮のご予約です</span></div></div>
+  <div class="st"><span class="n">3</span><div><b>12時間以内にお返事</b><span>確定できるかどうかを、LINEでお知らせします</span></div></div></div></div>
+</div>
+<p class="note">※その日に契約をお願いすることはありません。　｜　https://orbits-marriage.com</p>
+</div>
+</body></html>
