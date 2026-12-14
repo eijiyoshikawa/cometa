@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits 名刺（代表取締役）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;700&display=swap">
+<style>
+/* 仕上がり 91×55mm（日本の標準サイズ）＋塗り足し 3mm = 97×61mm */
+@page { size: 97mm 61mm; margin: 0; }
+:root{
+  --accent:#a44d62; --accent-dark:#84384b; --ink:#303130; --muted:#675f5b;
+  --beige:#f5ece0; --beige-deep:#d9b8ae; --beige-soft:#efe2d6; --line:#647c5f; --paper:#fffdfa;
+  --serif:"Shippori Mincho B1",serif; --sans:"Noto Sans JP",sans-serif; --en:"Bodoni Moda",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:97mm;height:61mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.trim{position:absolute;left:3mm;top:3mm;width:91mm;height:55mm;overflow:hidden}
+img{display:block}
+
+/* ===== 表（ロゴ面）：パンフレットの表紙に合わせる ===== */
+.front{background:var(--beige)}
+.front .frame{position:absolute;left:28.5mm;width:34mm;top:6mm;bottom:9.5mm;border:.25mm solid var(--beige-deep);border-radius:17mm 17mm 0 0}
+.front .frame:before{content:"";position:absolute;inset:1.2mm;border:.18mm solid var(--beige-deep);border-radius:15.8mm 15.8mm 0 0;opacity:.7}
+.front .center{position:absolute;left:0;right:0;top:14.5mm;text-align:center}
+.front .kicker{font-family:var(--serif);font-size:5.2pt;letter-spacing:.3em;color:var(--accent-dark)}
+.front .logo{width:27mm;margin:2.6mm auto 0}
+.front .ruby{font-family:var(--serif);font-size:4.4pt;letter-spacing:.55em;color:var(--muted);margin-top:1.2mm;padding-left:.55em}
+.front .orn{width:7mm;height:.22mm;background:var(--accent);margin:3.6mm auto 0}
+.front .catch{margin-top:2.6mm;font-family:var(--serif);font-weight:700;font-size:5.6pt;letter-spacing:.14em;line-height:1.7}
+.front .catch em{font-style:normal;color:var(--accent);font-size:6.4pt}
+.front .ibjtag{position:absolute;left:50%;bottom:4.2mm;transform:translateX(-50%);background:var(--paper);color:var(--accent-dark);font-family:var(--serif);font-weight:700;font-size:4.6pt;letter-spacing:.16em;padding:.7mm 2.8mm;border-radius:6mm;white-space:nowrap}
+
+/* ===== 裏（代表の面）：パンフレットの「想い・代表」の面に合わせる ===== */
+.back{background:var(--paper)}
+.back .band{position:absolute;left:0;top:0;bottom:0;width:33mm;background:var(--beige)}
+.back .ph{position:absolute;left:7.25mm;top:5.5mm;width:18.5mm;height:24mm;border-radius:9.25mm 9.25mm 1.2mm 1.2mm;overflow:hidden;background:#e1c3bb}
+.back .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.back .ph.empty{background:repeating-linear-gradient(135deg,#e7cfc7 0 2mm,#e1c3bb 2mm 4mm);display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.4pt;line-height:1.5;color:#fff;letter-spacing:.06em}
+.back .qr{position:absolute;left:10.5mm;bottom:4.6mm;width:12mm;text-align:center}
+.back .qr .box{background:#fff;padding:.9mm;border-radius:.8mm}
+.back .qr img{width:100%}
+.back .qr .cap{font-size:3.8pt;color:var(--line);font-weight:700;letter-spacing:.08em;margin-top:.7mm;white-space:nowrap}
+.back .info{position:absolute;left:38mm;right:6mm;top:7mm;bottom:5.2mm;display:flex;flex-direction:column}
+.back .logo{width:17mm}
+.back .co{font-size:4.6pt;letter-spacing:.1em;color:var(--muted);margin-top:1.6mm}
+.back .role{margin-top:4.2mm;font-family:var(--serif);font-size:5pt;letter-spacing:.12em;color:var(--accent-dark);line-height:1.6}
+.back .name{font-family:var(--serif);font-weight:700;font-size:12pt;letter-spacing:.3em;line-height:1.3;margin-top:.4mm}
+.back .rule{width:6mm;height:.22mm;background:var(--accent);margin:2.4mm 0 2.2mm}
+.back dl{display:grid;grid-template-columns:11.5mm 1fr;row-gap:.35mm;font-size:4.6pt;line-height:1.55;letter-spacing:.02em;margin-top:auto}
+.back dt{font-family:var(--en);font-style:italic;color:var(--accent);letter-spacing:.04em}
+.back dd{color:var(--ink)}
+.back .tag{position:absolute;right:6mm;top:7mm;font-family:var(--en);font-style:italic;font-size:5pt;color:var(--accent);letter-spacing:.06em}
+
+/* 確認用：仕上がり線 */
+body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
+</style>
+</head>
+<body>
+
+<!-- ============ 表：ロゴ面 ============ -->
+<section class="sheet front">
+  <div class="trim">
+    <div class="frame"></div>
+    <div class="center">
+      <div class="kicker">女性限定 婚活サロン</div>
+      <img class="logo" src="img/logo.png" alt="Orbits">
+      <div class="ruby">オービット</div>
+      <div class="orn"></div>
+      <div class="catch">人生の<em>居場所</em>は<br>自分で変えられる</div>
+    </div>
+    <div class="ibjtag">IBJ 正規加盟店</div>
+  </div>
+</section>
+
+<!-- ============ 裏：代表の面 ============ -->
+<section class="sheet back">
+  <div class="band" style="width:36mm"></div>
+  <div class="trim">
+    <div class="band"></div>
+    <!-- 代表の写真：新しい写真が届いたら img/representative-card.webp を置き、下の div を <div class="ph"><img src="img/representative-card.webp" alt="吉川 三優"></div> に替える -->
+    <div class="ph empty">代表の写真<br>（差し替え予定）</div>
+    <div class="qr"><div class="box"><img src="img/qr-line.svg" alt="公式LINE"></div><div class="cap">公式LINE</div></div>
+    <div class="info">
+      <img class="logo" src="img/logo.png" alt="Orbits">
+      <div class="co">女性限定 婚活サロン ／ 株式会社Cometa</div>
+      <div class="role">代表取締役<br>イメージコンサルタント</div>
+      <div class="name">吉川 三優</div>
+      <div class="rule"></div>
+      <dl>
+        <dt>Mail</dt><dd>info@orbits-marriage.com</dd>
+        <dt>Web</dt><dd>orbits-marriage.com</dd>
+        <dt>Instagram</dt><dd>@orbits_marriage</dd>
+        <dt>Salon</dt><dd>オンライン（全国）／大阪（予約制）</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
