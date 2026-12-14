@@ -357,7 +357,7 @@ function researchCharts() {
     },
     imageconPrices: {
       title: "イメージコンサルティングの市場価格", source: "調査05（各サロンの公開価格）",
-      help: "顔タイプ・骨格診断などの単体サービスの価格（万円）です。Orbits の松の初期プロデュース（13.2万円）は、診断・撮影・買物同行2時間・カメラマン選択をまとめた内容で、単体で買うより割安感を出せる設計です。",
+      help: "顔タイプ・骨格診断などの単体サービスの価格（万円）です。Orbits の松の初期プロデュース（9.9万円）は、診断・撮影・買物同行2時間・カメラマン選択をまとめた内容で、単体で買うより割安感を出せる設計です。",
       config: { kind: "hbar", x: "label", unit: "man", labelWidth: 260, data: imagecon, series: [{ key: "価格", name: "価格", color: "sky" }] },
     },
     criteria: {

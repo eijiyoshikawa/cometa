@@ -23,7 +23,7 @@ PARAMS = [
 
     ("section", "1. 価格（税込・円）A=代表原案／B=推奨たたき台（入会金を登録料＋明細化した初期パッケージに分解）／C=関西中央値準拠"),
     dict(key="join_matsu", label="初期費用 松（入会金＋初期パッケージ）", unit="円", sel="price",
-         values=[200000, 165000, 110000], src=SRC_DRAFT + "／B: 登録料3.3万＋初期プロデュース13.2万（02_competitors 空白帯 50〜70万）／C: 関西Q3", key_cell=True),
+         values=[200000, 132000, 110000], src=SRC_DRAFT + "／B: 登録料3.3万＋初期プロデュース9.9万（代表決定 2026-12-14：松の入会時の費用を税別12万円＝税込13.2万円に。当初は初期プロデュース13.2万・合計16.5万）／C: 関西Q3", key_cell=True),
     dict(key="join_take", label="初期費用 竹", unit="円", sel="price",
          values=[100000, 88000, 77000], src=SRC_DRAFT + "／B: 登録料3.3万＋初期サポート5.5万／C: 関西中央値7.7万", key_cell=True),
     dict(key="join_ume", label="初期費用 梅", unit="円", sel="price",
