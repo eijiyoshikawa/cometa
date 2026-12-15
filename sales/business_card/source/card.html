@@ -51,6 +51,12 @@ img{display:block}
 .back .contact dt{font-family:var(--en);font-style:italic;color:var(--accent);letter-spacing:.04em}
 .back .contact dd{color:var(--ink);white-space:nowrap}
 
+/* ===== 表の別案：大理石（?front=marble-arch 窓あり／?front=marble 窓なし） ===== */
+body.marble .front,body.marble-arch .front{background:#f6efe7 url(img/marble.webp) center/cover no-repeat}
+body.marble-arch .front .frame{background:rgba(255,253,250,.86);border-color:#cfa79c;box-shadow:0 0 0 .5mm rgba(255,253,250,.35)}
+body.marble .front .frame{display:none}
+body.marble .front .trim:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34mm 24mm at 50% 50%,rgba(255,253,250,.78),rgba(255,253,250,0))}
+
 /* 確認用：仕上がり線 */
 body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
 </style>
@@ -97,5 +103,6 @@ body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
   </div>
 </section>
 
+<script>(function(){var v=new URLSearchParams(location.search).get("front");if(v==="marble"||v==="marble-arch")document.body.classList.add(v);})();</script>
 </body>
 </html>

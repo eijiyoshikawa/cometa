@@ -9,3 +9,7 @@
 - `img/qr-web.svg` は https://orbits-marriage.com/ の QR（誤り訂正 M）。
 - 電話番号は載せていない（公開しない決まり。名刺に載せるかは代表が決める）。住所も未記載。
 - `img/` はパンフレットからの写し（ロゴ・公式LINEのQR）。Web の QR はここで作成。
+- 表面の別案（2026-12-15・代表の依頼）：ベージュ系の大理石の背景。`img/marble.webp` は手元で作った模様（写真素材ではない）。
+  - `card.html?front=marble-arch` … 窓（アーチ）あり → `Orbits名刺_表_大理石_窓あり.png`／`Orbits名刺_代表_入稿用_大理石_窓あり（塗り足し3mm）.pdf`
+  - `card.html?front=marble` … 窓なし → `Orbits名刺_表_大理石_窓なし.png`／`Orbits名刺_代表_入稿用_大理石_窓なし（塗り足し3mm）.pdf`
+  - 書き出しは、card.html をこの2つの指定で開いて、同じ手順で PDF と表面の PNG を撮る。裏面はどの案も共通。
