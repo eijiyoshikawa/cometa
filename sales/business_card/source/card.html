@@ -21,16 +21,15 @@ img{display:block}
 
 /* ===== 表（ロゴ面）：パンフレットの表紙に合わせる ===== */
 .front{background:var(--beige)}
-.front .frame{position:absolute;left:28.5mm;width:34mm;top:6mm;bottom:9.5mm;border:.25mm solid var(--beige-deep);border-radius:17mm 17mm 0 0}
+.front .frame{position:absolute;left:28.5mm;width:34mm;top:7.5mm;bottom:7.5mm;border:.25mm solid var(--beige-deep);border-radius:17mm 17mm 0 0}
 .front .frame:before{content:"";position:absolute;inset:1.2mm;border:.18mm solid var(--beige-deep);border-radius:15.8mm 15.8mm 0 0;opacity:.7}
-.front .center{position:absolute;left:0;right:0;top:14.5mm;text-align:center}
+.front .center{position:absolute;left:0;right:0;top:16mm;text-align:center}
 .front .kicker{font-family:var(--serif);font-size:5.2pt;letter-spacing:.3em;color:var(--accent-dark)}
 .front .logo{width:27mm;margin:2.6mm auto 0}
 .front .ruby{font-family:var(--serif);font-size:4.4pt;letter-spacing:.55em;color:var(--muted);margin-top:1.2mm;padding-left:.55em}
 .front .orn{width:7mm;height:.22mm;background:var(--accent);margin:3.6mm auto 0}
 .front .catch{margin-top:2.6mm;font-family:var(--serif);font-weight:700;font-size:5.6pt;letter-spacing:.14em;line-height:1.7}
 .front .catch em{font-style:normal;color:var(--accent);font-size:6.4pt}
-.front .ibjtag{position:absolute;left:50%;bottom:4.2mm;transform:translateX(-50%);background:var(--paper);color:var(--accent-dark);font-family:var(--serif);font-weight:700;font-size:4.6pt;letter-spacing:.16em;padding:.7mm 2.8mm;border-radius:6mm;white-space:nowrap}
 
 /* ===== 裏（代表の面）：パンフレットの「想い・代表」の面に合わせる ===== */
 .back{background:var(--paper)}
@@ -70,7 +69,6 @@ body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
       <div class="orn"></div>
       <div class="catch">人生の<em>居場所</em>は<br>自分で変えられる</div>
     </div>
-    <div class="ibjtag">IBJ 正規加盟店</div>
   </div>
 </section>
 
@@ -79,8 +77,7 @@ body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
   <div class="band" style="width:36mm"></div>
   <div class="trim">
     <div class="band"></div>
-    <!-- 代表の写真：新しい写真が届いたら img/representative-card.webp を置き、下の div を <div class="ph"><img src="img/representative-card.webp" alt="吉川 三優"></div> に替える -->
-    <div class="ph empty">代表の写真<br>（差し替え予定）</div>
+    <div class="ph"><img src="img/representative-card.webp" alt="吉川 三優"></div>
     <div class="qr"><div class="box"><img src="img/qr-line.svg" alt="公式LINE"></div><div class="cap">公式LINE</div></div>
     <div class="info">
       <img class="logo" src="img/logo.png" alt="Orbits">
