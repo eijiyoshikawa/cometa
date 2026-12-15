@@ -34,23 +34,22 @@ img{display:block}
 /* ===== 裏（代表の面）：パンフレットの「想い・代表」の面に合わせる ===== */
 .back{background:var(--paper)}
 .back .band{position:absolute;left:0;top:0;bottom:0;width:33mm;background:var(--beige)}
-.back .ph{position:absolute;left:7.25mm;top:5.5mm;width:18.5mm;height:24mm;border-radius:9.25mm 9.25mm 1.2mm 1.2mm;overflow:hidden;background:#e1c3bb}
+.back .ph{position:absolute;left:6.5mm;top:4.8mm;width:20mm;height:26.5mm;border-radius:10mm 10mm 1.2mm 1.2mm;overflow:hidden;background:#e1c3bb}
 .back .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.back .ph.empty{background:repeating-linear-gradient(135deg,#e7cfc7 0 2mm,#e1c3bb 2mm 4mm);display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.4pt;line-height:1.5;color:#fff;letter-spacing:.06em}
-.back .qr{position:absolute;left:10.5mm;bottom:4.6mm;width:12mm;text-align:center}
+.back .qrs{position:absolute;left:4.5mm;bottom:4.2mm;display:flex;gap:2mm}
+.back .qr{width:11.5mm;text-align:center}
 .back .qr .box{background:#fff;padding:.9mm;border-radius:.8mm}
 .back .qr img{width:100%}
 .back .qr .cap{font-size:3.8pt;color:var(--line);font-weight:700;letter-spacing:.08em;margin-top:.7mm;white-space:nowrap}
-.back .info{position:absolute;left:38mm;right:6mm;top:7mm;bottom:5.2mm;display:flex;flex-direction:column}
-.back .logo{width:17mm}
-.back .co{font-size:4.6pt;letter-spacing:.1em;color:var(--muted);margin-top:1.6mm}
-.back .role{margin-top:4.2mm;font-family:var(--serif);font-size:5pt;letter-spacing:.12em;color:var(--accent-dark);line-height:1.6}
-.back .name{font-family:var(--serif);font-weight:700;font-size:12pt;letter-spacing:.3em;line-height:1.3;margin-top:.4mm}
-.back .rule{width:6mm;height:.22mm;background:var(--accent);margin:2.4mm 0 2.2mm}
-.back dl{display:grid;grid-template-columns:11.5mm 1fr;row-gap:.35mm;font-size:4.6pt;line-height:1.55;letter-spacing:.02em;margin-top:auto}
-.back dt{font-family:var(--en);font-style:italic;color:var(--accent);letter-spacing:.04em}
-.back dd{color:var(--ink)}
-.back .tag{position:absolute;right:6mm;top:7mm;font-family:var(--en);font-style:italic;font-size:5pt;color:var(--accent);letter-spacing:.06em}
+.back .info{position:absolute;left:38mm;right:5mm;top:6.6mm;bottom:5mm;display:flex;flex-direction:column}
+.back .logo{width:16mm}
+.back .role{margin-top:3.4mm;font-family:var(--serif);font-size:5pt;letter-spacing:.1em;color:var(--accent-dark);line-height:1.7;white-space:nowrap}
+.back .name{font-family:var(--serif);font-weight:700;font-size:12pt;letter-spacing:.3em;line-height:1.3;margin-top:.8mm}
+.back .roman{font-family:var(--en);font-style:italic;font-size:5pt;color:var(--muted);letter-spacing:.08em;margin-top:.3mm}
+.back .rule{width:6mm;height:.22mm;background:var(--accent);margin:2.2mm 0 0}
+.back .svc{margin-top:auto}
+.back .svc dt{font-family:var(--en);font-style:italic;color:var(--accent);font-size:4.6pt;letter-spacing:.04em;margin-bottom:.5mm}
+.back .svc dd{font-size:4.6pt;line-height:1.7;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
 
 /* 確認用：仕上がり線 */
 body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
@@ -78,18 +77,21 @@ body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
   <div class="trim">
     <div class="band"></div>
     <div class="ph"><img src="img/representative-card.webp" alt="吉川 三優"></div>
-    <div class="qr"><div class="box"><img src="img/qr-line.svg" alt="公式LINE"></div><div class="cap">公式LINE</div></div>
+    <div class="qrs">
+      <div class="qr"><div class="box"><img src="img/qr-web.svg" alt="Web"></div><div class="cap">Web</div></div>
+      <div class="qr"><div class="box"><img src="img/qr-line.svg" alt="公式LINE"></div><div class="cap">公式LINE</div></div>
+    </div>
     <div class="info">
       <img class="logo" src="img/logo.png" alt="Orbits">
-      <div class="co">女性限定 婚活サロン ／ 株式会社Cometa</div>
-      <div class="role">代表取締役<br>イメージコンサルタント</div>
+      <div class="role">(株)Cometa 代表取締役<br>婚活サロン Orbits 代表カウンセラー</div>
       <div class="name">吉川 三優</div>
+      <div class="roman">Miyu Yoshikawa</div>
       <div class="rule"></div>
-      <dl>
-        <dt>Mail</dt><dd>info@orbits-marriage.com</dd>
-        <dt>Web</dt><dd>orbits-marriage.com</dd>
-        <dt>Instagram</dt><dd>@orbits_marriage</dd>
-        <dt>Salon</dt><dd>オンライン（全国）／大阪（予約制）</dd>
+      <dl class="svc">
+        <dt>Service</dt>
+        <dd>顔タイプ診断 ／ 骨格診断</dd>
+        <dd>16タイプパーソナルカラー診断</dd>
+        <dd>ショッピング同行</dd>
       </dl>
     </div>
   </div>
