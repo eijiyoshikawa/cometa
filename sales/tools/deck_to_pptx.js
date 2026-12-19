@@ -93,6 +93,12 @@ function extract() {
     if (cs.display === 'none' || el.tagName === 'ASIDE') return;
     const tag = el.tagName.toUpperCase();
     if (tag === 'SVG') { el.setAttribute('data-cap', String(items.length)); items.push({ type: 'svg', ...box(el), cap: items.length }); return; }
+    if (tag === 'IMG') {
+      const op = cs.objectPosition.split(' ').map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : 0.5));
+      items.push({ type: 'img', src: el.getAttribute('src'), alt: el.getAttribute('alt') || '', ...box(el), pos: op,
+        radii: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => num(cs[`border${k}Radius`])) });
+      return;
+    }
     if (tag === 'X-ICON') { items.push({ type: 'icon', name: el.getAttribute('name'), color: hex(cs.color).hex, ...box(el) }); return; }
     if (tag === 'X-SHAPE') { items.push({ type: 'arrow', fill: hex(cs.backgroundColor).hex, ...box(el) }); return; }
     if (tag === 'TABLE') {
@@ -129,6 +135,28 @@ async function iconPng(name, color) {
   const svg = RDS.renderToStaticMarkup(React.createElement(Icon, { size: 256, color: `#${color}` }));
   const buf = await sharp(Buffer.from(svg)).png().toBuffer();
   return 'image/png;base64,' + buf.toString('base64');
+}
+
+// Photos: the slides point at the artifact's asset store (/_blob/<id>); photos/blobs.json maps each id to the file kept here.
+// PowerPoint cannot show WebP, so each photo is cropped like object-fit: cover (with object-position), rounded like the slide
+// (the corners are filled with the slide's background color) and saved as JPEG.
+const BLOBS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'photos/blobs.json'), 'utf8')); } catch { return {}; } })();
+async function photoData(it, bg) {
+  const id = (it.src.match(/\/_blob\/([0-9a-f]+)/) || [])[1];
+  if (!id || !BLOBS[id]) throw new Error(`photo not found for ${it.src} (add it to photos/blobs.json)`);
+  const file = path.join(ROOT, 'photos', BLOBS[id]);
+  const meta = await sharp(file).metadata();
+  const scale = Math.max(it.w / meta.width, it.h / meta.height);
+  const cw = Math.min(meta.width, Math.round(it.w / scale)), ch = Math.min(meta.height, Math.round(it.h / scale));
+  const left = Math.round((meta.width - cw) * it.pos[0]), top = Math.round((meta.height - ch) * it.pos[1]);
+  const W = Math.round(it.w * 1.5), H = Math.round(it.h * 1.5);
+  let img = sharp(file).extract({ left, top, width: cw, height: ch }).resize(W, H);
+  const jpeg = async (s) => 'image/jpeg;base64,' + (await s.jpeg({ quality: 85 }).toBuffer()).toString('base64');
+  if (!it.radii.some((r) => r > 0)) return jpeg(img);
+  const [a, b, c, d] = it.radii.map((r) => Math.min(r * 1.5, W / 2, H / 2));
+  const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><path d="M${a},0 H${W - b} Q${W},0 ${W},${b} V${H - c} Q${W},${H} ${W - c},${H} H${d} Q0,${H} 0,${H - d} V${a} Q0,0 ${a},0 Z" fill="#fff"/></svg>`;
+  const cut = await sharp(await img.png().toBuffer()).composite([{ input: Buffer.from(mask), blend: 'dest-in' }]).png().toBuffer();
+  return jpeg(sharp(cut).flatten({ background: '#' + bg }));
 }
 
 const inch = (px) => +(px * PX).toFixed(4);
@@ -257,6 +285,7 @@ function addTable(slide, it) {
         slide.addText(runs, { ...pos(it), w: inch(it.w + Math.max(16, it.w * 0.05)), margin: 0, valign: 'top', isTextBox: true,
           lineSpacing: +(it.lineHeight * PT).toFixed(1), fit: 'none' });
       } else if (it.type === 'table') addTable(slide, it);
+      else if (it.type === 'img') slide.addImage({ data: await photoData(it, data.bg), ...pos(it), altText: it.alt });
       else if (it.type === 'icon') slide.addImage({ data: await iconPng(it.name, it.color), ...pos(it), altText: it.name });
       else if (it.type === 'arrow') slide.addShape(pres.ShapeType.rightArrow, { ...pos(it), fill: { color: it.fill }, line: { type: 'none' } });
       else if (it.type === 'svg') {

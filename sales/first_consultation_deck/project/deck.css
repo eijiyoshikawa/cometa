@@ -197,3 +197,23 @@ p { font-size: 28px; line-height: 1.6; }
 /* closing */
 .contacts { margin-top: 48px; }
 .brand-line { margin-top: 40px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+
+/* ---------- photos（写真はすべてイメージ。代表の写真を除き画像生成） ---------- */
+.ph { display: block; object-fit: cover; border-radius: 16px; }
+.cover-ph { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: center 25%; border-radius: 0; }
+.cover .cover-main { position: relative; }
+.ph-cap { font-size: 24px; line-height: 1.4; color: var(--muted); }
+.head-ph { position: absolute; top: 112px; right: 128px; display: flex; gap: 12px; }
+.head-ph .ph { width: 200px; height: 136px; }
+.msg-wrap { width: 1180px; }
+.msg-wrap .msg-lead { width: 1180px; }
+.msg-ph { position: absolute; right: 128px; top: 128px; width: 420px; height: 760px; object-position: center 20%; }
+.top-ph { width: calc(100% + 72px); height: 170px; margin: -36px -36px 4px; border-radius: 16px 16px 0 0; }
+.feat { position: relative; }
+.feat .on-ph { position: absolute; left: 24px; top: 108px; background: var(--rose); color: var(--cream); font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.4; padding: 4px 16px; border-radius: 8px; }
+.card-ph { width: calc(100% + 64px); height: 140px; margin: -28px -32px 4px; border-radius: 18px 18px 0 0; }
+.nstep-ph { width: calc(100% + 72px); height: 130px; margin: -32px -36px 4px; border-radius: 18px 18px 0 0; }
+.split { display: flex; gap: 40px; align-items: stretch; }
+.split-main { flex: 1; display: flex; flex-direction: column; }
+.split-ph { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.closing-ph { position: absolute; right: 128px; top: 96px; width: 240px; height: 240px; border-radius: 120px; object-position: center 15%; }
