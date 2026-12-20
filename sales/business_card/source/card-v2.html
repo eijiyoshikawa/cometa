@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits 名刺 新案（A・B・C）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@400;500;700&display=swap">
+<style>
+/* 仕上がり 91×55mm ＋ 塗り足し 3mm = 97×61mm。?v=a / b / c で案を切り替える */
+@page { size: 97mm 61mm; margin: 0; }
+:root{
+  --rose:#a44d62; --rose-deep:#84384b; --wine:#6e2c3d; --ink:#303130; --muted:#675f5b;
+  --beige:#f5ece0; --blush:#f3e1da; --sand:#d9b8ae; --paper:#fffdfa; --sage:#647c5f;
+  --serif:"Shippori Mincho B1",serif; --sans:"Noto Sans JP",sans-serif; --en:"Bodoni Moda",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:97mm;height:61mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.trim{position:absolute;left:3mm;top:3mm;width:91mm;height:55mm}
+img{display:block}
+.sheet{display:none}
+body.va .a, body.vb .b, body.vc .c{display:block}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.qrbox{background:#fff}
+.qrbox img{width:100%}
+dl.ct{display:grid;grid-template-columns:auto 1fr;column-gap:2.6mm}
+dl.ct dt{font-family:var(--en);font-style:italic;letter-spacing:.04em}
+dl.ct dd{white-space:nowrap}
+
+/* ================= A：縦書きの余白（和の editorial） ================= */
+.a.front{background:var(--paper)}
+.a.front .vline{position:absolute;left:62.5mm;top:9mm;bottom:9mm;width:.2mm;background:var(--sand)}
+.a.front .copy{position:absolute;right:10mm;top:9mm;writing-mode:vertical-rl;font-family:var(--serif);font-weight:500;font-size:8.4pt;letter-spacing:.32em;line-height:2.1;color:var(--ink)}
+.a.front .copy em{font-style:normal;color:var(--rose)}
+.a.front .kicker{position:absolute;left:66.5mm;top:9mm;writing-mode:vertical-rl;font-family:var(--serif);font-size:5pt;letter-spacing:.42em;color:var(--rose)}
+.a.front .brand{position:absolute;left:9mm;bottom:9mm}
+.a.front .brand img{width:30mm}
+.a.front .ruby{font-family:var(--serif);font-size:4.6pt;letter-spacing:.6em;color:var(--muted);margin-top:1.4mm}
+.a.front .star{position:absolute;left:9mm;top:9mm;font-family:var(--en);font-size:5pt;letter-spacing:.3em;color:var(--muted)}
+
+.a.back{background:var(--paper)}
+.a.back .ph{position:absolute;right:8mm;top:7mm;width:17mm;height:17mm;border-radius:50%;overflow:hidden;background:var(--blush)}
+.a.back .ring{position:absolute;right:6.6mm;top:5.6mm;width:19.8mm;height:19.8mm;border-radius:50%;border:.2mm solid var(--sand)}
+.a.back .head{position:absolute;left:8mm;top:7mm}
+.a.back .role{font-family:var(--serif);font-size:4.9pt;letter-spacing:.1em;line-height:1.75;color:var(--rose-deep)}
+.a.back .name{font-family:var(--serif);font-weight:500;font-size:13pt;letter-spacing:.34em;margin-top:1.6mm;line-height:1.2}
+.a.back .roman{font-family:var(--en);font-size:5pt;letter-spacing:.22em;color:var(--muted);margin-top:.8mm;text-transform:uppercase}
+.a.back .hr{position:absolute;left:8mm;right:8mm;top:31mm;height:.2mm;background:var(--sand)}
+.a.back dl.ct{position:absolute;left:8mm;top:33.6mm;font-size:4.5pt;line-height:1.6;row-gap:.5mm}
+.a.back dl.ct dt{color:var(--rose)}
+.a.back .qrs{position:absolute;right:8mm;bottom:6.4mm;display:flex;gap:1.8mm}
+.a.back .q{width:11mm;text-align:center}
+.a.back .q .qrbox{border:.2mm solid var(--sand);padding:.7mm}
+.a.back .q .cap{font-size:3.8pt;letter-spacing:.08em;color:var(--muted);margin-top:.6mm;white-space:nowrap}
+.a.back .logo{position:absolute;left:8mm;bottom:5.4mm;width:11mm}
+
+/* ================= B：深いローズ一色（ラグジュアリー） ================= */
+.b.front{background:var(--wine)}
+.b.front svg{position:absolute;left:0;top:0;width:97mm;height:61mm}
+.b.front .center{position:absolute;left:0;right:0;top:15.5mm;text-align:center;color:#fff}
+.b.front .kicker{font-family:var(--serif);font-size:5.2pt;letter-spacing:.42em;padding-left:.42em}
+.b.front .logo{width:36mm;margin:2.6mm auto 0}
+.b.front .ruby{font-family:var(--serif);font-size:4.6pt;letter-spacing:.6em;padding-left:.6em;margin-top:1.2mm;color:#f3e1da}
+.b.front .catch{position:absolute;left:0;right:0;bottom:8mm;text-align:center;font-family:var(--serif);font-size:5.6pt;letter-spacing:.2em;color:#f3e1da}
+
+.b.back{background:var(--paper)}
+.b.back .ph{position:absolute;right:0;top:0;bottom:0;width:31mm;overflow:hidden;background:var(--blush)}
+.b.back .ph img{object-position:50% 0%}
+.b.back .bar{position:absolute;left:0;top:0;bottom:0;width:2.4mm;background:var(--wine)}
+.b.back .info{position:absolute;left:9mm;top:6.2mm;right:37mm}
+.b.back .logo{width:14mm}
+.b.back .role{font-family:var(--serif);font-size:4.7pt;letter-spacing:.08em;line-height:1.75;color:var(--wine);margin-top:2.6mm;white-space:nowrap}
+.b.back .name{font-family:var(--serif);font-weight:700;font-size:12pt;letter-spacing:.3em;line-height:1.25;margin-top:.8mm}
+.b.back .roman{font-family:var(--en);font-style:italic;font-size:5pt;letter-spacing:.08em;color:var(--muted)}
+.b.back dl.ct{column-gap:2mm;position:absolute;left:8.4mm;bottom:5.6mm;font-size:4.4pt;line-height:1.55;row-gap:.5mm}
+.b.back dl.ct dt{color:var(--wine)}
+.b.back .qrs{position:absolute;right:32.4mm;bottom:4.8mm;display:flex;flex-direction:column;gap:1.2mm}
+.b.back .q{display:flex;align-items:center;gap:.8mm}
+.b.back .q .qrbox{width:10.2mm;padding:.5mm;border:.2mm solid var(--sand)}
+.b.back .q .cap{font-size:3.6pt;letter-spacing:.06em;color:var(--muted);writing-mode:vertical-rl;white-space:nowrap}
+
+/* ================= C：軌道の円（モダン・やわらかい） ================= */
+.c.front{background:var(--blush)}
+.c.front .disc{position:absolute;right:-18mm;top:-16mm;width:66mm;height:66mm;border-radius:50%;background:var(--paper)}
+.c.front .orbit{position:absolute;right:-26mm;top:-24mm;width:82mm;height:82mm;border-radius:50%;border:.22mm solid var(--rose)}
+.c.front .dot{position:absolute;left:51.6mm;top:44.2mm;width:2mm;height:2mm;border-radius:50%;background:var(--rose)}
+.c.front .brand{position:absolute;left:47mm;top:12mm;text-align:center;width:36mm}
+.c.front .kicker{font-family:var(--serif);font-size:4.8pt;letter-spacing:.36em;color:var(--rose-deep);padding-left:.36em}
+.c.front .brand img{width:32mm;margin:2mm auto 0}
+.c.front .ruby{font-family:var(--serif);font-size:4.4pt;letter-spacing:.6em;color:var(--muted);margin-top:1.1mm;padding-left:.6em}
+.c.front .catch{position:absolute;left:8mm;bottom:8mm;font-family:var(--serif);font-weight:700;font-size:7.4pt;letter-spacing:.16em;line-height:1.75;color:var(--ink)}
+.c.front .catch em{font-style:normal;color:var(--rose)}
+
+.c.back{background:var(--paper)}
+.c.back .top{position:absolute;left:0;right:0;top:0;height:22mm;background:var(--blush)}
+.c.back .ph{position:absolute;left:7mm;top:7mm;width:22mm;height:22mm;border-radius:50%;overflow:hidden;border:.8mm solid var(--paper);background:var(--blush)}
+.c.back .head{position:absolute;left:33mm;top:6.4mm}
+.c.back .role{font-family:var(--serif);font-size:4.7pt;letter-spacing:.08em;line-height:1.7;color:var(--rose-deep);white-space:nowrap}
+.c.back .name{position:absolute;left:33mm;top:23.6mm;font-family:var(--serif);font-weight:700;font-size:12pt;letter-spacing:.3em;line-height:1.2;white-space:nowrap}
+.c.back .roman{position:absolute;left:33mm;top:30.4mm;font-family:var(--en);font-style:italic;font-size:5pt;letter-spacing:.1em;color:var(--muted)}
+.c.back .logo{position:absolute;right:7mm;top:7.2mm;width:13mm}
+.c.back dl.ct{position:absolute;left:7mm;top:36.2mm;font-size:4.4pt;line-height:1.55;row-gap:.45mm}
+.c.back dl.ct dt{color:var(--rose)}
+.c.back .qrs{position:absolute;right:6.6mm;bottom:5.4mm;display:flex;gap:1.6mm}
+.c.back .q{width:10.8mm;text-align:center}
+.c.back .q .qrbox{padding:.7mm;border-radius:1mm;background:#fff;box-shadow:0 0 0 .2mm var(--sand)}
+.c.back .q .cap{font-size:3.7pt;color:var(--rose-deep);margin-top:.6mm;letter-spacing:.06em;white-space:nowrap}
+
+body.guides .trim{outline:.15mm dashed rgba(0,140,255,.9)}
+</style>
+</head>
+<body>
+
+<!-- ========== A 表 ========== -->
+<section class="sheet a front"><div class="trim">
+  <div class="vline"></div>
+  <div class="kicker">女性限定 婚活サロン</div>
+  <div class="copy">人生の<em>居場所</em>は<br>自分で変えられる</div>
+  <div class="brand"><img src="img/logo.png" alt="Orbits"><div class="ruby">オービット</div></div>
+</div></section>
+<!-- ========== A 裏 ========== -->
+<section class="sheet a back"><div class="trim">
+  <div class="ring"></div><div class="ph"><img src="img/representative-card.webp" alt=""></div>
+  <div class="head">
+    <div class="role">(株)Cometa 代表取締役<br>婚活サロン Orbits 代表カウンセラー</div>
+    <div class="name">吉川 三優</div>
+    <div class="roman">Miyu Yoshikawa</div>
+  </div>
+  <div class="hr"></div>
+  <dl class="ct">
+    <dt>Service</dt><dd>顔タイプ診断 ／ 骨格診断<br>16タイプパーソナルカラー診断<br>ショッピング同行</dd>
+    <dt>Mail</dt><dd>info@orbits-marriage.com</dd>
+    <dt>Instagram</dt><dd>@orbits_marriage</dd>
+    <dt>Salon</dt><dd>オンライン（全国）／大阪（予約制）</dd>
+  </dl>
+  <div class="qrs">
+    <div class="q"><div class="qrbox"><img src="img/qr-web.svg" alt=""></div><div class="cap">Web</div></div>
+    <div class="q"><div class="qrbox"><img src="img/qr-line.svg" alt=""></div><div class="cap">公式LINE</div></div>
+  </div>
+</div></section>
+
+<!-- ========== B 表 ========== -->
+<section class="sheet b front">
+  <svg viewBox="0 0 97 61"><ellipse cx="48.5" cy="27" rx="33" ry="13.5" transform="rotate(-10 48.5 27)" fill="none" stroke="#e7b9c3" stroke-width=".18"/><circle cx="80.2" cy="21.6" r=".9" fill="#f3e1da"/></svg>
+  <div class="trim">
+    <div class="center">
+      <div class="kicker">女性限定 婚活サロン</div>
+      <img class="logo" src="img/logo-white.png" alt="Orbits">
+      <div class="ruby">オービット</div>
+    </div>
+    <div class="catch">人生の居場所は　自分で変えられる</div>
+  </div>
+</section>
+<!-- ========== B 裏 ========== -->
+<section class="sheet b back">
+  <div class="ph" style="width:34mm"><img src="img/representative-card.webp" alt=""></div>
+  <div class="bar" style="width:5.4mm"></div>
+  <div class="trim">
+    <div class="info">
+      <img class="logo" src="img/logo.png" alt="Orbits">
+      <div class="role">(株)Cometa 代表取締役<br>婚活サロン Orbits 代表カウンセラー</div>
+      <div class="name">吉川 三優</div>
+      <div class="roman">Miyu Yoshikawa</div>
+    </div>
+    <dl class="ct">
+      <dt>Service</dt><dd>顔タイプ診断 ／ 骨格診断<br>16タイプパーソナルカラー診断<br>ショッピング同行</dd>
+      <dt>Mail</dt><dd>info@orbits-marriage.com</dd>
+      <dt>Instagram</dt><dd>@orbits_marriage</dd>
+      <dt>Salon</dt><dd>オンライン（全国）／大阪（予約制）</dd>
+    </dl>
+    <div class="qrs">
+      <div class="q"><div class="qrbox"><img src="img/qr-web.svg" alt=""></div><div class="cap">Web</div></div>
+      <div class="q"><div class="qrbox"><img src="img/qr-line.svg" alt=""></div><div class="cap">公式LINE</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== C 表 ========== -->
+<section class="sheet c front"><div class="trim">
+  <div class="orbit"></div><div class="disc"></div><div class="dot"></div>
+  <div class="brand"><div class="kicker">女性限定 婚活サロン</div><img src="img/logo.png" alt="Orbits"><div class="ruby">オービット</div></div>
+  <div class="catch">人生の<em>居場所</em>は<br>自分で変えられる</div>
+</div></section>
+<!-- ========== C 裏 ========== -->
+<section class="sheet c back">
+  <div class="top" style="left:0;right:0;height:25mm"></div>
+  <div class="trim">
+    <div class="ph"><img src="img/representative-card.webp" alt=""></div>
+    <div class="head"><div class="role">(株)Cometa 代表取締役<br>婚活サロン Orbits 代表カウンセラー</div></div>
+    <img class="logo" src="img/logo.png" alt="Orbits">
+    <div class="name">吉川 三優</div>
+    <div class="roman">Miyu Yoshikawa</div>
+    <dl class="ct">
+      <dt>Service</dt><dd>顔タイプ診断 ／ 骨格診断<br>16タイプパーソナルカラー診断<br>ショッピング同行</dd>
+      <dt>Mail</dt><dd>info@orbits-marriage.com</dd>
+      <dt>Instagram</dt><dd>@orbits_marriage</dd>
+      <dt>Salon</dt><dd>オンライン（全国）／大阪（予約制）</dd>
+    </dl>
+    <div class="qrs">
+      <div class="q"><div class="qrbox"><img src="img/qr-web.svg" alt=""></div><div class="cap">Web</div></div>
+      <div class="q"><div class="qrbox"><img src="img/qr-line.svg" alt=""></div><div class="cap">公式LINE</div></div>
+    </div>
+  </div>
+</section>
+
+<script>(function(){var v=new URLSearchParams(location.search).get("v")||"a";document.body.classList.add("v"+v);if(new URLSearchParams(location.search).get("guides"))document.body.classList.add("guides");})();</script>
+</body>
+</html>
