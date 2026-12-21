@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits Instagram カルーセル（モニター会員）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600;700&display=swap">
+<style>
+/* 1080×1350（Instagram 縦長 4:5）。見本は社内システムの初回面談の資料「モニター会員」のページ（白い面＋ピンクベージュの写真の面・Bodoni の見出し・明朝の題） */
+:root{
+  --accent:#a44d62; --accent-dark:#84384b; --ink:#303130; --muted:#675f5b;
+  --beige:#f5ece0; --beige-deep:#d9b8ae; --pink:#e8c8c0; --border:#e6d6cc; --paper:#ffffff;
+  --serif:"Shippori Mincho B1",serif; --sans:"Noto Sans JP",sans-serif; --en:"Bodoni Moda",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--sans);color:var(--ink)}
+img{display:block}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px;background:var(--paper)}
+.kicker{font-family:var(--en);font-weight:600;font-size:44px;letter-spacing:.06em;color:var(--accent);line-height:1}
+.title{font-family:var(--serif);font-weight:500;font-size:58px;letter-spacing:.06em;line-height:1.45;margin-top:22px}
+.sub{font-family:var(--serif);font-size:32px;letter-spacing:.06em;color:var(--accent-dark);margin-top:18px;line-height:1.6}
+.rule{width:72px;height:3px;background:var(--accent);margin:40px 0}
+.foot{position:absolute;left:90px;right:90px;bottom:54px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--muted);letter-spacing:.1em}
+.foot b{font-family:var(--en);font-weight:600;font-size:30px;color:var(--ink);letter-spacing:.06em}
+.foot .no{font-family:var(--en);font-size:26px}
+.pad{position:absolute;left:90px;right:90px;top:120px}
+
+/* 1枚目：表紙（資料と同じ、左が白・右が写真の面） */
+.cover .photo{position:absolute;right:0;top:0;bottom:0;width:470px;background:var(--pink)}
+.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:86% top}
+.cover .text{position:absolute;left:72px;top:110px;width:560px}
+.cover .logo{height:52px}
+.cover .cat{font-family:var(--serif);font-size:26px;letter-spacing:.24em;color:var(--muted);margin-top:16px}
+.cover .kicker{margin-top:150px;font-size:64px}
+.cover .big{font-family:var(--serif);font-weight:500;font-size:66px;letter-spacing:.06em;line-height:1.38;margin-top:26px}
+.cover .big em{font-style:normal;color:var(--accent)}
+.cover .seats{margin-top:46px;display:inline-block;border:2px solid var(--accent);color:var(--accent-dark);font-family:var(--serif);font-weight:600;font-size:38px;letter-spacing:.14em;padding:14px 36px}
+.cover .dl{font-family:var(--serif);font-size:30px;letter-spacing:.06em;color:var(--accent-dark);margin-top:30px;line-height:1.7}
+.cover .swipe{position:absolute;left:80px;bottom:60px;font-family:var(--en);font-size:26px;letter-spacing:.2em;color:var(--muted)}
+
+/* 中のページ：上に見出し、下に白いカード */
+.inner{background:var(--paper)}
+.inner.beige{background:var(--beige)}
+.list{margin-top:10px;display:grid;gap:28px}
+.item{display:grid;grid-template-columns:86px 1fr;gap:0 26px;align-items:start;background:#fff;padding:40px 40px;border-left:4px solid var(--accent)}
+.inner:not(.beige) .item{background:#fbf6f1}
+.item .n{font-family:var(--en);font-weight:500;font-size:54px;color:var(--accent);line-height:1}
+.item .h{font-family:var(--serif);font-weight:600;font-size:36px;letter-spacing:.06em;line-height:1.45}
+.item .t{font-size:28px;line-height:1.7;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.lead{font-family:var(--serif);font-size:34px;line-height:1.85;letter-spacing:.05em}
+.lead em{font-style:normal;color:var(--accent-dark)}
+
+/* 3枚目：松コース */
+.matsu .photo{position:absolute;right:0;top:0;width:470px;height:330px;overflow:hidden;border-bottom-left-radius:200px}
+.matsu .photo img{width:100%;height:100%;object-fit:cover}
+.matsu .pad{right:520px}
+.matsu .box{position:absolute;left:90px;right:90px;top:500px;border:2px solid var(--accent);padding:40px 46px}
+.matsu .box ul{list-style:none}
+.matsu .box li{font-size:31px;line-height:1.55;padding:14px 0 14px 46px;position:relative;letter-spacing:.03em}
+.matsu .box li:before{content:"";position:absolute;left:4px;top:27px;width:18px;height:18px;border:2.5px solid var(--accent);border-radius:50%}
+.matsu .box li small{display:block;font-size:24px;color:var(--muted)}
+
+/* 5枚目：募集の概要 */
+dl.spec{margin-top:10px;border-top:3px solid var(--accent)}
+dl.spec div{display:grid;grid-template-columns:240px 1fr;padding:34px 6px;border-bottom:1.5px solid var(--border);align-items:baseline}
+dl.spec dt{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:.12em;color:var(--accent-dark)}
+dl.spec dd{font-size:32px;line-height:1.6;letter-spacing:.03em}
+dl.spec dd small{display:block;font-size:24px;color:var(--muted)}
+
+/* 6枚目：ご案内 */
+.cta .photo{position:absolute;left:0;right:0;top:0;height:640px;background:var(--pink)}
+.cta .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cta .card{position:absolute;left:70px;right:70px;top:560px;background:#fff;padding:56px 60px 50px;box-shadow:0 18px 50px rgba(132,56,75,.12)}
+.cta .title{font-size:54px;margin-top:16px}
+.imgnote{position:absolute;right:90px;bottom:100px;font-size:20px;color:var(--muted)}
+.cta .btn{margin-top:36px;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:.14em;text-align:center;padding:24px 0}
+.cta .small{font-size:25px;color:var(--muted);line-height:1.7;margin-top:24px;letter-spacing:.02em}
+.cta .sign{font-family:var(--serif);font-size:25px;letter-spacing:.08em;color:var(--muted);margin-top:26px;text-align:right}
+.cta .sign b{font-weight:600;color:var(--ink);font-size:30px;margin-left:16px}
+</style>
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="slide cover">
+  <div class="photo"><img src="img/representative-hero.webp" alt=""></div>
+  <div class="text">
+    <img class="logo" src="img/logo.png" alt="Orbits">
+    <p class="cat">女性限定 婚活サロン</p>
+    <p class="kicker">Monitor</p>
+    <p class="big">松コースの<br><em>モニター会員</em>を<br>募集します</p>
+    <p class="seats">10名さま</p>
+    <p class="dl">締切 2027年1月31日（日）</p>
+  </div>
+  <p class="swipe">SWIPE →</p>
+</section>
+
+<!-- 2. モニター会員とは -->
+<section class="slide inner beige">
+  <div class="pad">
+    <p class="kicker">What is a monitor?</p>
+    <p class="title">モニター会員とは</p>
+    <div class="rule"></div>
+    <p class="lead">活動の様子の発信にご協力いただくかわりに、<br>いちばん手厚い<em>松コース</em>を、モニター用の<br>特別な条件で始められる枠です。<br>条件と料金は、無料相談でご説明します。</p>
+    <div class="list" style="margin-top:46px">
+      <div class="item"><span class="n">01</span><div><p class="h">発信用の撮影は、お顔なし</p><p class="t">お名前やお住まいなど、ご本人とわかる情報は載せません。発信の内容は、お渡しする書面でご確認いただけます。</p></div></div>
+      <div class="item"><span class="n">02</span><div><p class="h">協力期間は9ヶ月</p><p class="t">ご事情で続けられなくなったときは、途中で退会できます。</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><b>Orbits</b><span class="no">2 / 6</span></div>
+</section>
+
+<!-- 3. 松コースの内容 -->
+<section class="slide inner matsu">
+  <div class="photo"><img src="img/course-matsu.webp" alt=""></div>
+  <div class="pad">
+    <p class="kicker">Course</p>
+    <p class="title">松コース</p>
+    <p class="sub">90日集中<br>外見 → 行動変容プログラム</p>
+  </div>
+  <div class="box">
+    <ul>
+      <li>月2回の面談（対面またはオンライン）</li>
+      <li>お見合いのたびに、振り返りの面談・通話</li>
+      <li>顔タイプ・骨格の診断と、服装・メイクのアドバイス資料</li>
+      <li>プロのヘアメイク付きの、プロフィール写真の撮影<small>提携フォトスタジオ（HANA STUDIO 大阪店）で1回・3カット</small></li>
+      <li>買物同行（2時間）</li>
+      <li>プロフィールの添削</li>
+    </ul>
+  </div>
+  <p class="imgnote">写真はイメージです</p>
+  <div class="foot"><b>Orbits</b><span class="no">3 / 6</span></div>
+</section>
+
+<!-- 4. 安心してご検討いただくために -->
+<section class="slide inner beige">
+  <div class="pad">
+    <p class="kicker">For your peace of mind</p>
+    <p class="title">安心してご検討いただくために</p>
+    <div class="rule"></div>
+    <div class="list">
+      <div class="item"><span class="n">01</span><div><p class="h">条件は、書面でお渡しします</p><p class="t">条件が合わないときは、一般会員としてのご入会も、ご入会しないことも選べます。</p></div></div>
+      <div class="item"><span class="n">02</span><div><p class="h">その日に決めなくて大丈夫</p><p class="t">無料相談のあと3日間は、枠をそのままお取りしておきます。</p></div></div>
+      <div class="item"><span class="n">03</span><div><p class="h">途中で退会しても、割引の差額はご請求しません</p><p class="t">中途解約の精算は、一般会員と同じ決まりで、お支払いいただいたモニター会員の料金をもとに計算します（くわしくは概要書面）。</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><b>Orbits</b><span class="no">4 / 6</span></div>
+</section>
+
+<!-- 5. 募集の概要 -->
+<section class="slide inner">
+  <div class="pad">
+    <p class="kicker">Outline</p>
+    <p class="title">募集の概要</p>
+    <div class="rule"></div>
+    <dl class="spec">
+      <div><dt>対象</dt><dd>25歳以上の女性</dd></div>
+      <div><dt>募集</dt><dd>松コース 10名さま<small>定員になり次第、終了します</small></dd></div>
+      <div><dt>締切</dt><dd>2027年1月31日（日）</dd></div>
+      <div><dt>協力期間</dt><dd>9ヶ月<small>活動の様子の発信へのご協力（お顔なし）</small></dd></div>
+      <div><dt>撮影・診断</dt><dd>大阪での対面</dd></div>
+      <div><dt>枠のお取り方</dt><dd>無料相談のご予約の順</dd></div>
+    </dl>
+  </div>
+  <div class="foot"><b>Orbits</b><span class="no">5 / 6</span></div>
+</section>
+
+<!-- 6. ご案内 -->
+<section class="slide cta">
+  <div class="photo"><img src="img/representative-4.webp" alt=""></div>
+  <div class="card">
+    <p class="kicker">Free consultation</p>
+    <p class="title">まずは、無料の事前相談から</p>
+    <p class="small">無料相談は、オンライン（全国）で受け付けています。松コースの撮影と診断は、大阪での対面です。料金とくわしい条件は無料相談でご説明し、ご契約の前に概要書面をお渡しします。</p>
+    <p class="btn">プロフィールのリンクからご予約へ</p>
+    <p class="sign">代表取締役／イメージコンサルタント<b>吉川 三優</b></p>
+  </div>
+  <div class="foot"><b>Orbits</b><span class="no">6 / 6</span></div>
+</section>
+
+</body>
+</html>
