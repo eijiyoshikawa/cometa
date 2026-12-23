@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits 紹介スライド用のスクエア画像</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600&display=swap">
+<style>
+/* 1080×1080（書き出しは2倍の 2160×2160）。色・書体は公式サイトと初回面談の資料と同じ */
+:root{--accent:#a44d62;--accent-dark:#84384b;--ink:#303130;--muted:#675f5b;--beige:#f5ece0;--pink:#e8c8c0;--border:#e6d6cc;
+  --serif:"Shippori Mincho B1",serif;--sans:"Noto Sans JP",sans-serif;--en:"Bodoni Moda",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--sans);color:var(--ink)}
+img{display:block}
+.sq{width:1080px;height:1080px;position:relative;overflow:hidden;margin:0 0 40px;background:#fff}
+
+/* A：左に文字、右に代表の写真（初回面談の資料と同じ組み方） */
+.a .photo{position:absolute;right:0;top:0;bottom:0;width:470px;background:var(--pink)}
+.a .photo img{width:100%;height:100%;object-fit:cover;object-position:86% top}
+.a .text{position:absolute;left:80px;top:96px;width:500px}
+.a .logo{height:74px}
+.a .cat{font-family:var(--serif);font-size:28px;letter-spacing:.26em;color:var(--muted);margin-top:22px}
+.a .copy{font-family:var(--serif);font-weight:500;font-size:52px;letter-spacing:.08em;line-height:1.6;margin-top:120px}
+.a .rule{width:64px;height:3px;background:var(--accent);margin:44px 0 36px}
+.a .facts{font-size:24px;line-height:1.9;color:var(--muted);letter-spacing:.04em}
+.a .name{position:absolute;left:80px;bottom:84px;font-family:var(--serif);font-size:22px;letter-spacing:.08em;color:var(--muted)}
+.a .name b{display:block;font-weight:600;font-size:40px;color:var(--ink);letter-spacing:.16em;margin-top:8px}
+
+/* B：上半分に代表の写真、下に白い面 */
+.b{background:var(--beige)}
+.b .photo{position:absolute;left:0;right:0;top:0;height:600px;background:var(--pink)}
+.b .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.b .card{position:absolute;left:70px;right:70px;top:500px;bottom:70px;background:#fff;padding:56px 64px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.b .logo{height:66px}
+.b .cat{font-family:var(--serif);font-size:26px;letter-spacing:.26em;color:var(--muted);margin-top:18px}
+.b .copy{font-family:var(--serif);font-weight:500;font-size:44px;letter-spacing:.1em;margin-top:40px}
+.b .rule{width:56px;height:3px;background:var(--accent);margin:34px auto 28px}
+.b .name{font-family:var(--serif);font-size:22px;letter-spacing:.08em;color:var(--muted)}
+.b .name b{font-weight:600;font-size:34px;color:var(--ink);letter-spacing:.16em;margin-left:18px}
+.b .facts{margin-top:auto;font-size:21px;line-height:1.8;color:var(--muted);letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<section class="sq a">
+  <div class="photo"><img src="img/representative-hero.webp" alt=""></div>
+  <div class="text">
+    <img class="logo" src="img/logo.png" alt="Orbits">
+    <p class="cat">女性限定 婚活サロン</p>
+    <p class="copy">人生の居場所は、<br>自分で変えられる</p>
+    <div class="rule"></div>
+    <p class="facts">IBJ（日本結婚相談所連盟）正規加盟店<br>オンライン（全国）・大阪<br>orbits-marriage.com</p>
+  </div>
+  <p class="name">代表取締役／イメージコンサルタント<b>吉川 三優</b></p>
+</section>
+
+<section class="sq b">
+  <div class="photo"><img src="img/representative-4.webp" alt=""></div>
+  <div class="card">
+    <img class="logo" src="img/logo.png" alt="Orbits">
+    <p class="cat">女性限定 婚活サロン</p>
+    <p class="copy">人生の居場所は、自分で変えられる</p>
+    <div class="rule"></div>
+    <p class="name">代表取締役／イメージコンサルタント<b>吉川 三優</b></p>
+    <p class="facts">IBJ（日本結婚相談所連盟）正規加盟店 ・ オンライン（全国）・大阪<br>orbits-marriage.com</p>
+  </div>
+</section>
+
+</body>
+</html>
