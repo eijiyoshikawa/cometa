@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits 紹介スライド用の横長画像</title>
+<style>
+/* 1920×1080（16:9）。書き出しは2倍の 3840×2160。代表の写真（ピンクの背景）を全面に敷き、左の空いた面にロゴだけを置く */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777}
+img{display:block}
+.w{width:1920px;height:1080px;position:relative;overflow:hidden;margin:0 0 40px;background:#e8c8c0}
+.w .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 30%}
+.w .logo{position:absolute;left:250px;top:50%;width:620px;height:auto;transform:translateY(-50%)}
+</style>
+</head>
+<body>
+<section class="w"><img class="photo" src="img/representative-hero.webp" alt=""><img class="logo" src="img/logo.png" alt="Orbits"></section>
+<section class="w"><img class="photo" src="img/representative-hero.webp" alt=""><img class="logo" src="img/logo-white.png" alt="Orbits"></section>
+</body>
+</html>
