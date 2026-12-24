@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Orbits ASP 用バナー（レントラックス推奨サイズ 16種）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * ASP（レントラックス）に入稿するバナー。A＝代表の写真あり（16サイズ）、B＝文字だけ・「まずは無料の事前相談」（6サイズ）。1つの .b が1枚。render.cjs が、各 .b をそのままの大きさ（と2倍）で書き出す。
+ * 文言は、公開サイト・営業資料で使っている言葉だけ（言い切りの約束・No.1・成婚率・不安をあおる言い方は書かない）。
+ * 写真は代表の本人の写真（representative-4）。会員やお客様のように見える写真は使わない。
+ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;padding:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;font-family:"Noto Sans JP",sans-serif;color:#303130}
+img{display:block}
+.b{position:relative;overflow:hidden;background:#f5decd;border:1px solid #d9b8ae}
+.photo{position:absolute;top:0;right:0;height:100%;object-fit:cover;object-position:50% 12%}
+.fade::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,#f5decd,rgba(245,222,205,0))}
+.pw{position:absolute;top:0;right:0;height:100%}
+.pw img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.logo{position:absolute;height:auto}
+.min{font-family:"Shippori Mincho B1",serif;font-weight:700;color:#303130;line-height:1.35;letter-spacing:.02em}
+.sm{font-weight:700;color:#84384b;letter-spacing:.02em;line-height:1.3}
+.cta{position:absolute;display:flex;align-items:center;justify-content:center;background:#a44d62;color:#fff;font-weight:700;border-radius:999px;white-space:nowrap;letter-spacing:.04em}
+.cta::after{content:"›";margin-left:.35em;font-size:1.15em;line-height:1}
+.abs{position:absolute}
+.band{position:absolute;left:0;right:0;bottom:0;background:#a44d62;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.04em;text-align:center;line-height:1.3}
+.chip{display:inline-block;border:1px solid #a44d62;color:#84384b;background:rgba(255,255,255,.65);border-radius:3px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ===== 横長（細い） ===== -->
+
+<!-- 728×90 -->
+<section class="b" id="bA_728x90" style="width:728px;height:90px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:20px;top:29px;width:118px">
+  <div class="abs" style="left:156px;top:20px;border-left:1px solid #d9b8ae;padding-left:16px">
+    <p class="sm" style="font-size:11px">イメージコンサルタントの代表が伴走する</p>
+    <p class="min" style="font-size:21px;margin-top:2px">女性限定の婚活サロン</p>
+  </div>
+  <div class="pw fade" style="width:150px"><img src="img/representative-4.webp" alt=""></div>
+  <div class="cta" style="right:166px;top:27px;width:158px;height:36px;font-size:14px">無料相談はこちら</div>
+</section>
+
+<!-- 468×60 -->
+<section class="b" id="bA_468x60" style="width:468px;height:60px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:12px;top:19px;width:84px">
+  <div class="abs" style="left:108px;top:11px">
+    <p class="min" style="font-size:16px">女性限定の婚活サロン</p>
+    <p class="sm" style="font-size:10px;margin-top:2px">IBJ正規加盟店・オンライン（全国）</p>
+  </div>
+  <div class="pw fade" style="width:70px"><img src="img/representative-4.webp" alt=""></div>
+  <div class="cta" style="right:76px;top:16px;width:82px;height:28px;font-size:12px">無料相談</div>
+</section>
+
+<!-- 320×50 -->
+<section class="b" id="bA_320x50" style="width:320px;height:50px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:10px;top:14px;width:80px">
+  <p class="min abs" style="left:100px;top:8px;font-size:13px;line-height:1.3">女性限定の<br>婚活サロン</p>
+  <div class="cta" style="right:10px;top:11px;width:100px;height:28px;font-size:12px">無料相談</div>
+</section>
+
+<!-- 320×100 -->
+<section class="b" id="bA_320x100" style="width:320px;height:100px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:14px;top:12px;width:92px">
+  <p class="min abs" style="left:14px;top:42px;font-size:17px">女性限定の婚活サロン</p>
+  <p class="sm abs" style="left:14px;top:66px;font-size:10px">IBJ正規加盟店・オンライン（全国）</p>
+  <div class="pw fade" style="width:110px"><img src="img/representative-4.webp" alt=""></div>
+  <div class="cta" style="right:12px;bottom:10px;width:92px;height:26px;font-size:11px">無料相談</div>
+</section>
+
+<!-- 234×60 -->
+<section class="b" id="bA_234x60" style="width:234px;height:60px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:10px;top:9px;width:96px">
+  <p class="sm abs" style="left:10px;top:38px;font-size:11px">女性限定の婚活サロン</p>
+  <div class="pw fade" style="width:80px"><img src="img/representative-4.webp" alt=""></div>
+</section>
+
+<!-- 120×60 -->
+<section class="b" id="bA_120x60" style="width:120px;height:60px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:14px;top:9px;width:92px">
+  <p class="sm abs" style="left:0;right:0;top:38px;font-size:10px;text-align:center">女性限定 婚活サロン</p>
+</section>
+
+<!-- 100×60 -->
+<section class="b" id="bA_100x60" style="width:100px;height:60px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:10px;top:10px;width:80px">
+  <p class="sm abs" style="left:0;right:0;top:37px;font-size:10px;text-align:center">婚活サロン</p>
+</section>
+
+<!-- ===== 正方形・小 ===== -->
+
+<!-- 100×100 -->
+<section class="b" id="bA_100x100" style="width:100px;height:100px">
+  <img class="abs" src="img/representative-4.webp" alt="" style="left:0;top:0;width:100%;height:72px;object-fit:cover;object-position:50% 8%">
+  <div class="band" style="height:28px"><img src="img/logo-white.png" alt="Orbits" style="width:70px"></div>
+</section>
+
+<!-- 120×120 -->
+<section class="b" id="bA_120x120" style="width:120px;height:120px">
+  <img class="abs" src="img/representative-4.webp" alt="" style="left:0;top:0;width:100%;height:80px;object-fit:cover;object-position:50% 8%">
+  <div class="band" style="height:40px;flex-direction:column;gap:2px"><img src="img/logo-white.png" alt="Orbits" style="width:70px"><span style="font-size:10px">女性限定 婚活サロン</span></div>
+</section>
+
+<!-- 125×125 -->
+<section class="b" id="bA_125x125" style="width:125px;height:125px">
+  <img class="abs" src="img/representative-4.webp" alt="" style="left:0;top:0;width:100%;height:84px;object-fit:cover;object-position:50% 8%">
+  <div class="band" style="height:41px;flex-direction:column;gap:2px"><img src="img/logo-white.png" alt="Orbits" style="width:72px"><span style="font-size:10px">女性限定 婚活サロン</span></div>
+</section>
+
+<!-- ===== 正方形・中 ===== -->
+
+<!-- 200×200 -->
+<section class="b" id="bA_200x200" style="width:200px;height:200px">
+  <div class="pw fade" style="width:110px;height:150px"><img src="img/representative-4.webp" alt=""></div>
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:12px;top:14px;width:92px">
+  <p class="min abs" style="left:12px;top:48px;font-size:15px">女性限定の<br>婚活サロン</p>
+  <p class="sm abs" style="left:12px;top:96px;font-size:10px;line-height:1.45">イメージコンサル<br>タントの代表が<br>伴走します</p>
+  <div class="band" style="height:50px;font-size:14px">無料相談はこちら&nbsp;›</div>
+</section>
+
+<!-- 250×250 -->
+<section class="b" id="bA_250x250" style="width:250px;height:250px">
+  <div class="pw fade" style="width:135px;height:190px"><img src="img/representative-4.webp" alt=""></div>
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:14px;top:16px;width:110px">
+  <p class="min abs" style="left:14px;top:56px;font-size:19px">女性限定の<br>婚活サロン</p>
+  <p class="sm abs" style="left:14px;top:118px;font-size:11px;line-height:1.5">イメージコンサル<br>タントの代表が<br>伴走します</p>
+  <div class="band" style="height:60px;flex-direction:column;gap:1px"><span style="font-size:16px">無料相談はこちら&nbsp;›</span><span style="font-size:10px;font-weight:500">オンライン（全国）・大阪で対面</span></div>
+</section>
+
+<!-- ===== 長方形 ===== -->
+
+<!-- 300×250 -->
+<section class="b" id="bA_300x250" style="width:300px;height:250px">
+  <div class="pw fade" style="width:150px;height:250px"><img src="img/representative-4.webp" alt=""></div>
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:16px;top:16px;width:104px">
+  <p class="sm abs" style="left:16px;top:52px;font-size:10px">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:16px;top:70px;font-size:20px">人生の居場所は<br>自分で<br>変えられる</p>
+  <div class="abs" style="left:16px;top:154px;display:flex;flex-direction:column;gap:4px">
+    <span class="chip" style="font-size:10px;padding:1px 6px">IBJ正規加盟店</span>
+    <span class="chip" style="font-size:10px;padding:1px 6px">オンライン（全国）・大阪</span>
+  </div>
+  <div class="cta" style="left:16px;bottom:14px;width:268px;height:34px;font-size:14px;z-index:2">無料の事前相談はこちら</div>
+</section>
+
+<!-- 336×280 -->
+<section class="b" id="bA_336x280" style="width:336px;height:280px">
+  <div class="pw fade" style="width:170px;height:280px"><img src="img/representative-4.webp" alt=""></div>
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:18px;top:18px;width:116px">
+  <p class="sm abs" style="left:18px;top:58px;font-size:11px">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:18px;top:78px;font-size:22px">人生の居場所は<br>自分で<br>変えられる</p>
+  <div class="abs" style="left:18px;top:172px;display:flex;flex-direction:column;gap:4px">
+    <span class="chip" style="font-size:11px;padding:1px 7px">IBJ正規加盟店</span>
+    <span class="chip" style="font-size:11px;padding:1px 7px">オンライン（全国）・大阪</span>
+  </div>
+  <div class="cta" style="left:18px;bottom:16px;width:300px;height:38px;font-size:15px;z-index:2">無料の事前相談はこちら</div>
+</section>
+
+<!-- ===== 縦長 ===== -->
+
+<!-- 120×600 -->
+<section class="b" id="bA_120x600" style="width:120px;height:600px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:12px;top:22px;width:96px">
+  <p class="sm abs" style="left:0;right:0;top:58px;font-size:10px;text-align:center">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:0;right:0;top:88px;font-size:17px;text-align:center;line-height:1.55">人生の<br>居場所は<br>自分で<br>変えられる</p>
+  <img class="abs" src="img/representative-4.webp" alt="" style="left:0;top:214px;width:120px;height:170px;object-fit:cover;object-position:50% 8%">
+  <div class="abs" style="left:10px;right:10px;top:398px;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center">
+    <span class="chip" style="font-size:10px;padding:3px 0">外見から、自信を</span>
+    <span class="chip" style="font-size:10px;padding:3px 0">IBJ正規加盟店</span>
+    <span class="chip" style="font-size:10px;padding:3px 0;line-height:1.35">オンライン（全国）<br>大阪で対面</span>
+  </div>
+  <div class="cta" style="left:10px;right:10px;bottom:22px;height:58px;font-size:13px;border-radius:8px;line-height:1.35;white-space:normal;text-align:center">無料相談<br>はこちら</div>
+</section>
+
+<!-- 160×600 -->
+<section class="b" id="bA_160x600" style="width:160px;height:600px">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:18px;top:24px;width:124px">
+  <p class="sm abs" style="left:0;right:0;top:66px;font-size:11px;text-align:center">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:0;right:0;top:98px;font-size:19px;text-align:center;line-height:1.55">人生の居場所は<br>自分で<br>変えられる</p>
+  <img class="abs" src="img/representative-4.webp" alt="" style="left:0;top:206px;width:160px;height:190px;object-fit:cover;object-position:50% 8%">
+  <p class="abs" style="left:0;right:0;top:402px;font-size:10px;text-align:center;color:#675f5b;line-height:1.4">イメージコンサルタントの<br>代表が伴走します</p>
+  <div class="abs" style="left:14px;right:14px;top:440px;display:flex;flex-direction:column;gap:6px;text-align:center">
+    <span class="chip" style="font-size:11px;padding:3px 0">外見から、自信を</span>
+    <span class="chip" style="font-size:11px;padding:3px 0">IBJ正規加盟店</span>
+    <span class="chip" style="font-size:10px;padding:3px 0">オンライン（全国）・大阪</span>
+  </div>
+  <div class="cta" style="left:12px;right:12px;bottom:22px;height:44px;font-size:13px">無料相談はこちら</div>
+</section>
+
+
+<!-- ===== B：文字だけ（写真なし）・「まずは無料の事前相談」 ===== -->
+<!-- A と訴求を変えて比べるための系統（2026-12-24 Devil's Advocate の指摘）。代表の写真を使わない -->
+
+<section class="b bt" id="bB_728x90" style="width:728px;height:90px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:22px;top:30px;width:110px">
+  <div class="abs" style="left:152px;top:18px;border-left:1px solid #e6d6cc;padding-left:16px">
+    <p class="min" style="font-size:22px">まずは、無料の事前相談から。</p>
+    <p class="sm" style="font-size:11px;margin-top:3px">女性限定の婚活サロン｜オンライン（全国）で30〜60分</p>
+  </div>
+  <div class="cta" style="right:22px;top:26px;width:170px;height:38px;font-size:14px">無料相談はこちら</div>
+</section>
+
+<section class="b" id="bB_320x100" style="width:320px;height:100px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:14px;top:12px;width:80px">
+  <p class="sm abs" style="left:104px;top:16px;font-size:10px">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:14px;top:40px;font-size:17px">まずは、無料の事前相談から。</p>
+  <p class="abs" style="left:14px;top:70px;font-size:10px;color:#675f5b">オンライン（全国）で30〜60分</p>
+  <div class="cta" style="right:12px;bottom:10px;width:96px;height:26px;font-size:11px">無料相談</div>
+</section>
+
+<section class="b" id="bB_250x250" style="width:250px;height:250px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:70px;top:22px;width:110px">
+  <p class="sm abs" style="left:0;right:0;top:60px;font-size:11px;text-align:center">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:0;right:0;top:88px;font-size:20px;text-align:center;line-height:1.5">まずは、<br>無料の事前相談から。</p>
+  <p class="abs" style="left:0;right:0;top:152px;font-size:11px;text-align:center;color:#675f5b;line-height:1.5">オンライン（全国）で30〜60分<br>コースと料金もご説明します</p>
+  <div class="cta" style="left:20px;right:20px;bottom:18px;height:36px;font-size:14px">無料相談はこちら</div>
+</section>
+
+<section class="b" id="bB_300x250" style="width:300px;height:250px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:95px;top:22px;width:110px">
+  <p class="sm abs" style="left:0;right:0;top:60px;font-size:11px;text-align:center">女性限定の婚活サロン（IBJ正規加盟店）</p>
+  <p class="min abs" style="left:0;right:0;top:88px;font-size:22px;text-align:center;line-height:1.5">まずは、<br>無料の事前相談から。</p>
+  <p class="abs" style="left:0;right:0;top:156px;font-size:11px;text-align:center;color:#675f5b;line-height:1.5">オンライン（全国）で30〜60分<br>コースと料金もご説明します</p>
+  <div class="cta" style="left:24px;right:24px;bottom:16px;height:36px;font-size:14px">無料相談はこちら</div>
+</section>
+
+<section class="b" id="bB_336x280" style="width:336px;height:280px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:106px;top:24px;width:124px">
+  <p class="sm abs" style="left:0;right:0;top:68px;font-size:12px;text-align:center">女性限定の婚活サロン（IBJ正規加盟店）</p>
+  <p class="min abs" style="left:0;right:0;top:98px;font-size:24px;text-align:center;line-height:1.5">まずは、<br>無料の事前相談から。</p>
+  <p class="abs" style="left:0;right:0;top:174px;font-size:12px;text-align:center;color:#675f5b;line-height:1.5">オンライン（全国）で30〜60分<br>コースと料金もご説明します</p>
+  <div class="cta" style="left:28px;right:28px;bottom:18px;height:40px;font-size:15px">無料相談はこちら</div>
+</section>
+
+<section class="b" id="bB_160x600" style="width:160px;height:600px;background:#fff">
+  <img class="logo" src="img/logo.png" alt="Orbits" style="left:18px;top:30px;width:124px">
+  <p class="sm abs" style="left:0;right:0;top:74px;font-size:11px;text-align:center">女性限定の婚活サロン</p>
+  <p class="min abs" style="left:0;right:0;top:150px;font-size:22px;text-align:center;line-height:1.6">まずは、<br>無料の<br>事前相談<br>から。</p>
+  <div class="abs" style="left:14px;right:14px;top:330px;display:flex;flex-direction:column;gap:8px;text-align:center">
+    <span class="chip" style="font-size:11px;padding:4px 0">オンライン（全国）</span>
+    <span class="chip" style="font-size:11px;padding:4px 0">30〜60分</span>
+    <span class="chip" style="font-size:11px;padding:4px 0">IBJ正規加盟店</span>
+  </div>
+  <p class="abs" style="left:0;right:0;top:450px;font-size:10px;text-align:center;color:#675f5b;line-height:1.5">コースと料金も<br>ご説明します</p>
+  <div class="cta" style="left:12px;right:12px;bottom:24px;height:44px;font-size:13px">無料相談</div>
+</section>
+
+</body>
+</html>
